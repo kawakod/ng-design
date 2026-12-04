@@ -1,0 +1,21 @@
+:root[data-theme="dark"] {
+  --kw-color-background: #0b1120;
+  --kw-color-surface:    #111827;
+  --kw-color-text:       #f1f5f9;
+  --kw-color-text-muted: #94a3b8;
+  --kw-color-border:     #1f2937;
+
+  --kw-color-primary:   #818cf8;  --kw-color-on-primary:   #1e1b4b;
+  --kw-color-secondary: #2dd4bf;  --kw-color-on-secondary: #042f2e;
+  --kw-color-success:   #4ade80;  --kw-color-on-success:   #052e16;
+  --kw-color-warning:   #fbbf24;  --kw-color-on-warning:   #1c1917;
+  --kw-color-danger:    #f87171;  --kw-color-on-danger:    #450a0a;
+  --kw-color-info:      #38bdf8;  --kw-color-on-info:      #082f49;
+
+  --kw-color-primary-hover: color-mix(in oklab, var(--kw-color-primary), white 15%);
+  --kw-color-secondary-hover: color-mix(in oklab, var(--kw-color-secondary), white 15%);
+  --kw-color-success-hover: color-mix(in oklab, var(--kw-color-success), white 15%);
+  --kw-color-warning-hover: color-mix(in oklab, var(--kw-color-warning), white 15%);
+  --kw-color-danger-hover: color-mix(in oklab, var(--kw-color-danger), white 15%);
+  --kw-color-info-hover: color-mix(in oklab, var(--kw-color-info), white 15%);
+}

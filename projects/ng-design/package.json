@@ -1,0 +1,35 @@
+{
+  "name": "@kawakod/ng-design",
+  "version": "22.0.0",
+  "author": "Kawski <thiago.rkawski@gmail.com> (https://www.npmjs.com/~kawski)(https://github.com/thiagokawski)",
+  "description": "Biblioteca de componentes Angular acessíveis, configurados por variáveis CSS.",
+  "license": "MIT",
+  "keywords": ["angular", "angular 22", "angular design", "angular ui", "angular components", "components", "ui"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kawakod/ng-design.git",
+    "directory": "projects/ng-design"
+  },
+  "homepage": "https://github.com/kawakod/ng-design#readme",
+  "bugs": "https://github.com/kawakod/ng-design/issues",
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "prepublishOnly": "node -e \"console.error('Não publique de projects/ng-design. Na raiz, rode: npm run publish:lib'); process.exit(1)\""
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./themes/*": {
+      "style": "./themes/*"
+    }
+  }
+}

@@ -1,0 +1,162 @@
+<h1>KwButton</h1>
+
+<section aria-labelledby="colors">
+  <h2 id="colors">Colors</h2>
+  <div class="row">
+    @for (color of colors; track color) {
+      <button kw-button [color]="color">{{ color }}</button>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="variants">
+  <h2 id="variants">Variants</h2>
+  <div class="matrix">
+    @for (variant of variants; track variant) {
+      <div class="row">
+        @for (color of colors; track color) {
+          <button kw-button [variant]="variant" [color]="color">{{ variant }}</button>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="icons">
+  <h2 id="icons">Icons</h2>
+  <div class="row">
+    <button kw-button>
+      <svg
+        kw-icon-start
+        class="icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      Add
+    </button>
+    <button kw-button variant="outline">
+      Next
+      <svg
+        kw-icon-end
+        class="icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </button>
+    <button kw-button iconOnly aria-label="Add item">
+      <svg
+        class="icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+    <button kw-button iconOnly rounded variant="outline" aria-label="Add item, rounded">
+      <svg
+        class="icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<section aria-labelledby="loading">
+  <h2 id="loading">Loading</h2>
+  <div class="row">
+    <button kw-button loading>Saving</button>
+    <button kw-button loading loadingText="Saving...">Save</button>
+    <button kw-button variant="outline" [loading]="loadingDemo()" (click)="toggleLoading()">
+      Click to load
+    </button>
+  </div>
+  <p class="hint">
+    The last button turns on its own loading state for 1.5 s. It keeps its width and ignores clicks
+    while loading.
+  </p>
+</section>
+
+<section aria-labelledby="disabled">
+  <h2 id="disabled">Disabled</h2>
+  <button
+    kw-button
+    variant="outline"
+    [attr.aria-pressed]="disabledDemo()"
+    (click)="toggleDisabled()"
+  >
+    Toggle disabled
+  </button>
+  <div class="cases">
+    <div class="case">
+      <button kw-button [disabled]="disabledDemo()">Native</button>
+      <p class="hint">Native disabled: skipped by Tab, no clicks.</p>
+    </div>
+    <div class="case">
+      <button kw-button disabledInteractive [disabled]="disabledDemo()">Interactive</button>
+      <p class="hint">Focusable with aria-disabled; Enter and Space do nothing.</p>
+    </div>
+    <div class="case">
+      <a kw-button href="#disabled" [disabled]="disabledDemo()">Link</a>
+      <p class="hint">Link blocked while disabled: focusable, does not navigate.</p>
+    </div>
+    <div class="case">
+      <button kw-button disabled>Always disabled</button>
+      <p class="hint">Static disabled attribute, independent of the toggle.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="link">
+  <h2 id="link">Link</h2>
+  <div class="row">
+    <a kw-button href="https://angular.dev">Solid link</a>
+    <a kw-button variant="outline" href="https://angular.dev">Outline link</a>
+    <a kw-button variant="ghost" href="https://angular.dev">Ghost link</a>
+  </div>
+</section>
+
+<section aria-labelledby="custom-fill">
+  <h2 id="custom-fill">Custom fill</h2>
+  <div class="row">
+    <button kw-button>Default primary</button>
+    <button
+      kw-button
+      style="
+        --kw-color-primary-fill: linear-gradient(
+          135deg,
+          var(--kw-color-primary),
+          var(--kw-color-info)
+        );
+      "
+    >
+      Gradient fill
+    </button>
+  </div>
+</section>

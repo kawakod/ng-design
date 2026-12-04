@@ -1,0 +1,246 @@
+@reference "../../../core/theme/tailwind.css";
+
+:where(.kw-button) {
+  @apply relative inline-grid place-items-center gap-2 px-4 py-2 rounded-md font-sans cursor-pointer select-none appearance-none no-underline bg-transparent;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+:where(.kw-button:disabled, .kw-button[aria-disabled='true']) {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+:where(.kw-button__content, .kw-button__loader) {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+:where(.kw-button__content) > :where([kw-icon-start], [kw-icon-end]) {
+  width: var(--kw-icon-size, 1.25em);
+  height: var(--kw-icon-size, 1.25em);
+  flex-shrink: 0;
+}
+
+:where(.kw-button__spinner) {
+  --kw-spinner-size: var(--kw-icon-size, 1.25em);
+}
+
+:where(.kw-button--primary:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+:where(.kw-button--primary.kw-button--solid) {
+  background: var(--kw-color-primary-fill, var(--kw-color-primary));
+  @apply text-on-primary;
+}
+
+:where(.kw-button--primary.kw-button--solid:hover:not(:disabled, [aria-disabled='true'])) {
+  background: var(
+    --kw-color-primary-fill-hover,
+    var(--kw-color-primary-hover, color-mix(in oklab, var(--kw-color-primary), black 12%))
+  );
+}
+
+:where(.kw-button--primary.kw-button--outline) {
+  @apply border-primary text-primary;
+}
+
+:where(.kw-button--primary.kw-button--outline:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-primary-soft;
+  color: var(--kw-color-primary-hover, color-mix(in oklab, var(--kw-color-primary), black 12%));
+}
+
+:where(.kw-button--primary.kw-button--ghost) {
+  @apply text-primary;
+}
+
+:where(.kw-button--primary.kw-button--ghost:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-primary-soft;
+  color: var(--kw-color-primary-hover, color-mix(in oklab, var(--kw-color-primary), black 12%));
+}
+
+:where(.kw-button--secondary:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-secondary));
+  outline-offset: 2px;
+}
+:where(.kw-button--secondary.kw-button--solid) {
+  background: var(--kw-color-secondary-fill, var(--kw-color-secondary));
+  @apply text-on-secondary;
+}
+:where(.kw-button--secondary.kw-button--solid:hover:not(:disabled, [aria-disabled='true'])) {
+  background: var(
+    --kw-color-secondary-fill-hover,
+    var(--kw-color-secondary-hover, color-mix(in oklab, var(--kw-color-secondary), black 12%))
+  );
+}
+:where(.kw-button--secondary.kw-button--outline) {
+  @apply border-secondary text-secondary;
+}
+:where(.kw-button--secondary.kw-button--outline:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-secondary-soft;
+  color: var(--kw-color-secondary-hover, color-mix(in oklab, var(--kw-color-secondary), black 12%));
+}
+:where(.kw-button--secondary.kw-button--ghost) {
+  @apply text-secondary;
+}
+:where(.kw-button--secondary.kw-button--ghost:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-secondary-soft;
+  color: var(--kw-color-secondary-hover, color-mix(in oklab, var(--kw-color-secondary), black 12%));
+}
+
+:where(.kw-button--success:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-success));
+  outline-offset: 2px;
+}
+:where(.kw-button--success.kw-button--solid) {
+  background: var(--kw-color-success-fill, var(--kw-color-success));
+  @apply text-on-success;
+}
+:where(.kw-button--success.kw-button--solid:hover:not(:disabled, [aria-disabled='true'])) {
+  background: var(
+    --kw-color-success-fill-hover,
+    var(--kw-color-success-hover, color-mix(in oklab, var(--kw-color-success), black 12%))
+  );
+}
+:where(.kw-button--success.kw-button--outline) {
+  @apply border-success text-success;
+}
+:where(.kw-button--success.kw-button--outline:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-success-soft;
+  color: var(--kw-color-success-hover, color-mix(in oklab, var(--kw-color-success), black 12%));
+}
+:where(.kw-button--success.kw-button--ghost) {
+  @apply text-success;
+}
+:where(.kw-button--success.kw-button--ghost:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-success-soft;
+  color: var(--kw-color-success-hover, color-mix(in oklab, var(--kw-color-success), black 12%));
+}
+
+:where(.kw-button--warning:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-warning));
+  outline-offset: 2px;
+}
+:where(.kw-button--warning.kw-button--solid) {
+  background: var(--kw-color-warning-fill, var(--kw-color-warning));
+  @apply text-on-warning;
+}
+:where(.kw-button--warning.kw-button--solid:hover:not(:disabled, [aria-disabled='true'])) {
+  background: var(
+    --kw-color-warning-fill-hover,
+    var(--kw-color-warning-hover, color-mix(in oklab, var(--kw-color-warning), black 12%))
+  );
+}
+:where(.kw-button--warning.kw-button--outline) {
+  @apply border-warning text-warning;
+}
+:where(.kw-button--warning.kw-button--outline:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-warning-soft;
+  color: var(--kw-color-warning-hover, color-mix(in oklab, var(--kw-color-warning), black 12%));
+}
+:where(.kw-button--warning.kw-button--ghost) {
+  @apply text-warning;
+}
+:where(.kw-button--warning.kw-button--ghost:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-warning-soft;
+  color: var(--kw-color-warning-hover, color-mix(in oklab, var(--kw-color-warning), black 12%));
+}
+
+:where(.kw-button--danger:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-danger));
+  outline-offset: 2px;
+}
+:where(.kw-button--danger.kw-button--solid) {
+  background: var(--kw-color-danger-fill, var(--kw-color-danger));
+  @apply text-on-danger;
+}
+:where(.kw-button--danger.kw-button--solid:hover:not(:disabled, [aria-disabled='true'])) {
+  background: var(
+    --kw-color-danger-fill-hover,
+    var(--kw-color-danger-hover, color-mix(in oklab, var(--kw-color-danger), black 12%))
+  );
+}
+:where(.kw-button--danger.kw-button--outline) {
+  @apply border-danger text-danger;
+}
+:where(.kw-button--danger.kw-button--outline:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-danger-soft;
+  color: var(--kw-color-danger-hover, color-mix(in oklab, var(--kw-color-danger), black 12%));
+}
+:where(.kw-button--danger.kw-button--ghost) {
+  @apply text-danger;
+}
+:where(.kw-button--danger.kw-button--ghost:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-danger-soft;
+  color: var(--kw-color-danger-hover, color-mix(in oklab, var(--kw-color-danger), black 12%));
+}
+
+:where(.kw-button--info:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-info));
+  outline-offset: 2px;
+}
+:where(.kw-button--info.kw-button--solid) {
+  background: var(--kw-color-info-fill, var(--kw-color-info));
+  @apply text-on-info;
+}
+:where(.kw-button--info.kw-button--solid:hover:not(:disabled, [aria-disabled='true'])) {
+  background: var(
+    --kw-color-info-fill-hover,
+    var(--kw-color-info-hover, color-mix(in oklab, var(--kw-color-info), black 12%))
+  );
+}
+:where(.kw-button--info.kw-button--outline) {
+  @apply border-info text-info;
+}
+:where(.kw-button--info.kw-button--outline:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-info-soft;
+  color: var(--kw-color-info-hover, color-mix(in oklab, var(--kw-color-info), black 12%));
+}
+:where(.kw-button--info.kw-button--ghost) {
+  @apply text-info;
+}
+:where(.kw-button--info.kw-button--ghost:hover:not(:disabled, [aria-disabled='true'])) {
+  @apply bg-info-soft;
+  color: var(--kw-color-info-hover, color-mix(in oklab, var(--kw-color-info), black 12%));
+}
+
+:where(.kw-button--icon-only) {
+  @apply p-2 gap-0 aspect-square;
+}
+:where(.kw-button--custom) {
+  @apply p-0 gap-0;
+}
+:where(.kw-button--rounded) {
+  @apply rounded-full;
+}
+:where(.kw-button--loading) {
+  opacity: 1;
+  cursor: progress;
+}
+:where(.kw-button--loading) > :where(.kw-button__content) {
+  opacity: 0;
+}
+:where(.kw-button--icon-only) :where(.kw-button__loading-text) {
+  @apply sr-only;
+}
+
+:where(.kw-button:active:not(:disabled, [aria-disabled='true'])) {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.kw-button:active:not(:disabled, [aria-disabled='true'])) {
+    transform: none;
+  }
+}

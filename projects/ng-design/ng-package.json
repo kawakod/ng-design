@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/ng-design",
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  },
+  "assets": [{ "input": "src/lib/core/theme", "glob": "*.css", "ignore": ["tailwind.css"], "output": "themes" }]
+}
