@@ -36,6 +36,11 @@ export class App {
     { path: '/spinner', label: 'Spinner' },
     { path: '/menu', label: 'Menu' },
     { path: '/form-field', label: 'Form field' },
+    { path: '/alert', label: 'Alert' },
+    { path: '/avatar', label: 'Avatar' },
+    { path: '/badge', label: 'Badge' },
+    { path: '/status', label: 'Status' },
+    { path: '/tooltip', label: 'Tooltip' },
   ];
 
   /** Lista de navegação aberta em telas estreitas. Em telas largas ela fica sempre visível. */

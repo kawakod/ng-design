@@ -1,0 +1,106 @@
+<h1>KwTooltip</h1>
+
+<section aria-labelledby="positions">
+  <h2 id="positions">Positions</h2>
+  <div class="row">
+    @for (position of positions; track position) {
+      <button
+        kw-button
+        variant="outline"
+        [kwTooltip]="'Opens ' + position"
+        [kwTooltipPosition]="position"
+      >
+        {{ position }}
+      </button>
+    }
+  </div>
+  <p class="hint">
+    <code>kwTooltipPosition</code>: <code>top</code> (default), <code>right</code>,
+    <code>bottom</code> and <code>left</code>. A mouse hover shows it after 300 ms; keyboard focus
+    shows it right away. Touch does not open it, so never put essential information in a tooltip.
+  </p>
+</section>
+
+<section aria-labelledby="delay">
+  <h2 id="delay">Delay</h2>
+  <div class="row">
+    <button kw-button variant="outline" kwTooltip="Shows right away" kwTooltipDelay="0">
+      No delay
+    </button>
+  </div>
+  <p class="hint"><code>kwTooltipDelay</code> sets the hover delay, in milliseconds.</p>
+</section>
+
+<section aria-labelledby="disabled">
+  <h2 id="disabled">Disabled</h2>
+  <div class="row">
+    <button kw-button variant="outline" kwTooltip="Never shows" kwTooltipDisabled>
+      Tooltip disabled
+    </button>
+  </div>
+  <p class="hint">
+    <code>kwTooltipDisabled</code> keeps it hidden, even on hover and focus, and removes it from
+    <code>aria-describedby</code>.
+  </p>
+</section>
+
+<section aria-labelledby="flip">
+  <h2 id="flip">Flip at the edge</h2>
+  <div class="edge">
+    <button
+      kw-button
+      variant="outline"
+      kwTooltip="No room on the left, so I open on the right"
+      kwTooltipPosition="left"
+    >
+      Edge
+    </button>
+  </div>
+  <p class="hint">
+    When the requested side has no room, the tooltip opens on the opposite side, and it always stays
+    inside the window. This button asks for <code>left</code>; with the button at the left edge of
+    the window (a narrow window), it opens on the right.
+  </p>
+</section>
+
+<section aria-labelledby="icon-only">
+  <h2 id="icon-only">Icon-only button</h2>
+  <div class="row">
+    <button kw-button variant="outline" iconOnly aria-label="Delete" kwTooltip="Delete">
+      <kw-icon name="trash" />
+    </button>
+  </div>
+  <p class="hint">
+    The <code>aria-label</code> equals the tooltip text, so the tooltip is not linked by
+    <code>aria-describedby</code> and screen readers do not read it twice. The tooltip never
+    replaces the accessible name.
+  </p>
+</section>
+
+<section aria-labelledby="disabled-button">
+  <h2 id="disabled-button">Disabled button</h2>
+  <div class="row">
+    <button
+      kw-button
+      variant="outline"
+      disabled
+      disabledInteractive
+      kwTooltip="Fill in the required fields to publish"
+    >
+      Publish
+    </button>
+  </div>
+  <p class="hint">
+    With <code>disabledInteractive</code>, the button stays focusable and receives pointer events,
+    so the tooltip can explain why it is unavailable. A native <code>&lt;button disabled&gt;</code>
+    receives neither pointer events nor focus, and its tooltip would never show.
+  </p>
+</section>
+
+<section aria-labelledby="keyboard">
+  <h2 id="keyboard">Keyboard</h2>
+  <p class="hint">
+    Tab to an element to show its tooltip and press Esc to hide it. With the mouse, you can move the
+    pointer onto the tooltip to keep it open.
+  </p>
+</section>

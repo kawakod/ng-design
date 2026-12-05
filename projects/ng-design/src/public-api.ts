@@ -29,3 +29,18 @@ export type {
   KwErrorParams,
 } from './lib/feature/components/form-field/types/error-messages.types';
 export { KwInput } from './lib/feature/components/input/input';
+
+export { KwAlert } from './lib/feature/components/alert/alert';
+export type { KwAlertLive } from './lib/feature/components/alert/types/alert.types';
+
+export { KwAvatar } from './lib/feature/components/avatar/avatar';
+export type { KwAvatarSize } from './lib/feature/components/avatar/types/avatar.types';
+
+export { KwBadge } from './lib/feature/components/badge/badge';
+export type { KwBadgeValue } from './lib/feature/components/badge/types/badge.types';
+
+export { KwStatus } from './lib/feature/components/status/status';
+export type { KwStatusColor } from './lib/feature/components/status/types/status.types';
+
+export { KwTooltip } from './lib/feature/components/tooltip/tooltip';
+export type { KwTooltipPosition } from './lib/feature/components/tooltip/types/tooltip.types';

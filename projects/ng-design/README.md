@@ -523,6 +523,265 @@ O nome `id` coincide com a propriedade do DOM, o que as boas práticas do Angula
 
 A borda padrão (`#64748b` nos dois temas) mede 3:1 ou mais contra `surface` e `background` (WCAG 1.4.11). Em tema próprio, mantenha esse contraste em `--kw-color-border-strong`.
 
+## KwAlert
+
+Mensagem de feedback por intenção, inline. Standalone, com `ViewEncapsulation.None`.
+
+```ts
+import { KwAlert, KwIcon } from '@kawakod/ng-design';
+```
+
+```html
+<kw-alert color="warning">
+  <kw-icon kw-alert-icon name="alert" />
+  <strong kw-alert-title>Atenção</strong>
+  Sua assinatura vence em 3 dias.
+</kw-alert>
+```
+
+Seletor: `kw-alert`.
+
+### Inputs
+
+| Input   | Tipo          | Padrão   | Descrição                                                                                                    |
+| ------- | ------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `color` | `KwColor`     | `'info'` | Cor de intenção.                                                                                             |
+| `live`  | `KwAlertLive` | —        | `assertive`, `polite` ou `off`. Sem valor, `assertive` em `danger` e `warning`, e `polite` nas demais cores. |
+
+### Slots
+
+| Slot                | Descrição                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------- |
+| `[kw-alert-icon]`   | Ícone (`<kw-icon>` ou `<svg>`).                                                                 |
+| `[kw-alert-title]`  | Título: qualquer elemento, inclusive `h2` a `h6`, sem margem.                                   |
+| conteúdo            | Texto da mensagem.                                                                              |
+| `[kw-alert-action]` | Ação do consumidor à direita, alinhada ao topo, sem aumentar a altura de um alert de uma linha. |
+
+Slot vazio não ocupa espaço. A lib não tem botão de fechar embutido: use o slot de ação.
+
+```html
+@if (saved()) {
+<kw-alert color="success">
+  Dados salvos.
+  <button
+    kw-alert-action
+    kw-button
+    iconOnly
+    size="sm"
+    variant="ghost"
+    color="success"
+    aria-label="Fechar aviso"
+    (click)="saved.set(false)"
+  >
+    <kw-icon name="close" />
+  </button>
+</kw-alert>
+}
+```
+
+Registre o ícone `close` com `provideKwIcons`. O `aria-label` é obrigatório no botão `iconOnly`.
+
+### Acessibilidade
+
+| `live`      | `role`   |
+| ----------- | -------- |
+| `assertive` | `alert`  |
+| `polite`    | `status` |
+| `off`       | nenhum   |
+
+- Use `off` em alert estático (nota fixa, aviso prerenderizado).
+- Um alert `polite` inserido por `@if` pode não ser anunciado. Para mensagem polite dinâmica, mantenha o alert no DOM e troque o texto, ou use `assertive`.
+- A intenção precisa estar no texto: o ícone é decorativo e a cor não basta.
+- O `role` é controlado pelo host: um `role` do consumidor é ignorado, use `live`.
+- Ao fechar pelo slot de ação, o app leva o foco a um lugar útil: o alert some e o foco não pode ficar perdido no `body`.
+
+### Tokens
+
+Próprio (opcional): `--kw-alert-icon-size` (padrão `1.25em`).
+
+Lidos: `--kw-color-X`, `--kw-color-X-soft`, `--kw-color-text`, `--kw-radius-md`.
+
+## KwAvatar
+
+Avatar circular com foto ou iniciais. Standalone, com `ViewEncapsulation.None`.
+
+```ts
+import { KwAvatar } from '@kawakod/ng-design';
+```
+
+```html
+<kw-avatar name="Maria da Silva" />
+<kw-avatar name="Maria da Silva" initials="MS" size="lg" />
+<kw-avatar name="Maria da Silva" src="/assets/maria.jpg" />
+```
+
+Seletor: `kw-avatar`.
+
+### Inputs
+
+| Input        | Tipo             | Padrão  | Descrição                                                     |
+| ------------ | ---------------- | ------- | ------------------------------------------------------------- |
+| `name`       | `string`         | —       | Obrigatório. Texto alternativo da foto e rótulo das iniciais. |
+| `src`        | `string \| null` | —       | URL da foto.                                                  |
+| `initials`   | `string`         | —       | Iniciais explícitas. Vencem as automáticas.                   |
+| `size`       | `KwAvatarSize`   | `'md'`  | `sm` (32px), `md` (40px) ou `lg` (48px).                      |
+| `decorative` | `boolean`        | `false` | Tira o avatar da árvore de acessibilidade.                    |
+
+### Iniciais
+
+Sem `initials`, vale a primeira letra da primeira e da última palavra de `name`, em maiúsculas: "Maria da Silva" vira MS, "John Michael Lee" vira JL e "Ana" vira A. Com `initials`, o valor é exibido como foi passado (depois de `trim`).
+
+### Foto
+
+Se a foto falhar (inclusive antes da hidratação, em SSR/prerender), o avatar mostra as iniciais. Trocar `src` tenta de novo.
+
+### Acessibilidade
+
+- A foto tem `alt` igual a `name`. As iniciais têm `role="img"` e `aria-label`.
+- Com `decorative` (avatar ao lado do nome escrito), a foto fica com `alt=""` e as iniciais com `aria-hidden`.
+- O avatar não é interativo: dentro de um botão, o foco é do botão.
+- É compatível com `[kwBadge]`: o host não corta o badge.
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-avatar-background` (padrão `--kw-color-secondary`)
+- `--kw-avatar-color` (padrão `--kw-color-on-secondary`)
+- `--kw-avatar-border` (padrão `none`)
+- `--kw-avatar-font` (padrão `--kw-font-sans`)
+
+Valores próprios precisam manter 4,5:1 entre o fundo e as iniciais.
+
+## KwBadge
+
+Ponto ou contador no canto superior direito de qualquer elemento. É uma diretiva, sem template próprio.
+
+```ts
+import { KwBadge } from '@kawakod/ng-design';
+```
+
+```html
+<button kw-button iconOnly aria-label="Notificações" [kwBadge]="true">
+  <kw-icon name="bell" />
+</button>
+
+<kw-avatar name="Maria da Silva" [kwBadge]="unread()" kwBadgeLabel="3 notificações não lidas" />
+```
+
+Seletor: `[kwBadge]`.
+
+### Inputs
+
+| Input          | Tipo           | Padrão     | Descrição                                                                                                         |
+| -------------- | -------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| `kwBadge`      | `KwBadgeValue` | `null`     | `true` mostra um ponto. Número ou texto mostra um contador. `false`, `null`, `0`, negativo e texto vazio ocultam. |
+| `kwBadgeColor` | `KwColor`      | `'danger'` | Cor de intenção.                                                                                                  |
+| `kwBadgeMax`   | `number`       | `99`       | Maior valor exibido; acima dele aparece `99+`. Aceita atributo estático.                                          |
+| `kwBadgeLabel` | `string`       | —          | Texto só para leitor de tela.                                                                                     |
+
+### Comportamento
+
+- A diretiva põe `position: relative` no host. `overflow: hidden` no host corta o badge.
+- Não funciona em elementos sem filhos (`<img>`, `<input>`).
+- O badge é criado no cliente depois da renderização: não vai no HTML prerenderizado e, por ser absoluto, não desloca o leiaute.
+
+### Acessibilidade
+
+- O visual é `aria-hidden`. `kwBadgeLabel` vira um texto só para leitor de tela dentro do host.
+- Se o host tem `aria-label` ou `aria-labelledby`, esse texto não é lido: ponha a contagem no `aria-label` (em desenvolvimento, o console avisa).
+- O badge não é live region. Para anunciar a mudança de uma contagem, use uma única região `role="status"` do app, com texto contextual ("3 notificações não lidas").
+
+### Tokens
+
+Próprio (opcional): `--kw-badge-ring` (padrão `--kw-color-background`).
+
+Lidos: `--kw-color-X`, `--kw-color-on-X`, `--kw-font-sans`.
+
+## KwStatus
+
+Ponto colorido seguido de um rótulo, na mesma cor. Standalone, com `ViewEncapsulation.None`.
+
+```ts
+import { KwStatus } from '@kawakod/ng-design';
+```
+
+```html
+<kw-status color="success">Ativo</kw-status>
+```
+
+Seletor: `kw-status`.
+
+### Inputs
+
+| Input   | Tipo            | Padrão      | Descrição                                                              |
+| ------- | --------------- | ----------- | ---------------------------------------------------------------------- |
+| `color` | `KwStatusColor` | `'neutral'` | `neutral` (texto do tema), `muted` (texto secundário) ou um `KwColor`. |
+
+### Acessibilidade
+
+- O ponto é decorativo (`aria-hidden`) e o rótulo carrega o significado.
+- Não é live region (sem `role="status"`).
+- Evite o status colorido sobre fundos `soft`, onde o contraste pode ficar abaixo de 4,5:1.
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-status-dot-size`
+- `--kw-status-gap` (padrão `calc(--kw-spacing × 2)`)
+
+## KwTooltip
+
+Rótulo curto ao lado do elemento, no hover e no foco de teclado. É uma diretiva, sem template próprio.
+
+```ts
+import { KwTooltip } from '@kawakod/ng-design';
+```
+
+```html
+<button kw-button iconOnly aria-label="Excluir" kwTooltip="Excluir" kwTooltipPosition="bottom">
+  <kw-icon name="trash" />
+</button>
+```
+
+Seletor: `[kwTooltip]`.
+
+### Inputs
+
+| Input               | Tipo                | Padrão  | Descrição                                                         |
+| ------------------- | ------------------- | ------- | ----------------------------------------------------------------- |
+| `kwTooltip`         | `string`            | `''`    | Texto. Vazio não mostra.                                          |
+| `kwTooltipPosition` | `KwTooltipPosition` | `'top'` | `top`, `right`, `bottom` ou `left`.                               |
+| `kwTooltipDelay`    | `number`            | `300`   | Atraso em ms antes de mostrar no hover. Aceita atributo estático. |
+| `kwTooltipDisabled` | `boolean`           | `false` | Impede a exibição.                                                |
+
+O atraso vale só para o hover: o foco de teclado mostra na hora.
+
+### Comportamento
+
+- Abre com o mouse (depois do atraso) e com o foco de teclado (`:focus-visible`). O toque não abre.
+- O mouse pode ir até o balão sem ele fechar.
+- Fecha quando saem o hover e o foco, ou com Esc (sem bloquear o Esc de diálogos e menus).
+- Inverte de lado quando não cabe e fica dentro da janela. Reposiciona na rolagem e fecha se o elemento sai da tela.
+
+### Acessibilidade
+
+- Liga o host ao balão por `aria-describedby`, preservando os ids que já existem e recolocando o id se outro binding sobrescrever o atributo. Não liga quando o `aria-label` do host é igual ao texto.
+- O tooltip é descrição, não nome: um botão só com ícone precisa de `aria-label` (de preferência igual ao texto do tooltip).
+- Não ponha informação essencial só no tooltip.
+- Um `<button disabled>` nativo não recebe hover nem foco: use `disabledInteractive` do `KwButton`.
+- Com `prefers-reduced-motion: reduce`, não há fade.
+
+### Tokens
+
+Próprios (opcionais), que precisam manter 4,5:1 entre si:
+
+- `--kw-tooltip-background` (padrão `--kw-color-text`)
+- `--kw-tooltip-color` (padrão `--kw-color-background`)
+
+Lidos: `--kw-radius-sm`, `--kw-font-sans`.
+
 ## Gráficos (base)
 
 > **Interno.** A base dos gráficos (`KwChartBase`, tipos e cálculos) ainda não é exportada: ela fica pronta para `kw-bar-chart`, `kw-line-chart` e `kw-pie-chart`, que serão migrados depois. A documentação completa dos componentes entra com eles. O que já vale hoje são os tokens de tema abaixo.

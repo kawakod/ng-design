@@ -1,0 +1,40 @@
+<h1>KwStatus</h1>
+
+<section aria-labelledby="colors">
+  <h2 id="colors">Colors</h2>
+  <div class="row">
+    @for (color of colors; track color) {
+      <kw-status [color]="color">{{ color }}</kw-status>
+    }
+  </div>
+  <p class="hint">
+    A static indicator, not a live region. Avoid colored status on soft backgrounds, where contrast
+    drops below 4.5:1.
+  </p>
+</section>
+
+<section aria-labelledby="list">
+  <h2 id="list">In a list</h2>
+  <ul class="list">
+    <li>
+      <span>Deploy</span>
+      <kw-status color="info">In progress</kw-status>
+    </li>
+    <li>
+      <span>Backup</span>
+      <kw-status color="muted">Paused</kw-status>
+    </li>
+    <li>
+      <span>Sync</span>
+      <kw-status color="danger">Failed</kw-status>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="custom-size">
+  <h2 id="custom-size">Custom size</h2>
+  <div class="row">
+    <kw-status class="custom" color="success">Larger dot and gap</kw-status>
+  </div>
+  <p class="hint">Uses --kw-status-dot-size: 10px and --kw-status-gap: 12px.</p>
+</section>

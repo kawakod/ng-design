@@ -1,0 +1,17 @@
+@if (showImage()) {
+  <img
+    #image
+    class="kw-avatar__image"
+    [src]="src()"
+    [alt]="decorative() ? '' : name()"
+    (error)="onImageError()"
+  />
+} @else {
+  <span
+    class="kw-avatar__initials"
+    [attr.role]="decorative() ? null : 'img'"
+    [attr.aria-label]="decorative() ? null : name()"
+    [attr.aria-hidden]="decorative() ? 'true' : null"
+    >{{ resolvedInitials() }}</span
+  >
+}
