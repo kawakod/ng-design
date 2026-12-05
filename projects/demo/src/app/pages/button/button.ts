@@ -7,10 +7,11 @@ import {
   KwIcon,
   provideKwIcons,
 } from '@kawakod/ng-design';
+import { CodeBlock } from '../../shared/code-block/code-block';
 
 @Component({
   selector: 'app-button-page',
-  imports: [KwButton, KwIcon],
+  imports: [CodeBlock, KwButton, KwIcon],
   providers: [
     provideKwIcons({
       plus: '<path d="M12 5v14M5 12h14" />',
@@ -24,6 +25,18 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonPage {
+  protected readonly usageTs = `import { KwButton } from '@kawakod/ng-design';
+
+@Component({
+  imports: [KwButton],
+  template: \`<button kw-button color="primary" (click)="save()">Save</button>\`,
+})
+export class Toolbar {}`;
+
+  protected readonly usageHtml = `<button kw-button color="primary">Save</button>
+<button kw-button variant="outline" size="sm">Cancel</button>
+<a kw-button variant="ghost" href="/docs">Docs</a>`;
+
   protected readonly colors: KwColor[] = [
     'primary',
     'secondary',

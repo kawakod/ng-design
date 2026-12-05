@@ -123,6 +123,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/command-list/command-list').then((m) => m.CommandListPage),
   },
   {
+    path: 'charts',
+    title: 'Charts · ng-design',
+    loadComponent: () => import('./pages/charts/charts').then((m) => m.ChartsPage),
+  },
+  {
     path: 'card',
     title: 'Card · ng-design',
     loadComponent: () => import('./pages/card/card').then((m) => m.CardPage),

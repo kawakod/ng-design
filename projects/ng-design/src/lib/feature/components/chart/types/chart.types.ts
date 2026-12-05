@@ -57,6 +57,11 @@ export interface KwChartGroup {
   caption?: string;
   /** Cor do `caption`. Padrão `default`. Não é anunciada: o sentido precisa estar no texto. */
   captionTone?: KwChartCaptionTone;
+  /**
+   * Cor da fatia na pizza (`kw-pie-chart`), para quando ela tem significado. Mesma regra de
+   * `KwChartSeries.color`. Barras e linhas ignoram: nelas a cor é da série.
+   */
+  color?: KwColor | (string & {});
   /** Valores por chave de série. Série ausente conta como zero. */
   values: Readonly<Record<string, KwChartValue>>;
 }

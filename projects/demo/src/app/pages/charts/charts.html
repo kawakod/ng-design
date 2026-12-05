@@ -1,0 +1,159 @@
+<h1>Charts</h1>
+
+<section aria-labelledby="bars">
+  <h2 id="bars">Bars</h2>
+  <div class="row">
+    <button
+      kw-button
+      size="sm"
+      [variant]="orientation() === 'vertical' ? 'solid' : 'outline'"
+      [attr.aria-pressed]="orientation() === 'vertical'"
+      (click)="setOrientation('vertical')"
+    >
+      Vertical
+    </button>
+    <button
+      kw-button
+      size="sm"
+      [variant]="orientation() === 'horizontal' ? 'solid' : 'outline'"
+      [attr.aria-pressed]="orientation() === 'horizontal'"
+      (click)="setOrientation('horizontal')"
+    >
+      Horizontal
+    </button>
+  </div>
+  <kw-bar-chart
+    label="Receitas e despesas por mês"
+    [series]="series"
+    [groups]="months"
+    [orientation]="orientation()"
+    [selected]="selected()"
+    [formatValue]="formatValue"
+    (groupSelect)="onGroupSelect($event)"
+  />
+  <p class="status" role="status">
+    Último <code>groupSelect</code>: {{ lastSelect() ?? 'nenhum' }}. Selecionado:
+    {{ selected() ?? 'nenhum' }}.
+  </p>
+  <p class="hint">
+    Janeiro a março realizados, abril misto (realizado e previsto) e maio e junho só previstos. O
+    resultado do mês fica no <code>caption</code>, com o sinal no texto.
+  </p>
+</section>
+
+<section aria-labelledby="horizontal">
+  <h2 id="horizontal">Horizontal bars</h2>
+  <kw-bar-chart
+    label="Despesas por categoria"
+    orientation="horizontal"
+    [series]="categorySeries"
+    [groups]="categories"
+    [formatValue]="formatValue"
+  />
+</section>
+
+<section aria-labelledby="lines">
+  <h2 id="lines">Lines</h2>
+  <kw-line-chart
+    label="Receitas e despesas por mês (linhas)"
+    [series]="series"
+    [groups]="months"
+    [selected]="selected()"
+    [formatValue]="formatValue"
+    (groupSelect)="onGroupSelect($event)"
+  />
+  <p class="hint">Compartilha o grupo selecionado com a seção Bars.</p>
+</section>
+
+<section aria-labelledby="pie">
+  <h2 id="pie">Pie</h2>
+  <kw-pie-chart
+    label="Despesas do mês por categoria"
+    totalLabel="Total do mês"
+    [series]="categorySeries"
+    [groups]="categories"
+    [formatValue]="formatValue"
+  />
+  <p class="hint">Pessoal e Impostos têm uma parte prevista, no fim da fatia.</p>
+</section>
+
+<section aria-labelledby="palette">
+  <h2 id="palette">Palette per screen</h2>
+  <div class="palette-override">
+    <kw-bar-chart
+      label="Receitas e despesas com paleta própria"
+      [series]="series"
+      [groups]="months"
+      [formatValue]="formatValue"
+    />
+    <kw-line-chart
+      label="Receitas e despesas com paleta própria (linhas)"
+      [series]="series"
+      [groups]="months"
+      [formatValue]="formatValue"
+    />
+  </div>
+  <p class="hint">
+    O contêiner redefine <code>--kw-chart-1: var(--kw-color-secondary)</code> e
+    <code>--kw-chart-2: var(--kw-color-warning)</code>. Só os gráficos dentro dele mudam, e as cores
+    de intenção valem nos dois temas.
+  </p>
+</section>
+
+<section aria-labelledby="color-by-series">
+  <h2 id="color-by-series">Color by series</h2>
+  <div class="pair">
+    <kw-bar-chart
+      label="Receita e despesa, com cor por série"
+      [series]="goodBadSeries"
+      [groups]="months"
+      [formatValue]="formatValue"
+    />
+    <kw-line-chart
+      label="Receita e despesa em linhas, com cor por série"
+      [series]="goodBadSeries"
+      [groups]="months"
+      [formatValue]="formatValue"
+    />
+    <kw-pie-chart
+      label="Despesas por categoria, com Multas em vermelho"
+      [series]="categorySeries"
+      [groups]="categoriesWithDanger"
+      [formatValue]="formatValue"
+    />
+  </div>
+  <p class="hint">
+    A cor reforça, mas o sentido está no nome da série na legenda, no sinal do
+    <code>caption</code> e, nas linhas, no marcador de forma. A fatia Multas usa
+    <code>color: 'danger'</code> no grupo.
+  </p>
+</section>
+
+<section aria-labelledby="narrow">
+  <h2 id="narrow">Narrow container</h2>
+  <div class="narrow">
+    <kw-line-chart
+      label="Receitas e despesas em contêiner estreito"
+      [series]="series"
+      [groups]="months"
+      [formatValue]="formatValue"
+    />
+  </div>
+  <p class="hint">Num contêiner estreito, o gráfico rola na horizontal.</p>
+</section>
+
+<section aria-labelledby="empty">
+  <h2 id="empty">Empty</h2>
+  <div class="pair">
+    <kw-bar-chart label="Barras sem dados" [series]="series" [groups]="noGroups" />
+    <kw-pie-chart
+      label="Pizza com todos os valores zerados"
+      [series]="categorySeries"
+      [groups]="zeroCategories"
+      [formatValue]="formatValue"
+    />
+  </div>
+  <p class="hint">
+    Sem grupos, o texto de vazio. Com grupos e valores zero, o anel cinza com o total zero.
+  </p>
+</section>

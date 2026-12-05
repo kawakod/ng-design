@@ -1,0 +1,144 @@
+/*
+ * Estilos próprios do kw-bar-chart; os comuns (legenda, eixo, grade, grupo e tooltip) estão em
+ * chart/chart.css. Tokens opcionais, além dos de chart.css:
+ * - --kw-bar-chart-height: altura das colunas (padrão --kw-chart-height, 280px).
+ * - --kw-bar-chart-group-min-width: largura mínima de cada coluna (padrão --kw-chart-group-min-width,
+ *   48px). Abaixo dela, o gráfico rola na horizontal dentro do próprio componente.
+ */
+:where(.kw-bar-chart) {
+  --kw-chart-plot-height: var(--kw-bar-chart-height, var(--kw-chart-height, 280px));
+}
+
+/* Colunas -------------------------------------------------------------------------------------- */
+
+/*
+ * Os grupos dividem a largura por igual e nunca ficam mais estreitos que o maior entre o token de
+ * largura mínima e o próprio rótulo; quando a soma passa da largura disponível, a área rola.
+ */
+:where(.kw-bar-chart__groups) {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(max-content, 1fr);
+  grid-auto-flow: column;
+  width: max-content;
+  min-width: 100%;
+}
+
+:where(.kw-bar-chart__group) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 0.5);
+  padding: 0 var(--kw-spacing) calc(var(--kw-spacing) * 2);
+}
+
+:where(.kw-bar-chart__group) > :where(.kw-chart__label) {
+  margin-top: calc(var(--kw-spacing) * 1.5);
+}
+
+/* Posicionada para ficar acima das linhas de grade, que ficam acima do fundo do grupo. */
+:where(.kw-bar-chart__bars) {
+  position: relative;
+  width: 100%;
+  min-width: var(--kw-bar-chart-group-min-width, var(--kw-chart-group-min-width, 48px));
+  height: var(--kw-chart-plot-height);
+}
+
+/* Absoluto para não entrar na largura intrínseca do grupo (um SVG sem tamanho próprio vale 300px). */
+:where(.kw-bar-chart__bars-svg) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: calc(var(--kw-spacing) * 20);
+  height: 100%;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+/* Linhas (orientation="horizontal") ------------------------------------------------------------ */
+
+/*
+ * Rótulos numa coluna do tamanho do maior deles e barras no resto. Cada grupo ocupa as duas colunas
+ * (subgrid) e as linhas encostam umas nas outras, para as linhas de grade parecerem contínuas.
+ * O padding de 4px dá espaço ao anel de foco.
+ */
+:where(.kw-bar-chart__rows) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  padding: 4px;
+}
+
+:where(.kw-bar-chart__row) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+:where(.kw-bar-chart__row-text) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--kw-spacing) * 0.5);
+  padding: var(--kw-spacing) calc(var(--kw-spacing) * 3) var(--kw-spacing)
+    calc(var(--kw-spacing) * 2);
+  text-align: end;
+}
+
+:where(.kw-bar-chart__row-svg) {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+:where(.kw-bar-chart__x-axis) {
+  position: relative;
+  grid-column: 2;
+  height: 1rem;
+  margin-top: calc(var(--kw-spacing) * 1.5);
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-bar-chart__x-label) {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+:where(.kw-bar-chart__x-label--first) {
+  transform: none;
+}
+
+:where(.kw-bar-chart__x-label--last) {
+  transform: translateX(-100%);
+}
+
+/* Barras --------------------------------------------------------------------------------------- */
+
+:where(.kw-bar-chart__bar-solid, .kw-bar-chart__bar-soft) {
+  transition:
+    x 200ms ease,
+    y 200ms ease,
+    width 200ms ease,
+    height 200ms ease;
+}
+
+:where(.kw-bar-chart__bar-solid) {
+  fill: var(--kw-chart-series);
+}
+
+:where(.kw-bar-chart__bar-soft) {
+  fill: var(--kw-chart-series);
+  fill-opacity: var(--kw-chart-soft-opacity, 0.35);
+  stroke: var(--kw-chart-series);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.kw-bar-chart__bar-solid, .kw-bar-chart__bar-soft) {
+    transition: none;
+  }
+}

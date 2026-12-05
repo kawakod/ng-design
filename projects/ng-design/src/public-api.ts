@@ -89,6 +89,17 @@ export type {
   KwCommandItem,
 } from './lib/feature/components/command-list/types/command-item';
 
+export { KwBarChart } from './lib/feature/components/bar-chart/bar-chart';
+export { KwLineChart } from './lib/feature/components/line-chart/line-chart';
+export { KwPieChart } from './lib/feature/components/pie-chart/pie-chart';
+export type {
+  KwChartCaptionTone,
+  KwChartGroup,
+  KwChartOrientation,
+  KwChartSeries,
+  KwChartValue,
+} from './lib/feature/components/chart/types/chart.types';
+
 export { KwCard } from './lib/feature/components/card/card';
 
 export { KwTable } from './lib/feature/components/table/table';

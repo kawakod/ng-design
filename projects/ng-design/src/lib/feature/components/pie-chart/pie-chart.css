@@ -1,0 +1,138 @@
+/*
+ * Estilos próprios do kw-pie-chart; os comuns estão em chart/chart.css. Token opcional, além dos
+ * de chart.css:
+ * - --kw-pie-chart-size: diâmetro da rosca (padrão 200px).
+ */
+:where(.kw-pie-chart__layout) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 6);
+  min-width: 0;
+}
+
+:where(.kw-pie-chart__figure) {
+  position: relative;
+  flex: none;
+  width: var(--kw-pie-chart-size, 200px);
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+:where(.kw-pie-chart__svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+:where(.kw-pie-chart__slice) {
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+/* Com uma fatia em destaque, as demais recuam. */
+:where(.kw-pie-chart__svg--highlight .kw-pie-chart__slice:not(.kw-pie-chart__slice--highlight)) {
+  opacity: 0.4;
+}
+
+:where(.kw-pie-chart__slice-solid, .kw-pie-chart__slice-soft) {
+  fill: var(--kw-chart-series);
+  fill-rule: evenodd;
+}
+
+:where(.kw-pie-chart__slice-soft) {
+  fill-opacity: var(--kw-chart-soft-opacity, 0.35);
+  stroke: var(--kw-chart-series);
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+
+:where(.kw-pie-chart__empty) {
+  fill: none;
+  stroke: var(--kw-color-border);
+  stroke-width: 16;
+}
+
+/* Centro da rosca: dentro do furo (raio 30 de 50), sem bloquear o ponteiro. */
+:where(.kw-pie-chart__center) {
+  position: absolute;
+  inset: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+}
+
+:where(.kw-pie-chart__center-value) {
+  color: var(--kw-color-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+:where(.kw-pie-chart__center-label) {
+  color: var(--kw-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Lista: amostra, rótulo, valor e porcentagem, com as colunas alinhadas entre os itens (subgrid). */
+:where(.kw-pie-chart__list) {
+  display: grid;
+  flex: 0 1 28rem;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-content: start;
+  min-width: 0;
+  padding: 4px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+:where(.kw-pie-chart__item) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: calc(var(--kw-spacing) * 3);
+  padding: calc(var(--kw-spacing) * 2);
+}
+
+:where(.kw-pie-chart__item-text) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+:where(.kw-pie-chart__item-text) > :where(.kw-chart__label) {
+  overflow: hidden;
+  color: var(--kw-color-text);
+  text-overflow: ellipsis;
+}
+
+:where(.kw-pie-chart__item-text) > :where(.kw-chart__caption) {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+:where(.kw-pie-chart__item-value) {
+  color: var(--kw-color-text);
+  text-align: end;
+  white-space: nowrap;
+}
+
+:where(.kw-pie-chart__item-percent) {
+  min-width: 3.5em;
+  text-align: end;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.kw-pie-chart__slice) {
+    transition: none;
+  }
+}

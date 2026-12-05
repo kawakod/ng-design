@@ -1,0 +1,100 @@
+@if (pieHasSoft()) {
+  <ul class="kw-chart__legend">
+    <li class="kw-chart__legend-item kw-chart__legend-item--part">
+      <svg class="kw-chart__swatch" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect class="kw-chart__swatch-solid" x="0" y="0" width="12" height="12" rx="2" />
+      </svg>
+      {{ solidLabel() }}
+    </li>
+    <li class="kw-chart__legend-item kw-chart__legend-item--part">
+      <svg class="kw-chart__swatch" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect class="kw-chart__swatch-soft" x="0.5" y="0.5" width="11" height="11" rx="2" />
+      </svg>
+      {{ softLabel() }}
+    </li>
+  </ul>
+}
+
+@if (empty()) {
+  <p class="kw-chart__empty">{{ emptyText() }}</p>
+} @else {
+  <div class="kw-pie-chart__layout">
+    <div class="kw-pie-chart__figure">
+      <svg
+        class="kw-pie-chart__svg"
+        [class.kw-pie-chart__svg--highlight]="highlighted() !== null"
+        viewBox="-50 -50 100 100"
+        aria-hidden="true"
+        focusable="false"
+      >
+        @if (zeroTotal()) {
+          <circle class="kw-pie-chart__empty" r="38" />
+        }
+        @for (slice of slices(); track slice.key) {
+          <g
+            class="kw-pie-chart__slice"
+            [class.kw-pie-chart__slice--highlight]="slice.key === highlighted()"
+            [style.--kw-chart-series]="slice.color"
+            (click)="select(slice.key)"
+            (mouseenter)="onMouseEnter(slice.key, host)"
+            (mouseleave)="onMouseLeave(slice.key)"
+          >
+            @if (slice.solidPath) {
+              <path class="kw-pie-chart__slice-solid" [attr.d]="slice.solidPath" />
+            }
+            @if (slice.softPath) {
+              <path class="kw-pie-chart__slice-soft" [attr.d]="slice.softPath" />
+            }
+          </g>
+        }
+      </svg>
+
+      <div class="kw-pie-chart__center" aria-hidden="true">
+        @if (centerSlice(); as slice) {
+          <span class="kw-pie-chart__center-value">{{ slice.valueText }}</span>
+          <span class="kw-pie-chart__center-label"
+            >{{ slice.label }} · {{ slice.percentText }}</span
+          >
+        } @else {
+          <span class="kw-pie-chart__center-value">{{ totalText() }}</span>
+          <span class="kw-pie-chart__center-label">{{ totalLabel() }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="kw-pie-chart__list">
+      @for (slice of slices(); track slice.key; let index = $index) {
+        <div
+          #groupElement
+          class="kw-chart__group kw-pie-chart__item"
+          [class.kw-chart__group--selected]="slice.key === selected()"
+          [style.--kw-chart-series]="slice.color"
+          role="button"
+          [attr.tabindex]="slice.key === tabbableKey() ? 0 : -1"
+          [attr.aria-pressed]="slice.key === selected() ? 'true' : 'false'"
+          [attr.aria-label]="slice.ariaLabel"
+          (click)="select(slice.key)"
+          (keydown)="onKeydown($event, index, slice.key)"
+          (focus)="onFocus(slice.key, groupElement)"
+          (blur)="onBlur(slice.key)"
+          (mouseenter)="onMouseEnter(slice.key, groupElement)"
+          (mouseleave)="onMouseLeave(slice.key)"
+        >
+          <svg class="kw-chart__swatch" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+            <rect class="kw-chart__swatch-solid" x="0" y="0" width="12" height="12" rx="2" />
+          </svg>
+          <span class="kw-pie-chart__item-text">
+            <span class="kw-chart__label">{{ slice.label }}</span>
+            @if (slice.caption) {
+              <span class="kw-chart__caption kw-chart__caption--{{ slice.captionTone }}">
+                {{ slice.caption }}
+              </span>
+            }
+          </span>
+          <span class="kw-pie-chart__item-value">{{ slice.valueText }}</span>
+          <span class="kw-pie-chart__item-percent">{{ slice.percentText }}</span>
+        </div>
+      }
+    </div>
+  </div>
+}

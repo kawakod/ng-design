@@ -55,6 +55,7 @@ export class App {
     { path: '/pagination', label: 'Pagination' },
     { path: '/nav-group', label: 'Nav group' },
     { path: '/command-list', label: 'Command list' },
+    { path: '/charts', label: 'Charts' },
     { path: '/card', label: 'Card' },
     { path: '/table', label: 'Table' },
   ];

@@ -1719,9 +1719,75 @@ O cabeçalho usa `--kw-color-text` sobre o fundo de 4% (16,3:1 no claro). O hove
 - `--kw-color-focus`, `--kw-color-surface`, `--kw-color-text`, `--kw-color-text-muted`, `--kw-color-border`, `--kw-radius-lg`, `--kw-radius-sm`, `--kw-spacing`
 - O campo de busca usa os tokens do `KwInput` e do `KwInputGroup`.
 
-## Gráficos (base)
+## Gráficos
 
-> **Interno.** A base dos gráficos (`KwChartBase`, tipos e cálculos) ainda não é exportada: ela fica pronta para `kw-bar-chart`, `kw-line-chart` e `kw-pie-chart`, que serão migrados depois. A documentação completa dos componentes entra com eles. O que já vale hoje são os tokens de tema abaixo.
+Três componentes que recebem os mesmos dados (`series` e `groups`): `KwBarChart` (barras), `KwLineChart` (linhas) e `KwPieChart` (pizza em rosca). São SVG próprio, sem dependência externa, e seguros no SSR. Standalone, com `ViewEncapsulation.None`.
+
+```ts
+import { KwBarChart, KwChartGroup, KwChartSeries } from '@kawakod/ng-design';
+
+series: KwChartSeries[] = [
+  { key: 'receita', label: 'Receita' },
+  { key: 'despesa', label: 'Despesa' },
+];
+
+groups: KwChartGroup[] = [
+  { key: 'jan', label: 'jan/26', values: { receita: { solid: 12000 }, despesa: { solid: 9000 } } },
+  { key: 'fev', label: 'fev/26', values: { receita: { solid: 15000, soft: 2000 }, despesa: { solid: 9500 } } },
+];
+```
+
+```html
+<kw-bar-chart label="Receitas e despesas por mês" [series]="series" [groups]="groups" />
+```
+
+Seletores: `kw-bar-chart`, `kw-line-chart` e `kw-pie-chart`.
+
+### Dados
+
+- `KwChartSeries`: `key`, `label` e `color?` (veja "Cor por série").
+- `KwChartGroup`: `key`, `label`, `caption?`, `captionTone?`, `values` e `color?` (cor da fatia, lida só pela pizza).
+- `KwChartValue`: `solid` (parte confirmada) e `soft?` (parte prevista, somada à sólida).
+- `KwChartCaptionTone`: `'default' | 'positive' | 'negative'`. A cor é só reforço: o `caption` precisa carregar o sinal no texto (`+R$ 3.200`, `−R$ 1.200`).
+
+Valores negativos não são suportados: viram zero (com aviso no console em desenvolvimento).
+
+### Inputs comuns
+
+| Input         | Tipo                        | Padrão                             | Descrição                                                   |
+| ------------- | --------------------------- | ---------------------------------- | ----------------------------------------------------------- |
+| `label`       | `string`                    | —                                  | Obrigatório. Nome acessível do gráfico.                     |
+| `series`      | `readonly KwChartSeries[]`  | `[]`                               | Séries.                                                     |
+| `groups`      | `readonly KwChartGroup[]`   | `[]`                               | Grupos: um mês nas barras e nas linhas, uma fatia na pizza. |
+| `formatValue` | `(value: number) => string` | `Intl.NumberFormat` no `LOCALE_ID` | Formata o eixo, o tooltip e o texto acessível.              |
+| `selected`    | `string \| null`            | `null`                             | `key` do grupo destacado (`aria-pressed="true"`).           |
+| `solidLabel`  | `string`                    | `'Realizado'`                      | Rótulo da parte sólida.                                     |
+| `softLabel`   | `string`                    | `'Previsto'`                       | Rótulo da parte suave.                                      |
+| `emptyText`   | `string`                    | `'Sem dados'`                      | Texto sem grupos ou séries.                                 |
+
+Output `groupSelect` (`string`): a `key` do grupo ao clicar nele ou ao pressionar Enter ou Espaço. O app guarda o estado e o devolve em `selected`.
+
+### KwBarChart
+
+| Input         | Tipo                 | Padrão       | Descrição                             |
+| ------------- | -------------------- | ------------ | ------------------------------------- |
+| `orientation` | `KwChartOrientation` | `'vertical'` | `vertical` (colunas) ou `horizontal`. |
+
+### KwLineChart
+
+Sem inputs próprios. O previsto aparece em trecho tracejado e com ponto vazado. Cada série tem um marcador de forma própria (círculo, quadrado, losango, triângulo, triângulo invertido e hexágono, repetindo da 7ª em diante), para a série não depender só da cor.
+
+### KwPieChart
+
+| Input           | Tipo                                  | Padrão    | Descrição                                                              |
+| --------------- | ------------------------------------- | --------- | ---------------------------------------------------------------------- |
+| `seriesKey`     | `string \| null`                      | `null`    | Série desenhada. Sem ela, a primeira de `series`.                      |
+| `totalLabel`    | `string`                              | `'Total'` | Rótulo do total, no centro da rosca.                                   |
+| `formatPercent` | `((ratio: number) => string) \| null` | `null`    | Formata a fração (0 a 1) da fatia. Padrão: porcentagem no `LOCALE_ID`. |
+
+- A lista ao lado da rosca (rótulo, valor e porcentagem) é o alvo de teclado: cada item é um botão, e clicar na fatia também seleciona.
+- O centro mostra a fatia sob o ponteiro ou com foco, senão a selecionada, senão o total.
+- Sem grupos, o gráfico mostra `emptyText`. Com grupos e todos os valores zero, mostra o anel cinza com o total zero.
 
 ### Paleta das séries
 
@@ -1761,3 +1827,65 @@ series = [
 ```
 
 A precedência é: `color` da série, depois `--kw-chart-N`, depois a cor de intenção.
+
+### Cor por fatia
+
+Na pizza, a cor da fatia vem de `color` no grupo, com a mesma regra e a mesma precedência da série (`color`, depois `--kw-chart-N`, depois a cor de intenção). Barras e linhas ignoram o campo.
+
+```ts
+groups = [
+  { key: 'aluguel', label: 'Aluguel', values: { despesa: { solid: 3000 } } },
+  { key: 'multas', label: 'Multas', color: 'danger', values: { despesa: { solid: 400 } } },
+];
+```
+
+Verde e vermelho sozinhos não bastam para "bom" e "ruim" (daltonismo): ponha o sentido também no texto, no nome da série e no `caption` com sinal.
+
+### Teclado
+
+- `Tab` entra no grupo ativo (o selecionado ou, sem seleção, o primeiro).
+- Setas, `Home` e `End` movem o foco entre os grupos.
+- `Enter` e `Espaço` emitem `groupSelect`.
+- `Escape` fecha o tooltip, inclusive o aberto pelo hover.
+
+### Acessibilidade
+
+- O host tem `role="toolbar"`, com `aria-label` (o `label`) e `aria-orientation`.
+- Cada grupo é um `role="button"` com `aria-pressed` e um `aria-label` com todos os valores, que é a alternativa em texto ao desenho.
+- O tooltip é `aria-hidden`.
+- O grupo selecionado é indicado por uma marca de 2px, peso 600 e `aria-pressed`, com contorno em `forced-colors`.
+- A parte suave (prevista) é separada por um tracejado de 1,5px, e não só pelo preenchimento.
+
+### Movimento
+
+As transições de barras, pontos e fatias ficam desligadas com `prefers-reduced-motion: reduce`.
+
+### Tokens lidos
+
+| Token                                                     | Padrão                     | Uso                            |
+| --------------------------------------------------------- | -------------------------- | ------------------------------ |
+| `--kw-chart-1` a `--kw-chart-6`                           | paleta do tema             | Cor das séries (e das fatias). |
+| `--kw-chart-soft-opacity`                                 | `0.35`                     | Preenchimento da parte suave.  |
+| `--kw-chart-height`                                       | `280px`                    | Altura de todos os gráficos.   |
+| `--kw-chart-group-min-width`                              | `48px`                     | Largura mínima de cada grupo.  |
+| `--kw-bar-chart-height`, `--kw-bar-chart-group-min-width` | `--kw-chart-*`             | Ajuste só das barras.          |
+| `--kw-line-chart-height`, `--kw-line-chart-stroke-width`  | `--kw-chart-height`; `2px` | Ajuste só das linhas.          |
+| `--kw-pie-chart-size`                                     | `200px`                    | Tamanho da rosca.              |
+
+De tema: `--kw-color-text`, `--kw-color-text-muted`, `--kw-color-border`, `--kw-color-surface`, `--kw-color-focus`, `--kw-color-success`, `--kw-color-danger`, `--kw-spacing`, `--kw-radius-sm`, `--kw-radius-md` e `--kw-font-sans`.
+
+### Vindo do angular-kawa-ui
+
+- `KwBarChartSeries`, `KwBarChartValue`, `KwBarChartCaptionTone` e `KwBarChartGroup` viraram `KwChartSeries`, `KwChartValue`, `KwChartCaptionTone` e `KwChartGroup`.
+- `--kw-chart-selected-background` e `--kw-bar-chart-selected-background` saíram: o selecionado agora é um indicador, não uma faixa de fundo.
+- O `formatValue` padrão passou de `String` para `Intl.NumberFormat` no `LOCALE_ID`.
+- `soft: 0` não conta mais como previsto.
+- `role="group"` virou `role="toolbar"`.
+- `<kw-chart type="…">` não existe mais, nem o tipo `KwChartType`: use o componente específico ou um `@switch`.
+
+```html
+@switch (tipo()) { @case ('line') {
+<kw-line-chart label="Receita" [series]="series" [groups]="meses" /> } @case ('pie') {
+<kw-pie-chart label="Receita" [series]="series" [groups]="meses" /> } @default {
+<kw-bar-chart label="Receita" [series]="series" [groups]="meses" [orientation]="direcao()" /> } }
+```

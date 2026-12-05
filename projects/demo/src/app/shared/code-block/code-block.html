@@ -1,0 +1,33 @@
+<div class="code-block__bar">
+  <div class="code-block__start">
+    <ng-content select="[codeBlockStart]" />
+    @if (label(); as label) {
+      <span class="code-block__label">{{ label }}</span>
+    }
+  </div>
+
+  <button class="code-block__copy" type="button" [attr.aria-label]="copyLabel()" (click)="copy()">
+    @if (state() === 'copied') {
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m5 12 5 5 9-10" />
+      </svg>
+      <span>Copied</span>
+    } @else {
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15V5a1 1 0 0 1 1-1h10" />
+      </svg>
+      <span>Copy</span>
+    }
+  </button>
+</div>
+
+<!-- Focável para rolar na horizontal pelo teclado quando a linha não cabe. -->
+<pre
+  class="code-block__pre"
+  tabindex="0"
+  role="region"
+  [attr.aria-label]="regionLabel()"
+><code>@if (prompt()) {<span class="code-block__prompt" aria-hidden="true">$ </span>}{{ trimmed() }}</code></pre>
+
+<span class="code-block__status" role="status" aria-atomic="true">{{ message() }}</span>

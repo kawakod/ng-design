@@ -1,0 +1,218 @@
+<ul class="kw-chart__legend">
+  @for (item of legend(); track item.key) {
+    <li class="kw-chart__legend-item" [style.--kw-chart-series]="item.color">
+      <svg class="kw-chart__swatch" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect class="kw-chart__swatch-solid" x="0" y="0" width="12" height="12" rx="2" />
+      </svg>
+      {{ item.label }}
+    </li>
+  }
+  @if (hasSoft()) {
+    <li class="kw-chart__legend-item kw-chart__legend-item--part">
+      <svg class="kw-chart__swatch" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect class="kw-chart__swatch-solid" x="0" y="0" width="12" height="12" rx="2" />
+      </svg>
+      {{ solidLabel() }}
+    </li>
+    <li class="kw-chart__legend-item kw-chart__legend-item--part">
+      <svg class="kw-chart__swatch" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect class="kw-chart__swatch-soft" x="0.5" y="0.5" width="11" height="11" rx="2" />
+      </svg>
+      {{ softLabel() }}
+    </li>
+  }
+</ul>
+
+@if (empty()) {
+  <p class="kw-chart__empty">{{ emptyText() }}</p>
+} @else {
+  @if (horizontal()) {
+    <div class="kw-bar-chart__rows">
+      @for (group of groupViews(); track group.key; let index = $index) {
+        <div
+          #groupElement
+          class="kw-chart__group kw-bar-chart__row"
+          [class.kw-chart__group--selected]="group.key === selected()"
+          role="button"
+          [attr.tabindex]="group.key === tabbableKey() ? 0 : -1"
+          [attr.aria-pressed]="group.key === selected() ? 'true' : 'false'"
+          [attr.aria-label]="group.ariaLabel"
+          (click)="select(group.key)"
+          (keydown)="onKeydown($event, index, group.key)"
+          (focus)="onFocus(group.key, groupElement)"
+          (blur)="onBlur(group.key)"
+          (mouseenter)="onMouseEnter(group.key, groupElement)"
+          (mouseleave)="onMouseLeave(group.key)"
+        >
+          <span class="kw-bar-chart__row-text">
+            <span class="kw-chart__label">{{ group.label }}</span>
+            @if (group.caption) {
+              <span class="kw-chart__caption kw-chart__caption--{{ group.captionTone }}">
+                {{ group.caption }}
+              </span>
+            }
+          </span>
+          <svg
+            class="kw-bar-chart__row-svg"
+            [style.height.px]="rowHeight()"
+            aria-hidden="true"
+            focusable="false"
+          >
+            @for (line of gridLines(); track line.value) {
+              <line
+                class="kw-chart__grid-line"
+                [class.kw-chart__grid-line--base]="line.base"
+                [attr.x1]="line.offset"
+                [attr.x2]="line.offset"
+                y1="0"
+                y2="100%"
+              />
+            }
+            @for (bar of group.bars; track bar.key) {
+              <g class="kw-bar-chart__bar" [style.--kw-chart-series]="bar.color">
+                <rect
+                  class="kw-bar-chart__bar-solid"
+                  [attr.x]="bar.solid.x"
+                  [attr.y]="bar.solid.y"
+                  [attr.width]="bar.solid.width"
+                  [attr.height]="bar.solid.height"
+                />
+                @if (bar.hasSoft) {
+                  <rect
+                    class="kw-bar-chart__bar-soft"
+                    [attr.x]="bar.soft.x"
+                    [attr.y]="bar.soft.y"
+                    [attr.width]="bar.soft.width"
+                    [attr.height]="bar.soft.height"
+                  />
+                }
+              </g>
+            }
+          </svg>
+        </div>
+      }
+
+      <div class="kw-bar-chart__x-axis" aria-hidden="true">
+        @for (line of gridLines(); track line.value; let first = $first; let last = $last) {
+          <span
+            class="kw-bar-chart__x-label"
+            [class.kw-bar-chart__x-label--first]="first"
+            [class.kw-bar-chart__x-label--last]="last"
+            [style.left]="line.offset"
+          >
+            {{ line.text }}
+          </span>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="kw-chart__body">
+      <div class="kw-chart__axis" aria-hidden="true">
+        @for (tick of axisTicks(); track tick.value) {
+          <span class="kw-chart__axis-label">{{ tick.text }}</span>
+        }
+      </div>
+
+      <div class="kw-chart__scroll" (scroll)="onScroll()">
+        <div class="kw-bar-chart__groups">
+          <svg class="kw-chart__grid" aria-hidden="true" focusable="false">
+            @for (line of gridLines(); track line.value) {
+              <line
+                class="kw-chart__grid-line"
+                [class.kw-chart__grid-line--base]="line.base"
+                x1="0"
+                x2="100%"
+                [attr.y1]="line.offset"
+                [attr.y2]="line.offset"
+              />
+            }
+          </svg>
+
+          @for (group of groupViews(); track group.key; let index = $index) {
+            <div
+              #groupElement
+              class="kw-chart__group kw-bar-chart__group"
+              [class.kw-chart__group--selected]="group.key === selected()"
+              role="button"
+              [attr.tabindex]="group.key === tabbableKey() ? 0 : -1"
+              [attr.aria-pressed]="group.key === selected() ? 'true' : 'false'"
+              [attr.aria-label]="group.ariaLabel"
+              (click)="select(group.key)"
+              (keydown)="onKeydown($event, index, group.key)"
+              (focus)="onFocus(group.key, groupElement)"
+              (blur)="onBlur(group.key)"
+              (mouseenter)="onMouseEnter(group.key, groupElement)"
+              (mouseleave)="onMouseLeave(group.key)"
+            >
+              <div class="kw-bar-chart__bars">
+                <svg class="kw-bar-chart__bars-svg" aria-hidden="true" focusable="false">
+                  @for (bar of group.bars; track bar.key) {
+                    <g class="kw-bar-chart__bar" [style.--kw-chart-series]="bar.color">
+                      <rect
+                        class="kw-bar-chart__bar-solid"
+                        [attr.x]="bar.solid.x"
+                        [attr.y]="bar.solid.y"
+                        [attr.width]="bar.solid.width"
+                        [attr.height]="bar.solid.height"
+                      />
+                      @if (bar.hasSoft) {
+                        <rect
+                          class="kw-bar-chart__bar-soft"
+                          [attr.x]="bar.soft.x"
+                          [attr.y]="bar.soft.y"
+                          [attr.width]="bar.soft.width"
+                          [attr.height]="bar.soft.height"
+                        />
+                      }
+                    </g>
+                  }
+                </svg>
+              </div>
+              <span class="kw-chart__label">{{ group.label }}</span>
+              @if (group.caption) {
+                <span class="kw-chart__caption kw-chart__caption--{{ group.captionTone }}">
+                  {{ group.caption }}
+                </span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+}
+
+@if (tooltip(); as current) {
+  <div
+    class="kw-chart__tooltip"
+    aria-hidden="true"
+    [style.top.px]="current.placement.top"
+    [style.bottom.px]="current.placement.bottom"
+    [style.left.px]="current.placement.left"
+    [style.right.px]="current.placement.right"
+    [style.max-width.px]="current.placement.maxWidth"
+  >
+    <span class="kw-chart__tooltip-title">{{ current.group.label }}</span>
+    @for (row of current.group.rows; track row.key) {
+      <span class="kw-chart__tooltip-row" [style.--kw-chart-series]="row.color">
+        <span class="kw-chart__tooltip-series">
+          <svg class="kw-chart__swatch" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+            <rect class="kw-chart__swatch-solid" x="0" y="0" width="12" height="12" rx="2" />
+          </svg>
+          {{ row.label }}
+        </span>
+        <span class="kw-chart__tooltip-values">
+          {{ solidLabel() }} {{ row.solid }}
+          @if (row.soft !== null) {
+            · {{ softLabel() }} {{ row.soft }}
+          }
+        </span>
+      </span>
+    }
+    @if (current.group.caption) {
+      <span class="kw-chart__tooltip-caption kw-chart__caption--{{ current.group.captionTone }}">
+        {{ current.group.caption }}
+      </span>
+    }
+  </div>
+}

@@ -1,0 +1,108 @@
+/*
+ * Estilos próprios do kw-line-chart; os comuns estão em chart/chart.css. Tokens opcionais, além
+ * dos de chart.css:
+ * - --kw-line-chart-height: altura da área de desenho (padrão --kw-chart-height, 280px).
+ * - --kw-line-chart-stroke-width: espessura das linhas (padrão 2px).
+ */
+:where(.kw-line-chart) {
+  --kw-chart-plot-height: var(--kw-line-chart-height, var(--kw-chart-height, 280px));
+}
+
+/*
+ * Colunas de mesma largura (os pontos ficam no centro de cada uma), nunca mais estreitas que o
+ * token de largura mínima nem que o maior rótulo; quando não cabem, a área rola.
+ */
+:where(.kw-line-chart__groups) {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(
+    var(--kw-line-chart-count),
+    minmax(var(--kw-chart-group-min-width, 48px), 1fr)
+  );
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Acima do fundo dos grupos; não recebe ponteiro, para o hover chegar à coluna. */
+:where(.kw-line-chart__lines) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: var(--kw-chart-plot-height);
+  overflow: visible;
+  pointer-events: none;
+}
+
+:where(.kw-line-chart__segment) {
+  stroke: var(--kw-chart-series);
+  stroke-width: var(--kw-line-chart-stroke-width, 2px);
+  stroke-linecap: round;
+}
+
+:where(.kw-line-chart__segment--soft) {
+  stroke-dasharray: 5 4;
+}
+
+:where(.kw-line-chart__point) {
+  fill: var(--kw-chart-series);
+  stroke: var(--kw-color-surface);
+  stroke-width: 2px;
+}
+
+/* Posição do ponto: o SVG aninhado aceita x e y em porcentagem; o caminho do marcador, não. */
+:where(.kw-line-chart__point-box) {
+  overflow: visible;
+  transition:
+    x 200ms ease,
+    y 200ms ease;
+}
+
+:where(.kw-line-chart__point--soft) {
+  fill: var(--kw-color-surface);
+  stroke: var(--kw-chart-series);
+}
+
+:where(.kw-line-chart__group) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 0.5);
+  padding: 0 var(--kw-spacing) calc(var(--kw-spacing) * 2);
+}
+
+:where(.kw-line-chart__group) > :where(.kw-chart__label) {
+  margin-top: calc(var(--kw-spacing) * 1.5);
+}
+
+:where(.kw-line-chart__plot) {
+  width: 100%;
+  height: var(--kw-chart-plot-height);
+}
+
+/* Amostras da legenda e do tooltip: traço com o marcador da série; a parte prevista, tracejada e com ponto vazado. */
+:where(.kw-line-chart__swatch-line) {
+  stroke: var(--kw-chart-series, var(--kw-color-text-muted));
+  stroke-width: 2;
+}
+
+:where(.kw-line-chart__swatch-line--soft) {
+  stroke-dasharray: 3 2;
+}
+
+:where(.kw-line-chart__swatch-point) {
+  fill: var(--kw-chart-series, var(--kw-color-text-muted));
+}
+
+:where(.kw-line-chart__swatch-point--soft) {
+  fill: var(--kw-color-surface);
+  stroke: var(--kw-chart-series, var(--kw-color-text-muted));
+  stroke-width: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.kw-line-chart__point-box) {
+    transition: none;
+  }
+}
