@@ -1,0 +1,166 @@
+/*
+ * Tokens opcionais: --kw-choice-border (borda sem seleção), --kw-choice-radius e
+ * --kw-choice-padding. Sem eles, o padrão vem do tema.
+ *
+ * Ordem de carga: com `ViewEncapsulation.None`, `choice.css`, `radio.css` e `checkbox.css` entram
+ * no documento na ordem em que cada componente é criado pela primeira vez. As regras que
+ * sobrescrevem o controle interno ou o ícone usam `.kw-choice` (ou `.kw-choice--hide-control`) fora
+ * do `:where`, com especificidade (0,1,0), para vencer em qualquer ordem.
+ */
+:where(.kw-choice) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 3);
+  padding: var(--kw-choice-padding, calc(var(--kw-spacing) * 4));
+  border: 1px solid var(--kw-choice-border, var(--kw-color-border));
+  border-radius: var(--kw-choice-radius, var(--kw-radius-sm, calc(var(--kw-radius-md) * 0.5)));
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* Cor de intenção: a borda e o fundo suave do cartão marcado. */
+:where(.kw-choice--primary) {
+  --kw-choice-accent: var(--kw-color-primary);
+  --kw-choice-soft: var(
+    --kw-color-primary-soft,
+    color-mix(in oklab, var(--kw-color-primary) 15%, var(--kw-color-surface))
+  );
+}
+
+:where(.kw-choice--secondary) {
+  --kw-choice-accent: var(--kw-color-secondary);
+  --kw-choice-soft: var(
+    --kw-color-secondary-soft,
+    color-mix(in oklab, var(--kw-color-secondary) 15%, var(--kw-color-surface))
+  );
+}
+
+:where(.kw-choice--success) {
+  --kw-choice-accent: var(--kw-color-success);
+  --kw-choice-soft: var(
+    --kw-color-success-soft,
+    color-mix(in oklab, var(--kw-color-success) 15%, var(--kw-color-surface))
+  );
+}
+
+:where(.kw-choice--warning) {
+  --kw-choice-accent: var(--kw-color-warning);
+  --kw-choice-soft: var(
+    --kw-color-warning-soft,
+    color-mix(in oklab, var(--kw-color-warning) 15%, var(--kw-color-surface))
+  );
+}
+
+:where(.kw-choice--danger) {
+  --kw-choice-accent: var(--kw-color-danger);
+  --kw-choice-soft: var(
+    --kw-color-danger-soft,
+    color-mix(in oklab, var(--kw-color-danger) 15%, var(--kw-color-surface))
+  );
+}
+
+:where(.kw-choice--info) {
+  --kw-choice-accent: var(--kw-color-info);
+  --kw-choice-soft: var(
+    --kw-color-info-soft,
+    color-mix(in oklab, var(--kw-color-info) 15%, var(--kw-color-surface))
+  );
+}
+
+/*
+ * Sem controle visível: o cartão vira um bloco centralizado e o controle fica fora da tela, mas
+ * continua no fluxo de foco e na navegação por setas do grupo. A borda do cartão passa a ser o
+ * único contorno do controle, então usa `--kw-color-border-strong` (3:1, WCAG 1.4.11).
+ */
+:where(.kw-choice--hide-control) {
+  position: relative;
+  justify-content: center;
+  border-color: var(--kw-choice-border, var(--kw-color-border-strong, var(--kw-color-border)));
+}
+
+/* Hover só no modo sem controle: com o controle visível, o hover é dele. */
+:where(.kw-choice--hide-control:hover:not(:has(input:disabled))) {
+  border-color: var(--kw-choice-accent, var(--kw-color-primary));
+}
+
+/* Marcado: cor e também espessura. A sombra interna leva a borda a 2px sem mudar o tamanho, para a
+   seleção não depender só de cor (WCAG 1.4.1). */
+:where(.kw-choice:has(input:checked)) {
+  border-color: var(--kw-choice-accent, var(--kw-color-primary));
+  background: var(--kw-choice-soft, var(--kw-color-surface));
+  box-shadow: inset 0 0 0 1px var(--kw-choice-accent, var(--kw-color-primary));
+}
+
+/* Marcado sem controle visível: o texto continua em `--kw-color-text` (4.5:1); só os ícones
+   acompanham a cor de intenção (3:1 basta para ícone). Especificidade (0,1,0) para vencer o
+   `color: inherit` do `icon.css` em qualquer ordem de carga. */
+.kw-choice
+  :where(
+    .kw-choice--hide-control:has(input:checked) svg,
+    .kw-choice--hide-control:has(input:checked) .kw-icon
+  ) {
+  color: var(--kw-choice-accent, var(--kw-color-primary));
+}
+
+/* Inválido: a borda do cartão mostra o erro, que com `hideControl` ficaria invisível. */
+:where(.kw-choice:has(.kw-radio--invalid, .kw-checkbox--invalid)) {
+  border-color: var(--kw-color-danger);
+}
+
+/* O anel fica no cartão; o controle interno não mostra o próprio anel (0,1,0). */
+.kw-choice :where(.kw-radio:focus-visible, .kw-checkbox:focus-visible) {
+  outline: none;
+}
+
+:where(.kw-choice:has(input:focus-visible)) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+:where(.kw-choice:has(.kw-radio--invalid:focus-visible, .kw-checkbox--invalid:focus-visible)) {
+  outline-color: var(--kw-color-danger);
+}
+
+:where(.kw-choice:has(input:disabled)) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* O cartão já esmaece tudo; sem isto, o controle somaria a própria opacidade e cairia para 0.25
+   (0,1,0). */
+.kw-choice :where(.kw-radio:disabled, .kw-checkbox:disabled) {
+  opacity: 1;
+}
+
+/* Controle oculto com a técnica de `sr-only` (0,1,0). O `position: absolute` substitui o
+   `position: relative` do controle e o posiciona no cartão. */
+.kw-choice--hide-control :where(.kw-radio, .kw-checkbox) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A área clicável de 24×24px do controle não serve aqui: o cartão inteiro é o alvo. */
+.kw-choice--hide-control :where(.kw-radio, .kw-checkbox)::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.kw-choice) {
+    transition: none;
+  }
+}

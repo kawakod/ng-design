@@ -1,0 +1,13 @@
+<!-- Primeiro: o legend precisa ser o primeiro filho do fieldset para nomear o grupo. -->
+<ng-content select="legend[kw-legend]" />
+<ng-content />
+<div class="kw-choice-group__hints">
+  <ng-content select="[kw-hint]" />
+</div>
+<!-- Sempre renderizado: a região viva precisa existir antes do erro para ele ser anunciado. -->
+<div class="kw-choice-group__errors" aria-live="polite">
+  <ng-content select="[kw-error]" />
+  @if (autoError(); as message) {
+    <span class="kw-error" [id]="autoErrorId">{{ message }}</span>
+  }
+</div>

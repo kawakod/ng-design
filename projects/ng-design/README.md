@@ -409,12 +409,12 @@ Como no reactive, o erro também aparece depois do submit do `NgForm` pai.
 
 ### Slots
 
-| Slot              | Descrição                                                                                                 |
-| ----------------- | --------------------------------------------------------------------------------------------------------- |
-| `label[kw-label]` | Rótulo. O `for` aponta para o id do controle.                                                             |
-| controle          | Qualquer elemento com `kwFieldControl`: `input[kw-input]` ou um controle próprio (veja abaixo).           |
-| `[kw-hint]`       | Dica, sempre visível, também com erro. `align="end"` põe a dica à direita na mesma linha (ex.: contador). |
-| `[kw-error]`      | Erro projetado. Aparece só com o campo inválido e suprime a mensagem automática.                          |
+| Slot              | Descrição                                                                                                                                                        |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label[kw-label]` | Rótulo. O `for` aponta para o id do controle.                                                                                                                    |
+| controle          | `input[kw-input]`, `textarea[kw-textarea]`, `select[kw-select]`, `input[kw-checkbox]` (dentro do label) ou um controle próprio (veja abaixo).                    |
+| `[kw-hint]`       | Dica, sempre visível, também com erro. `align="end"` põe a dica à direita na mesma linha (ex.: contador). Também funciona dentro do `fieldset[kw-choice-group]`. |
+| `[kw-error]`      | Erro projetado. Aparece só com o campo inválido e suprime a mensagem automática. Também funciona dentro do `fieldset[kw-choice-group]`.                          |
 
 O `KwHint` tem um input, `align: 'start' | 'end'` (padrão `'start'`).
 
@@ -447,7 +447,7 @@ Em modo de desenvolvimento, um campo inválido sem nenhuma mensagem (sem `[kw-er
 
 ### Acessibilidade
 
-- **Obrigatório:** o controle recebe `aria-required="true"` sempre que é obrigatório (`Validators.required`, atributo `required` ou `required()` do Signal Forms). O `required` nativo não é adicionado, para não disparar a validação do navegador.
+- **Obrigatório:** o controle recebe `aria-required="true"` sempre que é obrigatório (`Validators.required`, `Validators.requiredTrue`, atributo `required`, inclusive o do checkbox, ou `required()` do Signal Forms). O `required` nativo não é adicionado, para não disparar a validação do navegador.
 - **Asterisco:** o `*` do label é só visual (`content: ' *' / ''`) e não entra no nome acessível.
 - **Erros anunciados:** os erros, projetados e automáticos, ficam num contêiner `aria-live="polite"` sempre presente no DOM, então o erro que surge é anunciado. `polite`, não `alert`, para vários campos falhando juntos não ficarem ruidosos.
 - **`aria-describedby`:** aponta para os hints e, com o campo inválido, também para os erros.
@@ -469,6 +469,8 @@ import { KwFieldControl } from '@kawakod/ng-design';
   </select>
 </kw-form-field>
 ```
+
+Para o visual da lib, use `select[kw-select]`; o exemplo vale para um controle sem o estilo dela.
 
 Inputs da diretiva: `valid` e `id` (os mesmos do `KwInput`, abaixo). O estado fica nos signals públicos `invalid`, `required`, `resolvedId` e `errors`. A diretiva não aplica estilo; o visual é do controle.
 
@@ -522,6 +524,334 @@ O nome `id` coincide com a propriedade do DOM, o que as boas práticas do Angula
 - `--kw-radius-md`, `--kw-spacing`, `--kw-font-sans`
 
 A borda padrão (`#64748b` nos dois temas) mede 3:1 ou mais contra `surface` e `background` (WCAG 1.4.11). Em tema próprio, mantenha esse contraste em `--kw-color-border-strong`.
+
+## KwTextarea
+
+Área de texto nativa com o visual do `KwInput`. Standalone, com `ViewEncapsulation.None`. O estado (inválido, obrigatório, ids e ARIA) vem do `KwFieldControl`, aplicado por `hostDirectives`, então funciona com Signal Forms, reactive e template-driven, dentro ou fora do `<kw-form-field>`.
+
+```ts
+import { KwTextarea } from '@kawakod/ng-design';
+```
+
+```html
+<textarea kw-textarea [formField]="userForm.bio"></textarea>
+<textarea kw-textarea formControlName="bio"></textarea>
+```
+
+Seletor: `textarea[kw-textarea]`.
+
+### Inputs
+
+| Input   | Tipo                   | Padrão      | Descrição                                                                                            |
+| ------- | ---------------------- | ----------- | ---------------------------------------------------------------------------------------------------- |
+| `valid` | `boolean \| undefined` | `undefined` | Força o estado de validação: `false` mostra o erro, `true` força o válido. Sem ele, vale o controle. |
+| `id`    | `string`               | —           | Id do elemento. Sem ele, dentro de `<kw-form-field>`, um id é gerado.                                |
+
+### Comportamento
+
+- Altura mínima de três linhas, redimensionável só na vertical.
+- O texto projetado entre as tags (`<textarea kw-textarea>Texto</textarea>`) vira o valor inicial nativo.
+
+### Estados
+
+- **Inválido:** borda `--kw-color-danger` e classe `kw-textarea--invalid`.
+- **Desabilitado:** opacidade reduzida e cursor `not-allowed`.
+- **Somente leitura (`readonly`):** fundo `--kw-color-background`.
+- **Foco:** anel de 2px com `--kw-color-focus` (vermelho quando inválido).
+
+### Atributos controlados pelo host
+
+Os mesmos do `KwFieldControl`: veja "Atributos controlados pelo host" em `KwFormField`.
+
+### Tokens lidos
+
+Os mesmos do `KwInput`: `--kw-color-border-strong`, `--kw-color-focus`, `--kw-color-danger`, `--kw-color-surface`, `--kw-color-background`, `--kw-color-text`, `--kw-color-text-muted`, `--kw-radius-md`, `--kw-spacing` e `--kw-font-sans`.
+
+## KwSelect
+
+Select nativo com o visual do `KwInput`. Standalone, com `ViewEncapsulation.None`. Por ser o `<select>` do navegador, o teclado e a lista de opções são os do sistema. O estado vem do `KwFieldControl`, como no `KwInput`.
+
+```ts
+import { KwSelect } from '@kawakod/ng-design';
+```
+
+```html
+<kw-form-field>
+  <label kw-label>País</label>
+  <select kw-select formControlName="country">
+    <option value="" disabled selected>Escolha um país</option>
+    <option value="br">Brasil</option>
+    <option value="pt">Portugal</option>
+  </select>
+</kw-form-field>
+```
+
+Seletor: `select[kw-select]`.
+
+### Inputs
+
+| Input   | Tipo                   | Padrão      | Descrição                                                                                            |
+| ------- | ---------------------- | ----------- | ---------------------------------------------------------------------------------------------------- |
+| `valid` | `boolean \| undefined` | `undefined` | Força o estado de validação: `false` mostra o erro, `true` força o válido. Sem ele, vale o controle. |
+| `id`    | `string`               | —           | Id do elemento. Sem ele, dentro de `<kw-form-field>`, um id é gerado.                                |
+
+### Comportamento
+
+- A seta é desenhada em CSS com `--kw-color-text-muted`. Com `multiple` ou `size` maior que 1, a seta não aparece.
+- Placeholder: use `<option value="" disabled selected>`.
+- Fora do `<kw-form-field>`, não há label: dê nome ao select com `aria-label`.
+
+### Estados
+
+Os mesmos do `KwInput`: inválido (`kw-select--invalid`), desabilitado, foco e `readonly` do formulário.
+
+### Atributos controlados pelo host
+
+Os mesmos do `KwFieldControl`: veja "Atributos controlados pelo host" em `KwFormField`.
+
+### Tokens lidos
+
+Os mesmos do `KwInput`, mais `--kw-color-text-muted` para a seta.
+
+## KwInputGroup
+
+Une um `input[kw-input]` a um prefixo e a um sufixo (ícone, texto ou botão), com um contorno só. Standalone, com `ViewEncapsulation.None`.
+
+```ts
+import { KwInputGroup } from '@kawakod/ng-design';
+```
+
+```html
+<kw-form-field>
+  <label kw-label>Buscar</label>
+  <kw-input-group>
+    <kw-icon kw-prefix name="search" />
+    <input kw-input type="search" />
+    <button kw-button kw-suffix iconOnly size="sm" variant="ghost" aria-label="Limpar busca">
+      <kw-icon name="close" />
+    </button>
+  </kw-input-group>
+</kw-form-field>
+```
+
+Seletor: `kw-input-group`.
+
+### Slots
+
+| Slot          | Descrição                                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------------------- |
+| `[kw-prefix]` | Antes do campo: ícone ou texto.                                                                             |
+| conteúdo      | O `input[kw-input]`.                                                                                        |
+| `[kw-suffix]` | Depois do campo: ícone, texto ou botão (`<button kw-button kw-suffix iconOnly size="sm" variant="ghost">`). |
+
+### Estados
+
+O grupo reflete o foco, o inválido, o desabilitado e o `readonly` do input interno: o contorno e o anel de foco ficam no grupo, e o input interno perde a própria borda.
+
+### Acessibilidade
+
+- Prefixo e sufixo de texto não entram no nome do campo. Ponha a unidade (R$, kg) no label ou num hint.
+- Botão `iconOnly` no sufixo precisa de `aria-label`.
+
+A neutralização do input interno usa especificidade (0,1,0) de propósito: ela vence a regra do `kw-input` (que fica em `:where`, com especificidade 0), e uma classe do app ainda vence a neutralização.
+
+### Tokens lidos
+
+`--kw-color-border-strong`, `--kw-color-focus`, `--kw-color-danger`, `--kw-color-surface`, `--kw-color-background`, `--kw-color-text-muted`.
+
+## KwCheckbox
+
+Checkbox nativo estilizado. O elemento continua sendo o `<input type="checkbox">`: `checked`, `disabled` e os forms do Angular funcionam sem adaptador. O rótulo é um `<label>` do app. O estado (inválido, obrigatório, ids e ARIA) vem do `KwFieldControl`.
+
+```ts
+import { KwCheckbox } from '@kawakod/ng-design';
+```
+
+```html
+<label><input kw-checkbox type="checkbox" formControlName="terms" /> Aceito os termos</label>
+```
+
+Seletor: `input[type="checkbox"][kw-checkbox]`.
+
+### Inputs
+
+| Input           | Tipo                   | Padrão      | Descrição                                        |
+| --------------- | ---------------------- | ----------- | ------------------------------------------------ |
+| `color`         | `KwColor`              | `'primary'` | Cor de intenção quando marcado.                  |
+| `indeterminate` | `boolean`              | `false`     | Mostra o traço de estado misto.                  |
+| `valid`         | `boolean \| undefined` | `undefined` | Força o estado de validação (como no `KwInput`). |
+| `id`            | `string`               | —           | Id do elemento.                                  |
+
+### Uso no `<kw-form-field>`
+
+Um campo por checkbox, com o label envolvendo o controle. A obrigatoriedade vale com `Validators.requiredTrue`, com o atributo `[required]` ou com `required()` do Signal Forms.
+
+```html
+<kw-form-field>
+  <label kw-label
+    ><input kw-checkbox type="checkbox" formControlName="terms" /> Aceito os termos</label
+  >
+</kw-form-field>
+```
+
+### `indeterminate`
+
+O traço some no clique do usuário (como no navegador) e volta quando o app muda o valor do input `indeterminate`. O traço não aparece no HTML do SSR/prerender (só depois da hidratação), porque a propriedade `indeterminate` do DOM não tem atributo.
+
+### Grupo de checkboxes
+
+Use `fieldset[kw-choice-group]` (veja `KwChoiceGroup`) para dar legenda e hint ao grupo. Para o erro ("marque ao menos um"), force `valid` no grupo e projete um `[kw-error]`.
+
+### Acessibilidade
+
+- A área clicável tem no mínimo 24×24px.
+- O foco usa o anel de 2px com `--kw-color-focus`.
+
+### Atributos controlados pelo host
+
+Os mesmos do `KwFieldControl`: veja "Atributos controlados pelo host" em `KwFormField`.
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-checkbox-border` (padrão `--kw-color-border-strong`)
+- `--kw-checkbox-radius` (padrão `--kw-radius-sm`)
+
+Lidos: `--kw-color-X`, `--kw-color-on-X`, `--kw-color-focus`, `--kw-color-danger`, `--kw-color-surface`, `--kw-spacing`.
+
+## KwRadio
+
+Radio nativo estilizado. O elemento continua sendo o `<input type="radio">`. O grupo é o `name` (ou o `formControlName`) em comum, e as setas do teclado são as do navegador. O rótulo é um `<label>` do app.
+
+```ts
+import { KwRadio } from '@kawakod/ng-design';
+```
+
+```html
+<label><input kw-radio type="radio" formControlName="plan" value="free" /> Grátis</label>
+<label><input kw-radio type="radio" formControlName="plan" value="pro" /> Pro</label>
+```
+
+Seletor: `input[type="radio"][kw-radio]`.
+
+### Inputs
+
+| Input   | Tipo                   | Padrão      | Descrição                                            |
+| ------- | ---------------------- | ----------- | ---------------------------------------------------- |
+| `color` | `KwColor`              | `'primary'` | Cor de intenção quando marcado.                      |
+| `valid` | `boolean \| undefined` | `undefined` | Força o estado de validação (`false` mostra o erro). |
+
+Signals públicos (lidos pelo `KwChoiceGroup`): `invalid`, `required` e `errors`.
+
+### Grupo, legenda e erro
+
+O radio não usa o `KwFieldControl` e não entra no `<kw-form-field>`: o papel `radio` não aceita `aria-required` (ele vai no `radiogroup`), e o form-field enxergaria só o primeiro radio. Legenda, obrigatório, hint e erro do grupo vêm do `fieldset[kw-choice-group]` (veja `KwChoiceGroup`).
+
+O `aria-describedby` do radio é livre para o consumidor: a lib não o altera.
+
+### Acessibilidade
+
+- A área clicável tem no mínimo 24×24px.
+- O estado inválido aparece na borda e em `aria-invalid="true"`.
+
+### Tokens
+
+Próprio (opcional): `--kw-radio-border` (padrão `--kw-color-border-strong`).
+
+Lidos: `--kw-color-X`, `--kw-color-on-X`, `--kw-color-focus`, `--kw-color-danger`, `--kw-color-surface`, `--kw-spacing`.
+
+## KwChoice
+
+Opção em cartão: um `<label>` que envolve um `kw-radio` (ou `kw-checkbox`) e o conteúdo. Marcado, o cartão ganha a cor de intenção e uma borda de 2px.
+
+```ts
+import { KwChoice } from '@kawakod/ng-design';
+```
+
+```html
+<label kw-choice color="primary">
+  <input kw-radio type="radio" name="plan" value="pro" />
+  <strong>Pro</strong>
+  <span>R$ 29 por mês</span>
+</label>
+```
+
+Seletor: `label[kw-choice]`.
+
+### Inputs
+
+| Input         | Tipo      | Padrão      | Descrição                                                                                           |
+| ------------- | --------- | ----------- | --------------------------------------------------------------------------------------------------- |
+| `color`       | `KwColor` | `'primary'` | Cor de destaque quando o controle interno está marcado.                                             |
+| `hideControl` | `boolean` | `false`     | Esconde o controle na tela; o cartão vira um bloco centralizado (grades de ícones, cores, modelos). |
+
+### Comportamento e acessibilidade
+
+- A seleção é indicada por cor e por borda de 2px, não só pela cor.
+- Com `hideControl`, o controle continua focável e navegável por setas, e o nome acessível dele é o texto do cartão. Se faltar texto, `aria-label` ou `aria-labelledby` no input, um aviso aparece no console em desenvolvimento.
+- Ícones marcados usam a cor de intenção, e o texto não (para manter o contraste, o texto fica em `--kw-color-text`).
+- O estado inválido aparece na borda do cartão.
+- Dentro do `kw-choice-group`, o grupo enxerga o radio do cartão.
+
+### Tokens
+
+Próprios (opcionais): `--kw-choice-border`, `--kw-choice-radius`, `--kw-choice-padding`.
+
+Lidos: `--kw-color-X`, `--kw-color-X-soft`, `--kw-color-border`, `--kw-color-border-strong`, `--kw-color-focus`, `--kw-color-danger`.
+
+## KwChoiceGroup
+
+Faz para um grupo de opções o que o `<kw-form-field>` faz para um campo: liga legenda, dicas e erro ao `fieldset`. Standalone, com `ViewEncapsulation.None`.
+
+```ts
+import { KwChoiceGroup, KwLegend } from '@kawakod/ng-design';
+```
+
+```html
+<fieldset kw-choice-group>
+  <legend kw-legend>Perfil</legend>
+  <label><input kw-radio type="radio" formControlName="role" value="admin" /> Administrador</label>
+  <label><input kw-radio type="radio" formControlName="role" value="editor" /> Editor</label>
+  <span kw-hint>Define o que a pessoa pode fazer.</span>
+</fieldset>
+```
+
+Com `provideKwErrorMessages({ required: 'Escolha uma opção.' })`, a mensagem aparece depois de `touched`, `dirty` ou do submit.
+
+Seletores: `fieldset[kw-choice-group]` e `legend[kw-legend]`.
+
+### Inputs
+
+| Input   | Tipo                   | Padrão      | Descrição                                                                  |
+| ------- | ---------------------- | ----------- | -------------------------------------------------------------------------- |
+| `valid` | `boolean \| undefined` | `undefined` | Força o estado de validação: `false` mostra o erro, `true` força o válido. |
+
+### Slots
+
+| Slot                | Descrição                                                                        |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `legend[kw-legend]` | Pergunta do grupo. Vira o nome do grupo e mostra `*` quando é obrigatório.       |
+| conteúdo            | As opções (`kw-radio`, `kw-checkbox`, `kw-choice`).                              |
+| `[kw-hint]`         | Dica, sempre visível.                                                            |
+| `[kw-error]`        | Erro projetado; aparece só com o grupo inválido e suprime a mensagem automática. |
+
+As mensagens automáticas usam o mesmo `provideKwErrorMessages` do `KwFormField`.
+
+### Acessibilidade
+
+- Com radios, o grupo ganha `role="radiogroup"`, `aria-required`, `aria-invalid`, `aria-labelledby` (a legenda) e `aria-describedby` (hints e erros).
+- Com checkboxes, o grupo não tem papel de `radiogroup` e não detecta obrigatório nem erro: use `valid` e `[kw-error]`.
+- Não aninhe `<kw-form-field>` com hints ou erros dentro do grupo.
+- Em desenvolvimento, um grupo inválido sem mensagem gera um aviso no console.
+
+### Atributos controlados pelo host
+
+O grupo controla `role`, `aria-labelledby`, `aria-required`, `aria-invalid` e `aria-describedby`. Os valores estáticos de `aria-labelledby` e `aria-describedby` do consumidor são respeitados; os dinâmicos (`[attr.…]`) perdem.
+
+### Tokens lidos
+
+`--kw-color-text`, `--kw-color-text-muted`, `--kw-color-danger`.
 
 ## KwAlert
 

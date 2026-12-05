@@ -1,0 +1,143 @@
+<header class="header">
+  <h1>KwChoiceGroup</h1>
+  <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
+    Dark theme
+  </button>
+</header>
+
+<section aria-labelledby="reactive">
+  <h2 id="reactive">Radios with Reactive forms</h2>
+  <form class="form" [formGroup]="access" (ngSubmit)="saveAccess()" novalidate>
+    <fieldset kw-choice-group>
+      <legend kw-legend>Role</legend>
+      <label class="item">
+        <input kw-radio type="radio" formControlName="role" value="admin" />
+        Administrator
+      </label>
+      <label class="item">
+        <input kw-radio type="radio" formControlName="role" value="editor" />
+        Editor
+      </label>
+      <label class="item">
+        <input kw-radio type="radio" formControlName="role" value="viewer" />
+        Viewer
+      </label>
+      <span kw-hint>Sets what the user can do.</span>
+    </fieldset>
+    <div class="actions">
+      <button kw-button type="submit">Save</button>
+      @if (accessSent()) {
+        <span class="hint" role="status">Saved.</span>
+      }
+    </div>
+  </form>
+  <p class="hint">
+    <code>Validators.required</code> marks the group with <code>aria-required</code> and the legend
+    with an asterisk. The message comes from <code>provideKwErrorMessages</code> and appears after
+    the group is touched or the form is submitted.
+  </p>
+</section>
+
+<section aria-labelledby="signal">
+  <h2 id="signal">Radios with Signal Forms</h2>
+  <form class="form" [formRoot]="planForm">
+    <fieldset kw-choice-group>
+      <legend kw-legend>Plan</legend>
+      <label class="item">
+        <input kw-radio type="radio" value="free" [formField]="planForm.plan" />
+        Free
+      </label>
+      <label class="item">
+        <input kw-radio type="radio" value="pro" [formField]="planForm.plan" />
+        Pro
+      </label>
+      <label class="item">
+        <input kw-radio type="radio" value="team" [formField]="planForm.plan" />
+        Team
+      </label>
+      <span kw-hint>You can change it later.</span>
+    </fieldset>
+    <div class="actions">
+      <button kw-button type="submit">Continue</button>
+      @if (planSent()) {
+        <span class="hint" role="status">Sent.</span>
+      }
+    </div>
+  </form>
+  <p class="hint">
+    The message from <code>required(p.plan, &#123; message &#125;)</code> takes priority over the
+    provider.
+  </p>
+</section>
+
+<section aria-labelledby="cards">
+  <h2 id="cards">Choice cards</h2>
+  <fieldset kw-choice-group>
+    <legend kw-legend>Layout</legend>
+    <div class="tiles">
+      @for (option of layouts; track option.value) {
+        <label kw-choice hideControl>
+          <input kw-radio type="radio" [formControl]="layout" [value]="option.value" />
+          <span class="tile">
+            <kw-icon [name]="option.icon" />
+            {{ option.label }}
+          </span>
+        </label>
+      }
+    </div>
+    <span kw-hint>Used on the dashboard.</span>
+  </fieldset>
+  <p class="hint">
+    The group finds the radios inside the cards. When it is invalid, the cards show the error
+    border.
+  </p>
+</section>
+
+<section aria-labelledby="checkboxes">
+  <h2 id="checkboxes">Checkboxes (at least one)</h2>
+  <form class="form" [formGroup]="modules" (ngSubmit)="saveModules()" novalidate>
+    <fieldset kw-choice-group [valid]="modulesValid()">
+      <legend kw-legend>Modules</legend>
+      <label class="item">
+        <input kw-checkbox type="checkbox" formControlName="reports" />
+        Reports
+      </label>
+      <label class="item">
+        <input kw-checkbox type="checkbox" formControlName="billing" />
+        Billing
+      </label>
+      <label class="item">
+        <input kw-checkbox type="checkbox" formControlName="inventory" />
+        Inventory
+      </label>
+      <span kw-hint>Pick at least one.</span>
+      <span kw-error>Choose at least one module.</span>
+    </fieldset>
+    <div class="actions">
+      <button kw-button type="submit">Activate</button>
+      @if (modulesSent()) {
+        <span class="hint" role="status">Activated.</span>
+      }
+    </div>
+  </form>
+  <p class="hint">
+    The "at least one" rule belongs to the app's <code>FormGroup</code>. The group gets its state
+    through <code>[valid]</code> and shows the projected <code>kw-error</code>.
+  </p>
+</section>
+
+<section aria-labelledby="disabled">
+  <h2 id="disabled">Disabled</h2>
+  <fieldset kw-choice-group disabled>
+    <legend kw-legend>Region</legend>
+    <label class="item">
+      <input kw-radio type="radio" name="region" value="us" checked />
+      United States
+    </label>
+    <label class="item">
+      <input kw-radio type="radio" name="region" value="eu" />
+      Europe
+    </label>
+    <span kw-hint>Set by your organization.</span>
+  </fieldset>
+</section>

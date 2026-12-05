@@ -1,0 +1,81 @@
+@reference "../../../core/theme/tailwind.css";
+
+/*
+ * Ordem de carga: com `ViewEncapsulation.None`, o grupo entra no documento antes dos radios,
+ * checkboxes e cartões projetados nele. As regras que sobrescrevem `radio.css`, `checkbox.css` ou
+ * `choice.css` usam `.kw-choice-group--invalid` fora do `:where`, com especificidade (0,1,0), para
+ * vencer em qualquer ordem.
+ */
+:where(.kw-choice-group) {
+  @apply flex flex-col gap-2;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where(.kw-legend) {
+  @apply text-sm font-medium text-text;
+  padding: 0;
+  margin-bottom: calc(var(--kw-spacing) * 1);
+}
+
+/* O asterisco é só visual: o texto alternativo vazio o tira do nome acessível, e o obrigatório
+   chega ao leitor de tela pelo `aria-required` do grupo. A primeira linha é o fallback para
+   navegadores sem texto alternativo em `content`. */
+:where(.kw-legend--required)::after {
+  content: ' *';
+  content: ' *' / '';
+  color: var(--kw-color-danger);
+}
+
+/* Mesmo visual do form-field; repetido porque `form-field.css` só carrega quando um
+   `<kw-form-field>` existe na tela. */
+:where(.kw-choice-group) :where(.kw-hint) {
+  @apply text-xs text-text-muted;
+}
+
+:where(.kw-choice-group__hints) {
+  @apply flex items-start justify-between gap-2;
+}
+
+:where(.kw-choice-group__hints:not(:has(> *))) {
+  display: none;
+}
+
+:where(.kw-choice-group) :where(.kw-hint--end) {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+:where(.kw-choice-group__errors) {
+  @apply flex flex-col gap-1;
+}
+
+/* A região viva nunca sai da árvore de acessibilidade (com `display: none` o erro que surge
+   não seria anunciado). Sem erro visível, ela só deixa de ocupar espaço. */
+:where(.kw-choice-group:not(.kw-choice-group--invalid)) :where(.kw-choice-group__errors),
+:where(.kw-choice-group__errors:not(:has(> *))) {
+  @apply sr-only;
+}
+
+:where(.kw-choice-group) :where(.kw-error) {
+  @apply text-xs text-danger;
+}
+
+:where(.kw-choice-group:not(.kw-choice-group--invalid)) :where(.kw-error) {
+  display: none;
+}
+
+:where(.kw-choice-group--invalid) :where(.kw-legend) {
+  @apply text-danger;
+}
+
+/* O `valid` forçado no grupo não chega aos controles; o erro aparece neles também (0,1,0). */
+.kw-choice-group--invalid :where(.kw-radio, .kw-checkbox, .kw-choice) {
+  border-color: var(--kw-color-danger);
+}
+
+:where(.kw-choice-group:disabled, .kw-choice-group:not(:has(input:enabled))) :where(.kw-legend) {
+  @apply opacity-50;
+}

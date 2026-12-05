@@ -1,0 +1,110 @@
+<header class="header">
+  <h1>KwRadio</h1>
+  <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
+    Dark theme
+  </button>
+</header>
+
+<p class="hint lead">
+  For a group with legend, hint and automatic error, see
+  <a routerLink="/choice-group">With legend, hint and error</a>.
+</p>
+
+<section aria-labelledby="default">
+  <h2 id="default">Default</h2>
+  <fieldset class="fieldset">
+    <legend>Size</legend>
+    @for (size of sizes; track size) {
+      <label class="item">
+        <input kw-radio type="radio" name="size" [value]="size" [checked]="size === 'Medium'" />
+        {{ size }}
+      </label>
+    }
+  </fieldset>
+  <p class="hint">
+    Radios with the same <code>name</code> form a group. The <code>label</code> wraps each radio, so
+    the text is part of the click area.
+  </p>
+</section>
+
+<section aria-labelledby="colors">
+  <h2 id="colors">Colors</h2>
+  <div class="row">
+    @for (color of colors; track color) {
+      <label class="item">
+        <input kw-radio type="radio" [name]="'color-' + color" checked [color]="color" />
+        {{ color }}
+      </label>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="states">
+  <h2 id="states">States</h2>
+  <div class="row">
+    <label class="item">
+      <input kw-radio type="radio" name="state-checked" checked />
+      Checked
+    </label>
+    <label class="item">
+      <input kw-radio type="radio" name="state-disabled" disabled />
+      Disabled
+    </label>
+    <label class="item">
+      <input kw-radio type="radio" name="state-disabled-checked" disabled checked />
+      Disabled and checked
+    </label>
+    <label class="item">
+      <input kw-radio type="radio" name="state-invalid" [valid]="false" />
+      Invalid
+    </label>
+  </div>
+</section>
+
+<section aria-labelledby="reactive">
+  <h2 id="reactive">Reactive forms</h2>
+  <fieldset class="fieldset">
+    <legend>Shipping</legend>
+    <label class="item">
+      <input kw-radio type="radio" [formControl]="shipping" value="standard" />
+      Standard
+    </label>
+    <label class="item">
+      <input kw-radio type="radio" [formControl]="shipping" value="express" />
+      Express
+    </label>
+    <label class="item">
+      <input kw-radio type="radio" [formControl]="shipping" value="pickup" />
+      Store pickup
+    </label>
+  </fieldset>
+  <p class="hint">Value: {{ shipping.value }}</p>
+</section>
+
+<section aria-labelledby="signal">
+  <h2 id="signal">Signal Forms</h2>
+  <fieldset class="fieldset">
+    <legend>Plan</legend>
+    <label class="item">
+      <input kw-radio type="radio" value="free" [formField]="planForm.plan" />
+      Free
+    </label>
+    <label class="item">
+      <input kw-radio type="radio" value="pro" [formField]="planForm.plan" />
+      Pro
+    </label>
+    <label class="item">
+      <input kw-radio type="radio" value="team" [formField]="planForm.plan" />
+      Team
+    </label>
+  </fieldset>
+  <p class="hint">Value: {{ planForm.plan().value() }}</p>
+</section>
+
+<section aria-labelledby="keyboard">
+  <h2 id="keyboard">Keyboard</h2>
+  <p class="hint">
+    Tab moves focus into the group, to the checked option (or the first one). The arrow keys move
+    between options and check them. This is native browser behavior.
+  </p>
+</section>

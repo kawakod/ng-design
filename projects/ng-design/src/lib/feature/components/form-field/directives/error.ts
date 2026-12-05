@@ -1,6 +1,7 @@
 import { Directive, HostAttributeToken, inject } from '@angular/core';
 
 import { KwIdGenerator } from '../../../../core/utils/id-generator';
+import { KW_FIELD_GROUP } from '../types/field-group.token';
 import { KW_FORM_FIELD } from '../types/form-field.token';
 
 /**
@@ -16,9 +17,13 @@ import { KW_FORM_FIELD } from '../types/form-field.token';
 })
 export class KwError {
   private readonly field = inject(KW_FORM_FIELD, { optional: true });
+  private readonly group = inject(KW_FIELD_GROUP, { optional: true });
 
-  /** Id estático do consumidor ou, dentro de `<kw-form-field>`, um gerado. */
+  /**
+   * Id estático do consumidor ou, dentro de `<kw-form-field>` ou de um grupo (`KW_FIELD_GROUP`), um
+   * gerado.
+   */
   readonly id =
     inject(new HostAttributeToken('id'), { optional: true }) ??
-    (this.field ? inject(KwIdGenerator).getId('kw-error') : null);
+    (this.field || this.group ? inject(KwIdGenerator).getId('kw-error') : null);
 }

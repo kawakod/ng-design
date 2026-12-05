@@ -1,0 +1,62 @@
+@reference "../../../core/theme/tailwind.css";
+
+/* Borda com `--kw-color-border-strong` (3:1, WCAG 1.4.11): é o único contorno do campo. */
+:where(.kw-input-group) {
+  @apply flex items-center gap-2 px-3 rounded-md bg-surface w-full;
+  --kw-icon-size: 1.25em;
+  border: 1px solid var(--kw-color-border-strong, var(--kw-color-border));
+  transition: border-color 150ms ease;
+}
+
+/*
+ * Neutraliza o input interno. Especificidade (0,1,0) de propósito, fora do `:where` no ancestral:
+ * com `ViewEncapsulation.None` a ordem de carga dos CSS varia (o grupo entra antes do input) e
+ * as regras de `input.css` (0,0,0) venceriam, deixando dois anéis de foco, borda e fundo.
+ */
+.kw-input-group :where(.kw-input) {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+  flex: 1;
+  min-width: 0;
+  border-radius: 0;
+}
+
+.kw-input-group :where(.kw-input:focus-visible) {
+  outline: none;
+}
+
+.kw-input-group :where(.kw-input:disabled) {
+  opacity: 1;
+}
+
+:where(.kw-input-group:has(.kw-input:focus-visible)) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+:where(.kw-input-group:has(.kw-input--invalid)) {
+  border-color: var(--kw-color-danger);
+}
+
+:where(.kw-input-group:has(.kw-input--invalid):has(.kw-input:focus-visible)) {
+  outline-color: var(--kw-color-danger);
+}
+
+:where(.kw-input-group:has(.kw-input:disabled)) {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Somente leitura: fundo da página, como o KwInput sozinho. */
+:where(.kw-input-group:has(.kw-input[readonly])) {
+  @apply bg-background;
+}
+
+:where(.kw-input-group) > :where([kw-prefix], [kw-suffix]) {
+  @apply inline-flex items-center text-text-muted shrink-0;
+}
+
+:where(.kw-input-group) > :where(svg[kw-prefix], svg[kw-suffix]) {
+  width: var(--kw-icon-size);
+  height: var(--kw-icon-size);
+}

@@ -1,0 +1,128 @@
+<header class="header">
+  <h1>KwChoice</h1>
+  <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
+    Dark theme
+  </button>
+</header>
+
+<section aria-labelledby="radio-cards">
+  <h2 id="radio-cards">Radio cards</h2>
+  <fieldset class="fieldset">
+    <legend>Plan</legend>
+    <div class="cards">
+      @for (option of plans; track option.value) {
+        <label kw-choice>
+          <input kw-radio type="radio" [formControl]="plan" [value]="option.value" />
+          <span class="text">
+            <span class="title">{{ option.title }}</span>
+            <span class="description">{{ option.description }}</span>
+          </span>
+        </label>
+      }
+    </div>
+  </fieldset>
+  <p class="hint">
+    Value: {{ plan.value }}. The checked card gets a 2px border, so the selection does not depend on
+    color alone.
+  </p>
+</section>
+
+<section aria-labelledby="checkbox-cards">
+  <h2 id="checkbox-cards">Checkbox cards</h2>
+  <fieldset class="fieldset" [formGroup]="modules">
+    <legend>Modules</legend>
+    <div class="cards">
+      <label kw-choice>
+        <input kw-checkbox type="checkbox" formControlName="reports" />
+        <span class="text">
+          <span class="title">Reports</span>
+          <span class="description">Dashboards and exports.</span>
+        </span>
+      </label>
+      <label kw-choice>
+        <input kw-checkbox type="checkbox" formControlName="billing" />
+        <span class="text">
+          <span class="title">Billing</span>
+          <span class="description">Invoices and payments.</span>
+        </span>
+      </label>
+      <label kw-choice>
+        <input kw-checkbox type="checkbox" formControlName="inventory" />
+        <span class="text">
+          <span class="title">Inventory</span>
+          <span class="description">Stock and suppliers.</span>
+        </span>
+      </label>
+    </div>
+  </fieldset>
+</section>
+
+<section aria-labelledby="hidden-control">
+  <h2 id="hidden-control">Hidden control</h2>
+  <fieldset class="fieldset">
+    <legend>Layout</legend>
+    <div class="tiles">
+      @for (option of layouts; track option.value) {
+        <label kw-choice hideControl>
+          <input kw-radio type="radio" [formControl]="layout" [value]="option.value" />
+          <span class="tile">
+            <kw-icon [name]="option.icon" />
+            {{ option.label }}
+          </span>
+        </label>
+      }
+    </div>
+  </fieldset>
+  <p class="hint">
+    The radio is visually hidden but still focusable: Tab reaches the group and the arrow keys move
+    between cards. The text stays in the text color; only the icon takes the intent color.
+  </p>
+</section>
+
+<section aria-labelledby="colors">
+  <h2 id="colors">Colors</h2>
+  <fieldset class="fieldset">
+    <legend>Intent colors with a hidden control</legend>
+    <div class="tiles">
+      @for (color of colors; track color) {
+        <label kw-choice hideControl [color]="color">
+          <input kw-checkbox type="checkbox" checked />
+          <span class="tile">
+            <kw-icon name="grid" />
+            {{ color }}
+          </span>
+        </label>
+      }
+    </div>
+  </fieldset>
+  <p class="hint">Switch to the dark theme to check the contrast in both themes.</p>
+</section>
+
+<section aria-labelledby="states">
+  <h2 id="states">States</h2>
+  <fieldset class="fieldset">
+    <legend>Disabled and invalid</legend>
+    <div class="cards">
+      <label kw-choice>
+        <input kw-radio type="radio" name="state-disabled" disabled />
+        Disabled
+      </label>
+      <label kw-choice>
+        <input kw-radio type="radio" name="state-disabled-checked" disabled checked />
+        Disabled and checked
+      </label>
+      <label kw-choice>
+        <input kw-radio type="radio" name="state-invalid" [valid]="false" />
+        Invalid
+      </label>
+      <label kw-choice hideControl>
+        <input kw-radio type="radio" name="state-invalid-hidden" [valid]="false" />
+        Invalid, hidden control
+      </label>
+    </div>
+  </fieldset>
+  <p class="hint">
+    For legend, hint and automatic error messages on a group of cards, see
+    <code>kw-choice-group</code>.
+  </p>
+</section>

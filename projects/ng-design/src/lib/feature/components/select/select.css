@@ -1,0 +1,52 @@
+@reference "../../../core/theme/tailwind.css";
+
+/*
+ * Mesma altura, borda e raio do KwInput. A seta é um triângulo feito com dois gradientes de 6px
+ * posicionados lado a lado, então não depende de imagem externa nem de hex. Borda com
+ * `--kw-color-border-strong` (3:1, WCAG 1.4.11).
+ */
+:where(.kw-select) {
+  @apply w-full px-3 py-2 pr-9 rounded-md font-sans bg-surface text-text appearance-none;
+  border: 1px solid var(--kw-color-border-strong, var(--kw-color-border));
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--kw-color-text-muted) 50%),
+    linear-gradient(135deg, var(--kw-color-text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1rem) 50%,
+    calc(100% - 0.625rem) 50%;
+  background-size: 0.375rem 0.375rem;
+  background-repeat: no-repeat;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+:where(.kw-select option) {
+  color: var(--kw-color-text);
+  background-color: var(--kw-color-surface);
+}
+
+:where(.kw-select:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+:where(.kw-select:disabled) {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+:where(.kw-select--invalid) {
+  @apply border-danger;
+}
+
+:where(.kw-select--invalid:focus-visible) {
+  outline-color: var(--kw-color-danger);
+}
+
+/* Lista múltipla ou com size maior que 1 não tem seta: volta ao padrão de padding. */
+:where(.kw-select[multiple], .kw-select[size]:not([size='0'], [size='1'])) {
+  background-image: none;
+  padding-inline-end: 0.75rem;
+}

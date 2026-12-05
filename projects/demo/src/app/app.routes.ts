@@ -28,6 +28,41 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/form-field/form-field').then((m) => m.FormFieldPage),
   },
   {
+    path: 'textarea',
+    title: 'Textarea · ng-design',
+    loadComponent: () => import('./pages/textarea/textarea').then((m) => m.TextareaPage),
+  },
+  {
+    path: 'select',
+    title: 'Select · ng-design',
+    loadComponent: () => import('./pages/select/select').then((m) => m.SelectPage),
+  },
+  {
+    path: 'input-group',
+    title: 'Input group · ng-design',
+    loadComponent: () => import('./pages/input-group/input-group').then((m) => m.InputGroupPage),
+  },
+  {
+    path: 'checkbox',
+    title: 'Checkbox · ng-design',
+    loadComponent: () => import('./pages/checkbox/checkbox').then((m) => m.CheckboxPage),
+  },
+  {
+    path: 'radio',
+    title: 'Radio · ng-design',
+    loadComponent: () => import('./pages/radio/radio').then((m) => m.RadioPage),
+  },
+  {
+    path: 'choice',
+    title: 'Choice · ng-design',
+    loadComponent: () => import('./pages/choice/choice').then((m) => m.ChoicePage),
+  },
+  {
+    path: 'choice-group',
+    title: 'Choice group · ng-design',
+    loadComponent: () => import('./pages/choice-group/choice-group').then((m) => m.ChoiceGroupPage),
+  },
+  {
     path: 'alert',
     title: 'Alert · ng-design',
     loadComponent: () => import('./pages/alert/alert').then((m) => m.AlertPage),

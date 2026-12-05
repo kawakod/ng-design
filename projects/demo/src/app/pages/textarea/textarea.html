@@ -1,0 +1,66 @@
+<header class="header">
+  <h1>KwTextarea</h1>
+  <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
+    Dark theme
+  </button>
+</header>
+
+<section aria-labelledby="default">
+  <h2 id="default">Default</h2>
+  <div class="form">
+    <kw-form-field>
+      <label kw-label>Notes</label>
+      <textarea kw-textarea placeholder="Write something"></textarea>
+      <span kw-hint>Three lines tall, resizable vertically.</span>
+    </kw-form-field>
+  </div>
+</section>
+
+<section aria-labelledby="counter">
+  <h2 id="counter">Character counter</h2>
+  <div class="form">
+    <kw-form-field>
+      <label kw-label>Bio</label>
+      <textarea kw-textarea [formField]="profileForm.bio"></textarea>
+      <span kw-hint>Tell us about yourself.</span>
+      <span kw-hint align="end">{{ profileForm.bio().value().length }}/200</span>
+    </kw-form-field>
+  </div>
+  <p class="hint">Signal Forms with <code>maxLength(p.bio, 200)</code>.</p>
+</section>
+
+<section aria-labelledby="reactive-forms">
+  <h2 id="reactive-forms">Reactive forms</h2>
+  <div class="form">
+    <kw-form-field>
+      <label kw-label>Message</label>
+      <textarea kw-textarea [formControl]="message"></textarea>
+      <span kw-hint>At least 10 characters.</span>
+    </kw-form-field>
+  </div>
+  <p class="hint">
+    <code>Validators.required</code> and <code>Validators.minLength(10)</code>, with messages from
+    <code>provideKwErrorMessages</code>.
+  </p>
+</section>
+
+<section aria-labelledby="states">
+  <h2 id="states">States</h2>
+  <div class="grid">
+    <kw-form-field>
+      <label kw-label>Disabled</label>
+      <textarea kw-textarea disabled>Cannot change</textarea>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>Readonly</label>
+      <textarea kw-textarea readonly>Read only</textarea>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>Invalid</label>
+      <textarea kw-textarea [valid]="false"></textarea>
+      <span kw-error>This text is not accepted.</span>
+    </kw-form-field>
+  </div>
+</section>

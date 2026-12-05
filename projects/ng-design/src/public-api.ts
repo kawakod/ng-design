@@ -29,6 +29,14 @@ export type {
   KwErrorParams,
 } from './lib/feature/components/form-field/types/error-messages.types';
 export { KwInput } from './lib/feature/components/input/input';
+export { KwTextarea } from './lib/feature/components/textarea/textarea';
+export { KwSelect } from './lib/feature/components/select/select';
+export { KwInputGroup } from './lib/feature/components/input-group/input-group';
+export { KwCheckbox } from './lib/feature/components/checkbox/checkbox';
+export { KwRadio } from './lib/feature/components/radio/radio';
+export { KwChoice } from './lib/feature/components/choice/choice';
+export { KwChoiceGroup } from './lib/feature/components/choice-group/choice-group';
+export { KwLegend } from './lib/feature/components/choice-group/directives/legend';
 
 export { KwAlert } from './lib/feature/components/alert/alert';
 export type { KwAlertLive } from './lib/feature/components/alert/types/alert.types';
