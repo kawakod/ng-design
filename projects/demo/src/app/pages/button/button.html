@@ -26,6 +26,7 @@
   <h2 id="icons">Icons</h2>
   <div class="row">
     <button kw-button>
+      <!-- Own inline <svg>: the slot accepts it as well as <kw-icon>. -->
       <svg
         kw-icon-start
         class="icon"
@@ -43,49 +44,97 @@
     </button>
     <button kw-button variant="outline">
       Next
-      <svg
-        kw-icon-end
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </svg>
+      <kw-icon kw-icon-end name="arrow-right" />
     </button>
-    <button kw-button iconOnly aria-label="Add item">
-      <svg
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 5v14M5 12h14" />
-      </svg>
-    </button>
-    <button kw-button iconOnly rounded variant="outline" aria-label="Add item, rounded">
-      <svg
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 5v14M5 12h14" />
-      </svg>
+    <button kw-button variant="outline">
+      <kw-icon kw-icon-start name="plus" />
+      Add
     </button>
   </div>
+</section>
+
+<section aria-labelledby="sizes">
+  <h2 id="sizes">Sizes</h2>
+  <div class="row">
+    @for (size of sizes; track size) {
+      <button kw-button [size]="size">Size {{ size }}</button>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="icon-only">
+  <h2 id="icon-only">Icon only</h2>
+  <div class="row">
+    @for (size of sizes; track size) {
+      <button kw-button iconOnly [size]="size" [attr.aria-label]="'Search, size ' + size">
+        <kw-icon name="search" />
+      </button>
+    }
+  </div>
+  <p class="hint">sm 32px, md 40px and lg 48px squares; the icon is 16, 20 and 24px.</p>
+  <div class="matrix">
+    @for (variant of variants; track variant) {
+      <div class="row">
+        @for (color of colors; track color) {
+          <button
+            kw-button
+            iconOnly
+            [variant]="variant"
+            [color]="color"
+            [attr.aria-label]="'Add, ' + variant + ' ' + color"
+          >
+            <kw-icon name="plus" />
+          </button>
+        }
+      </div>
+    }
+  </div>
+  <div class="row">
+    <button kw-button iconOnly rounded variant="outline" aria-label="Add item, rounded">
+      <kw-icon name="plus" />
+    </button>
+    <button kw-button iconOnly variant="ghost" color="secondary">
+      <kw-icon name="trash" label="Delete" />
+    </button>
+    <button kw-button iconOnly variant="outline" aria-label="Delete, own svg">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
+      </svg>
+    </button>
+    <button
+      kw-button
+      iconOnly
+      aria-label="Saving"
+      [loading]="loadingDemo()"
+      (click)="toggleLoading()"
+    >
+      <kw-icon name="search" />
+    </button>
+    <a
+      kw-button
+      iconOnly
+      variant="outline"
+      href="https://angular.dev"
+      aria-label="Open angular.dev"
+    >
+      <kw-icon name="arrow-right" />
+    </a>
+    <button kw-button iconOnly disabled aria-label="Delete, disabled">
+      <kw-icon name="trash" />
+    </button>
+  </div>
+  <p class="hint">
+    The name comes from aria-label on the button or label on the kw-icon. Without either, the
+    console warns in dev mode.
+  </p>
 </section>
 
 <section aria-labelledby="loading">

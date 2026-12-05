@@ -1,0 +1,14 @@
+<div #panel class="kw-menu__panel" popover="auto" [id]="panelId">
+  <div #header class="kw-menu__header" [id]="headerId">
+    <ng-content select="[kw-menu-header]" />
+  </div>
+  <div
+    class="kw-menu__list"
+    role="menu"
+    [id]="menuId"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-label]="ariaLabel()"
+  >
+    <ng-content />
+  </div>
+</div>

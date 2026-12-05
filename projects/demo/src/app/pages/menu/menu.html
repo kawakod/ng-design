@@ -1,0 +1,215 @@
+<h1>KwMenu</h1>
+
+<p class="status" role="status">Last action: {{ lastAction() }}</p>
+
+<section aria-labelledby="positions">
+  <h2 id="positions">Positions</h2>
+  <div class="row">
+    @for (position of positions; track position) {
+      <button
+        kw-button
+        variant="outline"
+        [kwMenuTriggerFor]="positionMenu"
+        [kwMenuPosition]="position"
+      >
+        {{ position }}
+      </button>
+      <kw-menu #positionMenu="kwMenu">
+        <button kw-menu-item (click)="run(position + ': Rename')">Rename</button>
+        <button kw-menu-item (click)="run(position + ': Duplicate')">Duplicate</button>
+        <button kw-menu-item (click)="run(position + ': Archive')">Archive</button>
+      </kw-menu>
+    }
+  </div>
+  <p class="hint">
+    The menu flips above or to the left when it does not fit, and stays inside the window. Arrow
+    Right opens the side menus; Arrow Left closes them.
+  </p>
+</section>
+
+<section aria-labelledby="names">
+  <h2 id="names">Header and accessible name</h2>
+  <div class="row">
+    <button kw-button variant="outline" [kwMenuTriggerFor]="accountMenu">With header</button>
+    <kw-menu #accountMenu="kwMenu">
+      <span kw-menu-header>Signed in as ana&#64;example.com</span>
+      <button kw-menu-item (click)="run('Profile')">
+        <kw-icon name="user" />
+        Profile
+      </button>
+      <button kw-menu-item (click)="run('Settings')">
+        <kw-icon name="settings" />
+        Settings
+      </button>
+      <button kw-menu-item (click)="run('Sign out')">
+        <kw-icon name="logout" />
+        Sign out
+      </button>
+    </kw-menu>
+
+    <button
+      kw-button
+      variant="outline"
+      iconOnly
+      aria-label="More actions"
+      [kwMenuTriggerFor]="labelMenu"
+    >
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="5" cy="12" r="2" />
+        <circle cx="12" cy="12" r="2" />
+        <circle cx="19" cy="12" r="2" />
+      </svg>
+    </button>
+    <kw-menu #labelMenu="kwMenu" label="More actions">
+      <button kw-menu-item (click)="run('Pin')">Pin</button>
+      <button kw-menu-item (click)="run('Mute')">Mute</button>
+    </kw-menu>
+
+    <button kw-button variant="outline" [kwMenuTriggerFor]="triggerNamedMenu">
+      Named by trigger
+    </button>
+    <kw-menu #triggerNamedMenu="kwMenu">
+      <button kw-menu-item (click)="run('Cut')">Cut</button>
+      <button kw-menu-item (click)="run('Copy')">Copy</button>
+      <button kw-menu-item (click)="run('Paste')">Paste</button>
+    </kw-menu>
+  </div>
+  <p class="hint">
+    The menu is named by its header, then by <code>label</code>, then by the trigger. The header is
+    not part of the list of items.
+  </p>
+</section>
+
+<section aria-labelledby="icons">
+  <h2 id="icons">Icons and colors</h2>
+  <div class="row">
+    <button kw-button variant="outline" [kwMenuTriggerFor]="fileMenu">File actions</button>
+    <kw-menu #fileMenu="kwMenu">
+      <button kw-menu-item (click)="run('Edit')">
+        <kw-icon name="edit" />
+        Edit
+      </button>
+      <button kw-menu-item (click)="run('Copy link')">
+        <kw-icon name="copy" />
+        Copy link
+      </button>
+      <button kw-menu-item (click)="run('Share')">
+        <kw-icon name="share" />
+        Share
+      </button>
+      <button kw-menu-item (click)="run('Download')">
+        <kw-icon name="download" />
+        Download
+      </button>
+      <button kw-menu-item color="danger" (click)="run('Delete')">
+        <kw-icon name="trash" />
+        Delete
+      </button>
+    </kw-menu>
+
+    <button kw-button variant="outline" [kwMenuTriggerFor]="colorMenu">All colors</button>
+    <kw-menu #colorMenu="kwMenu" label="Colors">
+      @for (color of colors; track color) {
+        <button kw-menu-item [color]="color" (click)="run('Color: ' + color)">{{ color }}</button>
+      }
+    </kw-menu>
+  </div>
+  <p class="hint">Colored items darken on hover and focus to keep 4.5:1 contrast.</p>
+</section>
+
+<section aria-labelledby="active">
+  <h2 id="active">Active item</h2>
+  <div class="row">
+    <button kw-button variant="outline" [kwMenuTriggerFor]="navMenu">
+      Section: {{ currentSection() }}
+    </button>
+    <kw-menu #navMenu="kwMenu" label="Sections">
+      @for (section of sections; track section) {
+        <a
+          kw-menu-item
+          href="#active"
+          [active]="section === currentSection()"
+          (click)="selectSection(section, $event)"
+        >
+          {{ section }}
+        </a>
+      }
+    </kw-menu>
+
+    <button kw-button variant="outline" [kwMenuTriggerFor]="sortMenu">Sort: {{ sort() }}</button>
+    <kw-menu #sortMenu="kwMenu" label="Sort by">
+      @for (option of sortOptions; track option) {
+        <button kw-menu-item [active]="option === sort()" (click)="sort.set(option)">
+          {{ option }}
+        </button>
+      }
+    </kw-menu>
+  </div>
+  <p class="hint">
+    Links expose <code>aria-current="page"</code>; buttons expose <code>aria-current="true"</code>.
+  </p>
+</section>
+
+<section aria-labelledby="disabled">
+  <h2 id="disabled">Disabled items</h2>
+  <div class="row">
+    <button
+      kw-button
+      variant="outline"
+      [attr.aria-pressed]="disabledDemo()"
+      (click)="toggleDisabled()"
+    >
+      Toggle disabled
+    </button>
+    <button kw-button variant="outline" [kwMenuTriggerFor]="disabledMenu">Document</button>
+    <kw-menu #disabledMenu="kwMenu">
+      <button kw-menu-item (click)="run('Open')">Open</button>
+      <button kw-menu-item [disabled]="disabledDemo()" (click)="run('Publish')">Publish</button>
+      <a
+        kw-menu-item
+        href="#disabled"
+        [disabled]="disabledDemo()"
+        (click)="$event.preventDefault(); run('History')"
+      >
+        History
+      </a>
+      <button kw-menu-item (click)="run('Close')">Close</button>
+    </kw-menu>
+  </div>
+  <p class="hint">
+    Disabled items stay reachable with the arrow keys and are announced as unavailable, but do not
+    run their action.
+  </p>
+</section>
+
+<section aria-labelledby="hover">
+  <h2 id="hover">Open on hover</h2>
+  <div class="row">
+    <button kw-button variant="ghost" kwMenuOpenOnHover [kwMenuTriggerFor]="hoverMenu">
+      Hover me
+    </button>
+    <kw-menu #hoverMenu="kwMenu">
+      <button kw-menu-item (click)="run('Hover: New file')">New file</button>
+      <button kw-menu-item (click)="run('Hover: New folder')">New folder</button>
+    </kw-menu>
+  </div>
+  <p class="hint">
+    Only a mouse opens it on hover; touch and pen still use a tap, and the keyboard works as usual.
+  </p>
+</section>
+
+<section aria-labelledby="long">
+  <h2 id="long">Long menu</h2>
+  <div class="row">
+    <button kw-button variant="outline" [kwMenuTriggerFor]="countryMenu">Country</button>
+    <kw-menu #countryMenu="kwMenu" label="Country">
+      @for (country of countries; track country) {
+        <button kw-menu-item (click)="run('Country: ' + country)">{{ country }}</button>
+      }
+    </kw-menu>
+  </div>
+  <p class="hint">
+    The panel never grows past the window and scrolls. Type a letter to jump to the next country
+    that starts with it.
+  </p>
+</section>

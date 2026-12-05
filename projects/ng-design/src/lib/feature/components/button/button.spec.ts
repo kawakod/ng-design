@@ -2,8 +2,10 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { KwButton } from './button';
-import { KwButtonVariant } from './types/button.types';
+import { KwButtonSize, KwButtonVariant } from './types/button.types';
 import { KwColor } from '../../../core/theme/types/kw-color';
+import { KwIcon } from '../icon/icon';
+import { provideKwIcons } from '../icon/providers/icons.provider';
 
 @Component({
   selector: 'kw-test-button-host',
@@ -54,6 +56,37 @@ class AnchorHost {
 })
 class StaticAnchorHost {
   readonly clicks = signal(0);
+}
+
+@Component({
+  selector: 'kw-test-icon-host',
+  imports: [KwButton, KwIcon],
+  template: `
+    <button kw-button [loading]="loading()" [loadingText]="loadingText()">
+      <kw-icon kw-icon-start name="plus" />
+      Adicionar
+      <kw-icon kw-icon-end name="arrow" />
+    </button>
+  `,
+})
+class IconHost {
+  readonly loading = signal(false);
+  readonly loadingText = signal<string | undefined>(undefined);
+}
+
+@Component({
+  selector: 'kw-test-icon-only-host',
+  imports: [KwButton, KwIcon],
+  template: `
+    <button kw-button iconOnly [size]="size()" [attr.aria-label]="ariaLabel()">
+      <kw-icon name="plus" [label]="iconLabel()" />
+    </button>
+  `,
+})
+class IconOnlyHost {
+  readonly size = signal<KwButtonSize>('md');
+  readonly ariaLabel = signal<string | null>(null);
+  readonly iconLabel = signal<string | undefined>(undefined);
 }
 
 describe('KwButton', () => {
@@ -180,6 +213,121 @@ describe('KwButton', () => {
 
       expect(fixture.componentInstance.clicks()).toBe(0);
       expect(event.defaultPrevented).toBe(true);
+    });
+  });
+  describe('com <kw-icon> nos slots', () => {
+    let fixture: ComponentFixture<IconHost>;
+    let host: IconHost;
+    let el: HTMLButtonElement;
+
+    beforeEach(async () => {
+      TestBed.configureTestingModule({
+        providers: [
+          provideKwIcons({
+            plus: '<path d="M12 5v14M5 12h14" />',
+            arrow: '<path d="M5 12h14M13 6l6 6-6 6" />',
+          }),
+        ],
+      });
+      fixture = TestBed.createComponent(IconHost);
+      host = fixture.componentInstance;
+      el = fixture.nativeElement.querySelector('button');
+      await fixture.whenStable();
+    });
+
+    it('projeta início, texto e fim nessa ordem dentro de .kw-button__content', () => {
+      const content = el.querySelector('.kw-button__content') as HTMLElement;
+      const nodes = Array.from(content.childNodes).filter(
+        (node) => node.nodeType === Node.ELEMENT_NODE || !!node.textContent?.trim(),
+      );
+
+      expect(nodes.length).toBe(3);
+      expect((nodes[0] as HTMLElement).tagName).toBe('KW-ICON');
+      expect((nodes[0] as HTMLElement).getAttribute('name')).toBe('plus');
+      expect(nodes[1].textContent?.trim()).toBe('Adicionar');
+      expect((nodes[2] as HTMLElement).tagName).toBe('KW-ICON');
+      expect((nodes[2] as HTMLElement).getAttribute('name')).toBe('arrow');
+    });
+
+    it('deixa os ícones sem label com aria-hidden="true"', () => {
+      const icons = el.querySelectorAll('kw-icon');
+
+      expect(icons.length).toBe(2);
+      icons.forEach((icon) => {
+        expect(icon.getAttribute('aria-hidden')).toBe('true');
+        expect(icon.hasAttribute('aria-label')).toBe(false);
+      });
+    });
+
+    it('com loading e loadingText esconde o conteúdo, ícones inclusive', async () => {
+      host.loading.set(true);
+      host.loadingText.set('Salvando...');
+      await fixture.whenStable();
+
+      const content = el.querySelector('.kw-button__content') as HTMLElement;
+      expect(content.getAttribute('aria-hidden')).toBe('true');
+      expect(content.querySelectorAll('kw-icon').length).toBe(2);
+      expect(el.querySelector('.kw-button__loading-text')?.textContent).toContain('Salvando...');
+    });
+  });
+
+  describe('size e iconOnly', () => {
+    let fixture: ComponentFixture<IconOnlyHost>;
+    let host: IconOnlyHost;
+    let el: HTMLButtonElement;
+    let warn: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [provideKwIcons({ plus: '<path d="M12 5v14M5 12h14" />' })],
+      });
+      warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      fixture = TestBed.createComponent(IconOnlyHost);
+      host = fixture.componentInstance;
+      el = fixture.nativeElement.querySelector('button');
+    });
+
+    afterEach(() => warn.mockRestore());
+
+    it('usa md por padrão e troca a classe de tamanho', async () => {
+      host.ariaLabel.set('Adicionar');
+      await fixture.whenStable();
+      expect(el.classList).toContain('kw-button--md');
+      expect(el.classList).toContain('kw-button--icon-only');
+
+      host.size.set('lg');
+      await fixture.whenStable();
+      expect(el.classList).toContain('kw-button--lg');
+      expect(el.classList).not.toContain('kw-button--md');
+    });
+
+    it('avisa em dev quando não há nome acessível, uma vez só', async () => {
+      await fixture.whenStable();
+      host.size.set('sm');
+      await fixture.whenStable();
+
+      const calls = warn.mock.calls.filter((args: unknown[]) =>
+        String(args[0]).includes('[KwButton]'),
+      );
+      expect(calls.length).toBe(1);
+    });
+
+    it('não avisa com aria-label no botão', async () => {
+      host.ariaLabel.set('Adicionar');
+      await fixture.whenStable();
+
+      expect(warn.mock.calls.some((args: unknown[]) => String(args[0]).includes('[KwButton]'))).toBe(
+        false,
+      );
+    });
+
+    it('não avisa com label no kw-icon', async () => {
+      host.iconLabel.set('Adicionar');
+      await fixture.whenStable();
+
+      expect(warn.mock.calls.some((args: unknown[]) => String(args[0]).includes('[KwButton]'))).toBe(
+        false,
+      );
     });
   });
 });

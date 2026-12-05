@@ -1,1 +1,47 @@
-<router-outlet />
+<a class="skip-link" href="#main" (click)="$event.preventDefault(); main.focus()"
+  >Skip to content</a
+>
+
+<div class="shell">
+  <header class="sidebar">
+    <div class="sidebar__bar">
+      <a class="brand" routerLink="/">ng-design</a>
+      <button
+        kw-button
+        iconOnly
+        variant="ghost"
+        color="secondary"
+        class="nav-toggle"
+        type="button"
+        [attr.aria-label]="navOpen() ? 'Close navigation' : 'Open navigation'"
+        [attr.aria-expanded]="navOpen()"
+        aria-controls="demo-nav"
+        (click)="toggleNav()"
+      >
+        <kw-icon [name]="navOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+
+    <nav id="demo-nav" class="nav" [class.nav--open]="navOpen()" aria-label="Examples">
+      <h2 class="nav__title" id="nav-components">Components</h2>
+      <ul class="nav__list" aria-labelledby="nav-components">
+        @for (item of items; track item.path) {
+          <li>
+            <a
+              class="nav__link"
+              [routerLink]="item.path"
+              routerLinkActive="nav__link--active"
+              ariaCurrentWhenActive="page"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </header>
+
+  <main #main id="main" class="content" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>

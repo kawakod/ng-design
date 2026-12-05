@@ -1,9 +1,64 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { KwButton, KwIcon, provideKwIcons } from '@kawakod/ng-design';
+import { filter, skip } from 'rxjs';
+
+interface NavItem {
+  readonly path: string;
+  readonly label: string;
+}
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, KwButton, KwIcon],
   templateUrl: './app.html',
+  styleUrl: './app.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideKwIcons({
+      menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+      close: '<path d="M18 6 6 18M6 6l12 12"/>',
+    }),
+  ],
 })
-export class App {}
+export class App {
+  protected readonly items: readonly NavItem[] = [
+    { path: '/button', label: 'Button' },
+    { path: '/icon', label: 'Icon' },
+    { path: '/spinner', label: 'Spinner' },
+    { path: '/menu', label: 'Menu' },
+    { path: '/form-field', label: 'Form field' },
+  ];
+
+  /** Lista de navegação aberta em telas estreitas. Em telas largas ela fica sempre visível. */
+  protected readonly navOpen = signal(false);
+
+  private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+
+  constructor() {
+    // A cada troca de página (menos a primeira), fecha a lista no mobile e leva o foco ao
+    // conteúdo, para o leitor de tela começar pela página nova e não pelo link clicado.
+    inject(Router)
+      .events.pipe(
+        filter((event) => event instanceof NavigationEnd),
+        skip(1),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        this.navOpen.set(false);
+        this.main().nativeElement.focus({ preventScroll: true });
+      });
+  }
+
+  protected toggleNav(): void {
+    this.navOpen.update((open) => !open);
+  }
+}

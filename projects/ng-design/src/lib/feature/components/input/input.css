@@ -1,0 +1,39 @@
+@reference "../../../core/theme/tailwind.css";
+
+/* Borda com `--kw-color-border-strong` (3:1 contra surface e background, WCAG 1.4.11): o fundo
+   do campo quase não difere da página, então a borda é o único contorno. */
+:where(.kw-input) {
+  @apply w-full px-3 py-2 rounded-md font-sans bg-surface text-text appearance-none;
+  border: 1px solid var(--kw-color-border-strong, var(--kw-color-border));
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+:where(.kw-input)::placeholder {
+  @apply text-text-muted;
+}
+
+:where(.kw-input:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+/* Somente leitura: fundo da página, para não se confundir com o campo editável. */
+:where(.kw-input[readonly]) {
+  @apply bg-background;
+}
+
+:where(.kw-input:disabled) {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+:where(.kw-input--invalid) {
+  @apply border-danger;
+}
+
+:where(.kw-input--invalid:focus-visible) {
+  outline-color: var(--kw-color-danger);
+}

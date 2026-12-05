@@ -4,6 +4,7 @@
   --kw-color-text:       #f1f5f9;
   --kw-color-text-muted: #94a3b8;
   --kw-color-border:     #1f2937;
+  --kw-color-border-strong: #64748b;
 
   --kw-color-primary:   #818cf8;  --kw-color-on-primary:   #1e1b4b;
   --kw-color-secondary: #2dd4bf;  --kw-color-on-secondary: #042f2e;
@@ -11,6 +12,13 @@
   --kw-color-warning:   #fbbf24;  --kw-color-on-warning:   #1c1917;
   --kw-color-danger:    #f87171;  --kw-color-on-danger:    #450a0a;
   --kw-color-info:      #38bdf8;  --kw-color-on-info:      #082f49;
+
+  --kw-chart-1: #60a5fa;
+  --kw-chart-2: #fde047;
+  --kw-chart-3: #db2777;
+  --kw-chart-4: #67e8f9;
+  --kw-chart-5: #fb923c;
+  --kw-chart-6: #6366f1;
 
   --kw-color-primary-hover: color-mix(in oklab, var(--kw-color-primary), white 15%);
   --kw-color-secondary-hover: color-mix(in oklab, var(--kw-color-secondary), white 15%);

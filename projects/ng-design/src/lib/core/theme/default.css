@@ -4,6 +4,7 @@
   --kw-color-text:       #0f172a;
   --kw-color-text-muted: #64748b;
   --kw-color-border:     #e2e8f0;
+  --kw-color-border-strong: #64748b;
 
   --kw-color-primary:   #4f46e5;  --kw-color-on-primary:   #ffffff;
   --kw-color-secondary: #0f766e;  --kw-color-on-secondary: #ffffff;
@@ -11,6 +12,13 @@
   --kw-color-warning:   #b45309;  --kw-color-on-warning:   #ffffff;
   --kw-color-danger:    #b91c1c;  --kw-color-on-danger:    #ffffff;
   --kw-color-info:      #0369a1;  --kw-color-on-info:      #ffffff;
+
+  --kw-chart-1: #4f46e5;
+  --kw-chart-2: #a16207;
+  --kw-chart-3: #ec4899;
+  --kw-chart-4: #0f172a;
+  --kw-chart-5: #7c2d12;
+  --kw-chart-6: #4c1d95;
 
   --kw-spacing:   0.25rem;
   --kw-radius-md: 0.5rem;

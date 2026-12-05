@@ -1,0 +1,147 @@
+<header class="header">
+  <h1>KwFormField and KwInput</h1>
+  <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
+    Dark theme
+  </button>
+</header>
+
+<section aria-labelledby="signal-forms">
+  <h2 id="signal-forms">Signal Forms</h2>
+  <form class="form" [formRoot]="signupForm">
+    <kw-form-field>
+      <label kw-label>Name</label>
+      <input kw-input [formField]="signupForm.name" autocomplete="name" />
+      <span kw-hint>As shown on your profile.</span>
+      <span kw-hint align="end">{{ signupForm.name().value().length }}/40</span>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>Email</label>
+      <input kw-input type="email" [formField]="signupForm.email" autocomplete="email" />
+      <span kw-hint>We only use it to reply to you.</span>
+    </kw-form-field>
+
+    <div class="actions">
+      <button kw-button type="submit">Sign up</button>
+      @if (signupSent()) {
+        <span class="hint" role="status">Sent.</span>
+      }
+    </div>
+  </form>
+  <p class="hint">
+    Messages come from the schema (<code>required(p.name, &#123; message &#125;)</code>) and take
+    priority over <code>provideKwErrorMessages</code>. Submitting marks every field as touched. The
+    hint stays visible next to the error.
+  </p>
+</section>
+
+<section aria-labelledby="reactive-forms">
+  <h2 id="reactive-forms">Reactive forms</h2>
+  <form class="form" [formGroup]="profile" (ngSubmit)="saveProfile()" novalidate>
+    <kw-form-field>
+      <label kw-label>Email</label>
+      <input kw-input type="email" formControlName="email" autocomplete="email" />
+      <span kw-hint>Validators.required and Validators.email.</span>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>Password</label>
+      <input kw-input type="password" formControlName="password" autocomplete="new-password" />
+      <span kw-hint>At least 8 characters.</span>
+    </kw-form-field>
+
+    <div class="actions">
+      <button kw-button type="submit">Save</button>
+      @if (profileSent()) {
+        <span class="hint" role="status">Saved.</span>
+      }
+    </div>
+  </form>
+  <p class="hint">
+    Errors appear after the field is touched or changed, or after the form is submitted. Messages
+    come from <code>provideKwErrorMessages</code>.
+  </p>
+</section>
+
+<section aria-labelledby="required">
+  <h2 id="required">Required</h2>
+  <div class="grid">
+    <kw-form-field>
+      <label kw-label>Native attribute</label>
+      <input kw-input required />
+      <span kw-hint>The <code>required</code> attribute.</span>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>Validators.required</label>
+      <input kw-input [formControl]="requiredControl" />
+      <span kw-hint>No attribute: announced through aria-required.</span>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>required()</label>
+      <input kw-input [formField]="requiredForm.name" />
+      <span kw-hint>Signal Forms.</span>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>Optional</label>
+      <input kw-input />
+      <span kw-hint>No asterisk.</span>
+    </kw-form-field>
+  </div>
+  <p class="hint">
+    The asterisk is visual only and stays out of the accessible name; screen readers get
+    <code>aria-required="true"</code>.
+  </p>
+</section>
+
+<section aria-labelledby="errors">
+  <h2 id="errors">Automatic and projected errors</h2>
+  <div class="grid">
+    <kw-form-field>
+      <label kw-label>Automatic</label>
+      <input kw-input [formControl]="autoControl" />
+      <span kw-hint>At least 3 characters.</span>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>Projected</label>
+      <input kw-input [formField]="codeForm.code" placeholder="ABC" />
+      <span kw-hint>Three uppercase letters.</span>
+      @if (hasKind(codeForm.code().errors(), 'required')) {
+        <span kw-error>Enter the code.</span>
+      }
+      @if (hasKind(codeForm.code().errors(), 'pattern')) {
+        <span kw-error>Use three uppercase letters, like ABC.</span>
+      }
+    </kw-form-field>
+  </div>
+  <p class="hint">
+    A projected <code>kw-error</code> replaces the automatic message. Both live in a polite live
+    region, so a new error is announced.
+  </p>
+</section>
+
+<section aria-labelledby="states">
+  <h2 id="states">Disabled and readonly</h2>
+  <div class="grid">
+    <kw-form-field>
+      <label kw-label>Disabled</label>
+      <input kw-input disabled value="Cannot change" />
+      <span kw-hint>Dimmed, with the label dimmed too.</span>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>Readonly</label>
+      <input kw-input readonly value="Read only" />
+      <span kw-hint>Page background, still focusable and selectable.</span>
+    </kw-form-field>
+
+    <kw-form-field>
+      <label kw-label>readonly()</label>
+      <input kw-input [formField]="accountForm.id" />
+      <span kw-hint>Readonly from the Signal Forms schema.</span>
+    </kw-form-field>
+  </div>
+</section>

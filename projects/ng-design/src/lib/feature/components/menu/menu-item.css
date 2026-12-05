@@ -1,0 +1,197 @@
+/* Item com 36px de altura (8px + 20px + 8px), acima dos 24px da WCAG 2.5.8. */
+:where(.kw-menu-item) {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 2);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 2);
+  border: 0;
+  border-radius: var(--kw-radius-sm, calc(var(--kw-radius-md) * 0.5));
+  background: transparent;
+  color: var(--kw-color-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Hover só onde há ponteiro que paira: no toque, o :hover ficaria "grudado" depois do toque. */
+@media (hover: hover) {
+  :where(.kw-menu-item:hover:not([aria-disabled='true'])) {
+    background: var(
+      --kw-menu-item-hover,
+      color-mix(in oklab, var(--kw-color-surface), var(--kw-color-text) 10%)
+    );
+  }
+}
+
+:where(.kw-menu-item:focus-visible) {
+  background: var(
+    --kw-menu-item-hover,
+    color-mix(in oklab, var(--kw-color-surface), var(--kw-color-text) 10%)
+  );
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+/*
+ * Cores de intenção. No hover e no foco o texto usa a variante -hover (mais escura no claro, mais
+ * clara no escuro) para manter 4,5:1 sobre o fundo de hover.
+ */
+:where(.kw-menu-item--primary) {
+  color: var(--kw-color-primary);
+}
+@media (hover: hover) {
+  :where(.kw-menu-item--primary:hover:not([aria-disabled='true'])) {
+    color: var(--kw-color-primary-hover, color-mix(in oklab, var(--kw-color-primary), black 12%));
+  }
+}
+:where(.kw-menu-item--primary:focus-visible) {
+  color: var(--kw-color-primary-hover, color-mix(in oklab, var(--kw-color-primary), black 12%));
+}
+
+:where(.kw-menu-item--secondary) {
+  color: var(--kw-color-secondary);
+}
+@media (hover: hover) {
+  :where(.kw-menu-item--secondary:hover:not([aria-disabled='true'])) {
+    color: var(
+      --kw-color-secondary-hover,
+      color-mix(in oklab, var(--kw-color-secondary), black 12%)
+    );
+  }
+}
+:where(.kw-menu-item--secondary:focus-visible) {
+  color: var(--kw-color-secondary-hover, color-mix(in oklab, var(--kw-color-secondary), black 12%));
+}
+
+:where(.kw-menu-item--success) {
+  color: var(--kw-color-success);
+}
+@media (hover: hover) {
+  :where(.kw-menu-item--success:hover:not([aria-disabled='true'])) {
+    color: var(--kw-color-success-hover, color-mix(in oklab, var(--kw-color-success), black 12%));
+  }
+}
+:where(.kw-menu-item--success:focus-visible) {
+  color: var(--kw-color-success-hover, color-mix(in oklab, var(--kw-color-success), black 12%));
+}
+
+:where(.kw-menu-item--warning) {
+  color: var(--kw-color-warning);
+}
+@media (hover: hover) {
+  :where(.kw-menu-item--warning:hover:not([aria-disabled='true'])) {
+    color: var(--kw-color-warning-hover, color-mix(in oklab, var(--kw-color-warning), black 12%));
+  }
+}
+:where(.kw-menu-item--warning:focus-visible) {
+  color: var(--kw-color-warning-hover, color-mix(in oklab, var(--kw-color-warning), black 12%));
+}
+
+:where(.kw-menu-item--danger) {
+  color: var(--kw-color-danger);
+}
+@media (hover: hover) {
+  :where(.kw-menu-item--danger:hover:not([aria-disabled='true'])) {
+    color: var(--kw-color-danger-hover, color-mix(in oklab, var(--kw-color-danger), black 12%));
+  }
+}
+:where(.kw-menu-item--danger:focus-visible) {
+  color: var(--kw-color-danger-hover, color-mix(in oklab, var(--kw-color-danger), black 12%));
+}
+
+:where(.kw-menu-item--info) {
+  color: var(--kw-color-info);
+}
+@media (hover: hover) {
+  :where(.kw-menu-item--info:hover:not([aria-disabled='true'])) {
+    color: var(--kw-color-info-hover, color-mix(in oklab, var(--kw-color-info), black 12%));
+  }
+}
+:where(.kw-menu-item--info:focus-visible) {
+  color: var(--kw-color-info-hover, color-mix(in oklab, var(--kw-color-info), black 12%));
+}
+
+/* Item atual (ex.: página aberta num menu de navegação): fundo suave e texto na cor primária. */
+:where(.kw-menu-item--active) {
+  background: var(
+    --kw-menu-item-active-background,
+    color-mix(in oklab, var(--kw-color-primary) 12%, transparent)
+  );
+  color: var(--kw-menu-item-active-color, var(--kw-color-primary));
+}
+
+/*
+ * Hover e foco do item atual: uma camada primária de 10% sobre o fundo do ativo (que continua
+ * sobrescrevível) e o texto na variante -hover.
+ */
+@media (hover: hover) {
+  :where(.kw-menu-item--active:hover:not([aria-disabled='true'])) {
+    background:
+      linear-gradient(
+        color-mix(in oklab, var(--kw-color-primary) 10%, transparent),
+        color-mix(in oklab, var(--kw-color-primary) 10%, transparent)
+      ),
+      var(
+        --kw-menu-item-active-background,
+        color-mix(in oklab, var(--kw-color-primary) 12%, transparent)
+      );
+    color: var(
+      --kw-menu-item-active-color,
+      var(--kw-color-primary-hover, color-mix(in oklab, var(--kw-color-primary), black 12%))
+    );
+  }
+}
+
+:where(.kw-menu-item--active:focus-visible) {
+  background:
+    linear-gradient(
+      color-mix(in oklab, var(--kw-color-primary) 10%, transparent),
+      color-mix(in oklab, var(--kw-color-primary) 10%, transparent)
+    ),
+    var(
+      --kw-menu-item-active-background,
+      color-mix(in oklab, var(--kw-color-primary) 12%, transparent)
+    );
+  color: var(
+    --kw-menu-item-active-color,
+    var(--kw-color-primary-hover, color-mix(in oklab, var(--kw-color-primary), black 12%))
+  );
+}
+
+/*
+ * Desabilitado: continua focável (APG), sem hover e com o cursor de bloqueio. A opacidade vai no
+ * conteúdo, não no item, para o anel de foco manter o contraste.
+ */
+:where(.kw-menu-item[aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+:where(.kw-menu-item[aria-disabled='true']) > :where(.kw-menu-item__icon, .kw-menu-item__label) {
+  opacity: 0.5;
+}
+
+:where(.kw-menu-item__icon) {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--kw-icon-size, 1.25em);
+  height: var(--kw-icon-size, 1.25em);
+}
+
+:where(.kw-menu-item__icon) > :where(kw-icon, svg) {
+  width: 100%;
+  height: 100%;
+}
+
+:where(.kw-menu-item__icon:empty) {
+  display: none;
+}
+
+:where(.kw-menu-item__label) {
+  flex: 1;
+  min-width: 0;
+}

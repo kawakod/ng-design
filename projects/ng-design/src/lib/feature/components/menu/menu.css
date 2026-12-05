@@ -1,0 +1,54 @@
+:where(.kw-menu) {
+  display: contents;
+}
+
+/*
+ * Posição vem do KwMenuTrigger (top e left inline); fixed evita cortes por ancestrais com overflow.
+ * A altura máxima deixa 4px de folga em cima e embaixo (o GAP do gatilho), e o menu longo rola.
+ */
+:where(.kw-menu__panel) {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  min-width: 200px;
+  max-height: calc(100dvh - 8px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: calc(var(--kw-spacing) * 1.5);
+  flex-direction: column;
+  gap: var(--kw-spacing);
+  background: var(--kw-menu-background, var(--kw-color-surface));
+  color: var(--kw-color-text);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-md);
+  /* Sombra discreta: a superfície e a borda quase não se distinguem do fundo da página. */
+  box-shadow: var(
+    --kw-menu-shadow,
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1)
+  );
+  font-family: var(--kw-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+:where(.kw-menu__panel:popover-open) {
+  display: flex;
+}
+
+:where(.kw-menu__header) {
+  padding: calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 2);
+  border-bottom: 1px solid var(--kw-color-border);
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-menu__header:empty) {
+  display: none;
+}
+
+:where(.kw-menu__list) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kw-spacing);
+}

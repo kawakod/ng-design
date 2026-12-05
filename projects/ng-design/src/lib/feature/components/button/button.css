@@ -6,6 +6,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
+  --kw-icon-size: var(--kw-button-icon-size, 1.25em);
   transition:
     background 150ms ease,
     border-color 150ms ease,
@@ -215,8 +216,47 @@
   color: var(--kw-color-info-hover, color-mix(in oklab, var(--kw-color-info), black 12%));
 }
 
+/*
+ * Tamanhos. `md` é o padrão da regra base (.kw-button). Com `iconOnly`, o botão vira um quadrado de
+ * tamanho fixo e o ícone acompanha. `--kw-button-icon-size` (definido pelo app em qualquer ancestral)
+ * continua tendo prioridade sobre o tamanho do ícone de cada tamanho.
+ */
+:where(.kw-button--sm) {
+  @apply px-3 py-1.5;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+:where(.kw-button--lg) {
+  @apply px-5 py-2.5;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
 :where(.kw-button--icon-only) {
-  @apply p-2 gap-0 aspect-square;
+  @apply p-0 gap-0;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  --kw-icon-size: var(--kw-button-icon-size, 1.25rem);
+}
+
+:where(.kw-button--icon-only.kw-button--sm) {
+  width: 2rem;
+  height: 2rem;
+  --kw-icon-size: var(--kw-button-icon-size, 1rem);
+}
+
+:where(.kw-button--icon-only.kw-button--lg) {
+  width: 3rem;
+  height: 3rem;
+  --kw-icon-size: var(--kw-button-icon-size, 1.5rem);
+}
+
+:where(.kw-button--icon-only) :where(.kw-button__content) > svg {
+  width: var(--kw-icon-size);
+  height: var(--kw-icon-size);
+  flex-shrink: 0;
 }
 :where(.kw-button--custom) {
   @apply p-0 gap-0;

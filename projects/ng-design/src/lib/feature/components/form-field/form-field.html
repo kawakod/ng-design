@@ -1,0 +1,12 @@
+<ng-content select="[kw-label]" />
+<ng-content />
+<div class="kw-form-field__hints">
+  <ng-content select="[kw-hint]" />
+</div>
+<!-- Sempre renderizado: a região viva precisa existir antes do erro para ele ser anunciado. -->
+<div class="kw-form-field__errors" aria-live="polite">
+  <ng-content select="[kw-error]" />
+  @if (autoError(); as message) {
+    <span class="kw-error" [id]="autoErrorId">{{ message }}</span>
+  }
+</div>

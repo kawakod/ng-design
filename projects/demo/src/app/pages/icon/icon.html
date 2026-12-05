@@ -1,0 +1,36 @@
+<h1>KwIcon</h1>
+
+<section aria-labelledby="registry">
+  <h2 id="registry">Registro</h2>
+  <div class="row">
+    @for (name of names; track name) {
+      <span class="item"><kw-icon [name]="name" /> {{ name }}</span>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="sizes">
+  <h2 id="sizes">Tamanhos</h2>
+  <div class="row">
+    @for (size of sizes; track size) {
+      <span class="item"><kw-icon name="search" [size]="size" /> {{ size }}</span>
+    }
+    <span class="item"><kw-icon name="search" /> sem size (1.5rem)</span>
+  </div>
+</section>
+
+<section aria-labelledby="context">
+  <h2 id="context">Tamanho herdado do contexto</h2>
+  <div class="row context">
+    <span class="item"><kw-icon name="check" /> herda 1rem</span>
+    <span class="item"><kw-icon name="check" size="lg" /> size="lg" vale no contexto</span>
+  </div>
+</section>
+
+<section aria-labelledby="a11y">
+  <h2 id="a11y">Acessibilidade</h2>
+  <div class="row">
+    <span class="item"><kw-icon name="trash" /> Excluir (decorativo, ao lado de texto)</span>
+    <span class="item"><kw-icon name="trash" label="Excluir item" /> com label (role="img")</span>
+  </div>
+</section>

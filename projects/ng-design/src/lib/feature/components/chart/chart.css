@@ -1,0 +1,270 @@
+/*
+ * Estilos comuns aos gráficos (kw-bar-chart, kw-line-chart, kw-pie-chart).
+ *
+ * Tokens:
+ * - --kw-chart-1 … --kw-chart-6: paleta categórica das séries (na pizza, das fatias), definida nos
+ *   temas. Pode ser trocada por tela ou por gráfico, sem mexer no tema geral, redefinindo os tokens
+ *   num ancestral (ex.: `.tela-vendas { --kw-chart-1: … }`). Sem eles, as cores de intenção, nesta
+ *   ordem: primary, secondary, success, warning, danger e info. Uma série com `color` ignora a
+ *   paleta. Da 7ª série em diante vale --kw-chart-N, se definido, ou a paleta se repete.
+ * - --kw-chart-soft-opacity: opacidade do preenchimento da parte suave (padrão 0.35). O
+ *   preenchimento sozinho fica abaixo de 3:1; quem separa a parte suave é o tracejado na cor da
+ *   série (stroke-width 1,5).
+ * - --kw-chart-height: altura da área de desenho das barras verticais e das linhas (padrão 280px).
+ * - --kw-chart-group-min-width: largura mínima de cada grupo nas barras verticais e nas linhas
+ *   (padrão 48px). Abaixo dela, o gráfico rola na horizontal dentro do próprio componente.
+ *
+ * O grupo selecionado é marcado por um indicador de 2px em --kw-color-text e rótulo em peso 600, com
+ * fundo transparente, para que o caption mantenha 4,5:1 nos dois temas. O caption não depende só da
+ * cor: o texto dele carrega o sinal (+/−).
+ *
+ * Internos, definidos por cada gráfico: --kw-chart-series (cor da série do elemento) e
+ * --kw-chart-plot-height.
+ */
+
+/* Raiz comum dos subcomponentes. */
+:where(.kw-bar-chart, .kw-line-chart, .kw-pie-chart) {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--kw-spacing) * 3);
+  width: 100%;
+  min-width: 0;
+  color: var(--kw-color-text);
+  font-family: var(--kw-font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Legenda: uma amostra por série e, se houver valores previstos, as amostras das partes. */
+:where(.kw-chart__legend) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.kw-chart__legend-item) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 1.5);
+}
+
+:where(.kw-chart__legend-item--part) {
+  --kw-chart-series: var(--kw-color-text-muted);
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-chart__swatch) {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  overflow: visible;
+}
+
+:where(.kw-chart__swatch-solid) {
+  fill: var(--kw-chart-series, var(--kw-color-text-muted));
+}
+
+:where(.kw-chart__swatch-soft) {
+  fill: var(--kw-chart-series, var(--kw-color-text-muted));
+  fill-opacity: var(--kw-chart-soft-opacity, 0.35);
+  stroke: var(--kw-chart-series, var(--kw-color-text-muted));
+  stroke-width: 1.5;
+  stroke-dasharray: 2 1.5;
+}
+
+/* Estado vazio: sem grupos ou sem séries, no lugar do eixo e dos grupos. */
+:where(.kw-chart__empty) {
+  margin: 0;
+  padding: calc(var(--kw-spacing) * 4) 0;
+  color: var(--kw-color-text-muted);
+  text-align: center;
+}
+
+/* Corpo dos gráficos com eixo vertical: eixo fixo à esquerda e a área dos grupos, que rola. */
+:where(.kw-chart__body) {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  padding-top: calc(var(--kw-spacing) * 2);
+}
+
+/*
+ * Os rótulos têm altura zero e ficam distribuídos de ponta a ponta, então cada um se centraliza
+ * na linha de grade correspondente. A margem superior acompanha o padding da área que rola.
+ */
+:where(.kw-chart__axis) {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--kw-chart-plot-height);
+  margin-top: 4px;
+  padding-right: calc(var(--kw-spacing) * 2);
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-chart__axis-label) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 0;
+  white-space: nowrap;
+}
+
+/*
+ * A rolagem horizontal fica aqui dentro: `contain: inline-size` impede que o conteúdo largo empurre
+ * a largura da página. O padding de 4px dá espaço ao anel de foco (2px + 2px de afastamento).
+ */
+:where(.kw-chart__scroll) {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  contain: inline-size;
+}
+
+:where(.kw-chart__grid) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--kw-chart-plot-height);
+  overflow: visible;
+  pointer-events: none;
+}
+
+:where(.kw-chart__grid-line) {
+  stroke: var(--kw-color-border);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+:where(.kw-chart__grid-line--base) {
+  stroke: var(--kw-color-text-muted);
+}
+
+/* Grupo: a faixa inteira é o alvo de clique e de foco. */
+:where(.kw-chart__group) {
+  box-sizing: border-box;
+  border-radius: var(--kw-radius-sm, calc(var(--kw-radius-md) * 0.5));
+  color: var(--kw-color-text-muted);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+:where(.kw-chart__group:hover) {
+  background: color-mix(in oklab, var(--kw-color-text) 3%, transparent);
+}
+
+/*
+ * Selecionado: indicador de 2px na base do grupo, sem fundo, para não baixar o contraste do caption
+ * (o fundo de 6% deixava o caption abaixo de 4,5:1 no tema claro).
+ */
+:where(.kw-chart__group--selected),
+:where(.kw-chart__group--selected:hover) {
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--kw-color-text);
+}
+
+:where(.kw-chart__group:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+:where(.kw-chart__label, .kw-chart__caption) {
+  white-space: nowrap;
+}
+
+:where(.kw-chart__group--selected .kw-chart__label) {
+  color: var(--kw-color-text);
+  font-weight: 600;
+}
+
+:where(.kw-chart__caption) {
+  font-weight: 600;
+}
+
+:where(.kw-chart__caption--default) {
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-chart__caption--positive) {
+  color: var(--kw-color-success);
+}
+
+:where(.kw-chart__caption--negative) {
+  color: var(--kw-color-danger);
+}
+
+/* Tooltip: dentro do host, junto do grupo; a largura máxima é calculada pelo componente. */
+:where(.kw-chart__tooltip) {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kw-spacing);
+  width: max-content;
+  padding: calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 3);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-sm, calc(var(--kw-radius-md) * 0.5));
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text);
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+:where(.kw-chart__tooltip-title, .kw-chart__tooltip-caption) {
+  font-weight: 600;
+}
+
+:where(.kw-chart__tooltip-row) {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.kw-chart__tooltip-series) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 1.5);
+}
+
+:where(.kw-chart__tooltip-values) {
+  padding-left: calc(12px + var(--kw-spacing) * 1.5);
+  color: var(--kw-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.kw-chart__group) {
+    transition: none;
+  }
+}
+
+/*
+ * Alto contraste: o navegador remove o box-shadow do indicador, então o selecionado ganha um
+ * contorno interno em CanvasText. O foco fica por fora, em Highlight, e prevalece quando o grupo
+ * selecionado também tem foco (o rótulo em peso 600 e o aria-pressed continuam marcando a seleção).
+ */
+@media (forced-colors: active) {
+  :where(.kw-chart__group--selected) {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+
+  :where(.kw-chart__group:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

@@ -10,6 +10,7 @@
   --color-text:       var(--kw-color-text);
   --color-text-muted: var(--kw-color-text-muted);
   --color-border:     var(--kw-color-border);
+  --color-border-strong: var(--kw-color-border-strong, var(--kw-color-border));
 
   --color-primary:       var(--kw-color-primary);
   --color-on-primary:    var(--kw-color-on-primary);

@@ -48,8 +48,6 @@ A estrutura de pastas da lib de origem (`projects/ui`) é mantida e o prefixo `k
 
 Código TypeScript novo ou adaptado segue a regra de usuário: nada de constante, função ou objeto solto acima da classe.
 
-**Pendente conhecido:** o `KwIconButton` tem o mesmo problema de desabilitar que o `KwButton` tinha. Ao migrá-lo, aplique a mesma correção: inputs `disabled` e `disabledInteractive`, com `<a>` e `aria-disabled` bloqueando clique e navegação. Lembre que `[attr.aria-disabled]` dinâmico não tem efeito por colisão de host binding, então o caminho é `[disabled]`.
-
 ## Adiado
 
 - Workflows do GitHub Actions (deploy da demo no Pages e publicação no npm), por decisão do usuário. Precedente: `angular-kawa-ui/.github/workflows/`.
