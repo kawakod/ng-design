@@ -1,0 +1,95 @@
+@reference "../../../core/theme/tailwind.css";
+
+/*
+ * Cabeçalho ordenável. O `th` vira a referência do `::after` do botão, que cobre a célula
+ * inteira: a área de clique é a célula, não só o texto (alvo de toque maior). O `isolation`
+ * deixa o `::after` (z-index -1) acima do fundo do `th` e abaixo do texto.
+ */
+:where(.kw-sort-header) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* O botão herda fonte, cor e alinhamento do `th` e ocupa a largura da célula. */
+:where(.kw-sort-header__button) {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 1.5);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  border-radius: var(--kw-radius-sm, calc(var(--kw-radius-md) / 2));
+}
+
+:where(.kw-sort-header__button)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+:where(.kw-sort-header__button:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+:where(.kw-sort-header__label) {
+  min-width: 0;
+}
+
+/*
+ * Ícone: sem ordem, setas neutras em `text-muted` (sempre visíveis, para a ordenação não depender
+ * de hover); na coluna ativa, a seta do sentido na cor do texto.
+ */
+:where(.kw-sort-header__icon) {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-sort-header--asc, .kw-sort-header--desc) :where(.kw-sort-header__icon),
+:where(.kw-sort-header__button:focus-visible) :where(.kw-sort-header__icon) {
+  color: var(--kw-color-text);
+}
+
+/* Coluna alinhada ao fim: o rótulo fica na borda e o ícone à esquerda dele. */
+:where(.kw-sort-header[kw-cell-align='end']) :where(.kw-sort-header__button) {
+  flex-direction: row-reverse;
+}
+
+:where(.kw-sort-header[kw-cell-align='center']) :where(.kw-sort-header__button) {
+  justify-content: center;
+}
+
+/*
+ * Hover só em dispositivos com ponteiro: em toque ele "gruda" no cabeçalho tocado. O realce fica
+ * no `::after`, para não disputar o `background` do `th` (definido no `table.css`) pela ordem de
+ * carga dos CSS.
+ */
+@media (hover: hover) {
+  :where(.kw-sort-header__button:hover)::after {
+    background: color-mix(in oklab, var(--kw-color-text) 5%, transparent);
+  }
+
+  :where(.kw-sort-header:hover) :where(.kw-sort-header__icon) {
+    color: var(--kw-color-text);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.kw-sort-header__button)::after {
+    transition: background 150ms ease;
+  }
+
+  :where(.kw-sort-header__icon) {
+    transition: color 150ms ease;
+  }
+}

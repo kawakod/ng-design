@@ -1,0 +1,74 @@
+@if (pageCount() > 1) {
+  <nav class="kw-pagination__nav" [attr.aria-label]="label()">
+    <ul class="kw-pagination__list">
+      <li>
+        <button
+          kw-button
+          iconOnly
+          variant="ghost"
+          color="secondary"
+          type="button"
+          disabledInteractive
+          [attr.aria-label]="previousLabel()"
+          [disabled]="currentPage() <= 1"
+          (click)="goTo(currentPage() - 1)"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+      </li>
+
+      @for (entry of entries(); track entry.key) {
+        <li>
+          @if (entry.page === null) {
+            <span class="kw-pagination__ellipsis" aria-hidden="true">…</span>
+          } @else {
+            <button
+              kw-button
+              iconOnly
+              variant="ghost"
+              color="secondary"
+              type="button"
+              class="kw-pagination__page"
+              [attr.aria-current]="entry.page === currentPage() ? 'page' : null"
+              (click)="goTo(entry.page)"
+            >
+              <span class="kw-pagination__sr">{{ pageLabel() }} </span>{{ entry.page }}
+            </button>
+          }
+        </li>
+      }
+
+      <li>
+        <button
+          kw-button
+          iconOnly
+          variant="ghost"
+          color="secondary"
+          type="button"
+          disabledInteractive
+          [attr.aria-label]="nextLabel()"
+          [disabled]="currentPage() >= pageCount()"
+          (click)="goTo(currentPage() + 1)"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </li>
+    </ul>
+  </nav>
+}

@@ -1,0 +1,49 @@
+/*
+ * Aba com cerca de 44px de altura (12px + 20px de linha + 12px), acima dos 24px da WCAG 2.5.8.
+ * Tokens opcionais: --kw-tabs-indicator (padrão --kw-color-primary) e --kw-tabs-font (padrão
+ * --kw-font-sans).
+ */
+:where(.kw-tab) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 2);
+  padding: calc(var(--kw-spacing) * 3) calc(var(--kw-spacing) * 4);
+  font-family: var(--kw-tabs-font, var(--kw-font-sans));
+  font-size: inherit;
+  color: var(--kw-color-text-muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.kw-tab) {
+    transition:
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+}
+
+:where(.kw-tab:hover) {
+  color: var(--kw-color-text);
+}
+
+/* Ativa: link com `active` (navegação) ou aba selecionada (tablist). */
+:where(.kw-tab--active),
+:where(.kw-tab[aria-selected='true']) {
+  color: var(--kw-color-text);
+  border-bottom-color: var(--kw-tabs-indicator, var(--kw-color-primary));
+}
+
+:where(.kw-tab:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: -2px; /* dentro da aba: o contêiner rolável cortaria o anel por fora */
+}
+
+:where(.kw-tab[aria-disabled='true']) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

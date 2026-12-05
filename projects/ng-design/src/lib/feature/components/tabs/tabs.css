@@ -1,0 +1,16 @@
+/*
+ * Tokens opcionais: --kw-tabs-border (padrão --kw-color-border), --kw-tabs-indicator (padrão
+ * --kw-color-primary) e --kw-tabs-font (padrão --kw-font-sans). Os dois últimos são lidos pelo
+ * `tab.css`.
+ */
+:where(.kw-tabs) {
+  display: flex;
+  gap: calc(var(--kw-spacing) * 1);
+  /*
+   * Linha base via sombra interna: fica sob o conteúdo, então o indicador da aba ativa a cobre sem
+   * precisar de margem negativa (que transbordava 1px e gerava rolagem vertical).
+   */
+  box-shadow: inset 0 -1px 0 var(--kw-tabs-border, var(--kw-color-border));
+  overflow-x: auto;
+  overflow-y: hidden;
+}

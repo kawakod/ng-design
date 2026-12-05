@@ -1,0 +1,207 @@
+/*
+ * Tokens opcionais: --kw-command-list-active (padrão --kw-color-primary-soft, no item ativo), --kw-command-list-highlight (padrão: primária a 20%, no trecho do <mark>) e
+ * --kw-command-list-group-font (padrão --kw-font-sans, no rótulo de grupo; o rótulo sai em caixa alta).
+ */
+:where(.kw-command-list) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--kw-color-text);
+  font-family: var(--kw-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+:where(.kw-command-list__field) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 3);
+  padding: calc(var(--kw-spacing) * 3) calc(var(--kw-spacing) * 4);
+  /* Divisória de largura total, borda a borda do cartão. */
+  border-bottom: 1px solid var(--kw-color-border);
+}
+
+/* Foco no campo: a divisória vira primária (sem mexer no tamanho) e a lupa acompanha. O campo não
+   desenha contorno próprio, para não duplicar o anel do cartão ou do kw-dialog. */
+:where(.kw-command-list__field:focus-within) {
+  border-bottom-color: var(--kw-color-focus, var(--kw-color-primary));
+  box-shadow: 0 1px 0 var(--kw-color-focus, var(--kw-color-primary));
+}
+
+:where(.kw-command-list__search) {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-command-list__field:focus-within .kw-command-list__search) {
+  color: var(--kw-color-focus, var(--kw-color-primary));
+}
+
+:where(.kw-command-list__input) {
+  display: block;
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: calc(var(--kw-spacing) * 1) calc(var(--kw-spacing) * 6) calc(var(--kw-spacing) * 1) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--kw-color-text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  appearance: none;
+}
+
+:where(.kw-command-list__input)::placeholder {
+  color: var(--kw-color-text-muted);
+}
+
+/* O indicador de foco é a divisória primária do campo (ver acima), não um contorno do input. */
+:where(.kw-command-list__input:focus-visible) {
+  outline: none;
+}
+
+:where(.kw-command-list__loading) {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--kw-spacing) * 4);
+  --kw-spinner-size: 1rem;
+  transform: translateY(-50%);
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-command-list__listbox) {
+  box-sizing: border-box;
+  max-height: 24rem;
+  overflow-y: auto;
+  padding: calc(var(--kw-spacing) * 2);
+}
+
+:where(.kw-command-list__group + .kw-command-list__group) {
+  margin-top: calc(var(--kw-spacing) * 2);
+}
+
+:where(.kw-command-list__group-label) {
+  padding: calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 1);
+  font-family: var(--kw-command-list-group-font, var(--kw-font-sans));
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-command-list__option) {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 2);
+  min-width: 0;
+  padding: calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 2);
+  border-radius: var(--kw-radius-sm, calc(var(--kw-radius-md) * 0.5));
+  color: var(--kw-color-text);
+  cursor: pointer;
+}
+
+:where(.kw-command-list__option--active) {
+  background: var(
+    --kw-command-list-active,
+    var(
+      --kw-color-primary-soft,
+      color-mix(in oklab, var(--kw-color-primary) 15%, var(--kw-color-surface))
+    )
+  );
+  /* Barra lateral: o ativo não depende só da cor do fundo. */
+  box-shadow: inset 3px 0 0 var(--kw-color-primary);
+}
+
+/* Hover mais fraco que o ativo, para não parecer seleção. */
+@media (hover: hover) {
+  :where(.kw-command-list__option:not(.kw-command-list__option--active):hover) {
+    background: color-mix(in oklab, var(--kw-color-text) 5%, transparent);
+  }
+
+  :where(.kw-command-list__option:hover)
+    :where(.kw-command-list__key, .kw-command-list__description, .kw-command-list__badge) {
+    color: var(--kw-color-text);
+  }
+}
+
+/* Texto secundário sobre o fundo tingido do ativo: text-muted não chega a 4,5:1 no tema claro. */
+:where(.kw-command-list__option--active)
+  :where(.kw-command-list__key, .kw-command-list__description, .kw-command-list__badge) {
+  color: var(--kw-color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.kw-command-list__option) {
+    transition: background-color 100ms ease-out;
+  }
+}
+
+:where(.kw-command-list__key) {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-command-list__icon) {
+  flex-shrink: 0;
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-command-list__label) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.kw-command-list__label mark) {
+  padding: 0;
+  border-radius: 2px;
+  background: var(
+    --kw-command-list-highlight,
+    color-mix(in oklab, var(--kw-color-primary) 20%, transparent)
+  );
+  color: inherit;
+}
+
+:where(.kw-command-list__description) {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--kw-color-text-muted);
+  white-space: nowrap;
+}
+
+:where(.kw-command-list__badge) {
+  flex-shrink: 0;
+  padding: 0 calc(var(--kw-spacing) * 1.5);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-sm, calc(var(--kw-radius-md) * 0.5));
+  font-size: 0.6875rem;
+  line-height: 1.125rem;
+  font-weight: 600;
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-command-list__status--filled) {
+  padding: calc(var(--kw-spacing) * 4) calc(var(--kw-spacing) * 2);
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-command-list__footer:empty) {
+  display: none;
+}
+
+:where(.kw-command-list__footer) {
+  padding: calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 4);
+  border-top: 1px solid var(--kw-color-border);
+  font-size: 0.75rem;
+  color: var(--kw-color-text-muted);
+}

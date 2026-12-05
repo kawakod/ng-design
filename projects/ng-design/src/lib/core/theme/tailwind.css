@@ -11,6 +11,8 @@
   --color-text-muted: var(--kw-color-text-muted);
   --color-border:     var(--kw-color-border);
   --color-border-strong: var(--kw-color-border-strong, var(--kw-color-border));
+  --color-border-overlay: var(--kw-color-border-overlay, var(--kw-color-border));
+  --color-backdrop: var(--kw-color-backdrop, rgb(0 0 0 / 0.55));
 
   --color-primary:       var(--kw-color-primary);
   --color-on-primary:    var(--kw-color-on-primary);

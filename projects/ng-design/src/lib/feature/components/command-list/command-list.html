@@ -1,0 +1,98 @@
+<div class="kw-command-list__field">
+  <svg
+    class="kw-command-list__search"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+  <input
+    class="kw-command-list__input"
+    type="text"
+    role="combobox"
+    autocomplete="off"
+    spellcheck="false"
+    aria-autocomplete="list"
+    [id]="inputId"
+    [attr.aria-label]="label() || null"
+    [attr.aria-expanded]="hasOptions()"
+    [attr.aria-controls]="listId"
+    [attr.aria-activedescendant]="activeDescendant()"
+    [placeholder]="placeholder()"
+    [value]="query()"
+    (input)="onInput($event)"
+    (keydown)="onKeydown($event)"
+  />
+  @if (loading()) {
+    <kw-spinner class="kw-command-list__loading" [label]="loadingLabel()" />
+  }
+</div>
+
+<div
+  #listbox
+  class="kw-command-list__listbox"
+  role="listbox"
+  [id]="listId"
+  [attr.aria-label]="label() || null"
+  [attr.aria-busy]="loading() ? 'true' : null"
+>
+  @for (section of sections(); track section.label; let s = $index) {
+    <div class="kw-command-list__group" role="group" [attr.aria-labelledby]="groupId(s)">
+      <div class="kw-command-list__group-label" [id]="groupId(s)">{{ section.label }}</div>
+
+      @for (option of section.options; track option.item.id) {
+        <div
+          class="kw-command-list__option"
+          role="option"
+          [class.kw-command-list__option--active]="option.index === activeIndex()"
+          [id]="optionId(option.index)"
+          [attr.data-index]="option.index"
+          [attr.aria-selected]="option.index === activeIndex()"
+          (mousedown)="$event.preventDefault()"
+          (click)="onSelect(option)"
+        >
+          @if (option.item.key) {
+            <span class="kw-command-list__key">{{ option.item.key }}</span>
+          }
+          @if (option.item.icon) {
+            <kw-icon class="kw-command-list__icon" [name]="option.item.icon" size="sm" />
+          }
+          <span class="kw-command-list__label">
+            @for (part of option.parts; track $index) {
+              @if (part.mark) {
+                <mark>{{ part.text }}</mark>
+              } @else {
+                {{ part.text }}
+              }
+            }
+          </span>
+          @if (option.item.description) {
+            <span class="kw-command-list__description">{{ option.item.description }}</span>
+          }
+          @if (option.item.badge) {
+            <span class="kw-command-list__badge">{{ option.item.badge }}</span>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<div
+  class="kw-command-list__status"
+  role="status"
+  [class.kw-command-list__status--filled]="showEmpty()"
+>
+  @if (showEmpty()) {
+    {{ emptyText() }}
+  }
+</div>
+
+<div class="kw-command-list__footer"><ng-content select="[kw-command-footer]" /></div>

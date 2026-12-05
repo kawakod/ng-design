@@ -1,0 +1,65 @@
+<h1>KwPagination</h1>
+
+<section aria-labelledby="few">
+  <h2 id="few">Few pages</h2>
+  <p class="hint">Three pages: all of them show, with no gap.</p>
+  <kw-pagination
+    [(page)]="fewPage"
+    [total]="25"
+    [pageSize]="10"
+    label="Pagination"
+    previousLabel="Previous page"
+    nextLabel="Next page"
+    pageLabel="Page"
+  />
+  <p class="status" role="status">Current page: {{ fewPage() }}</p>
+</section>
+
+<section aria-labelledby="start">
+  <h2 id="start">Start / middle</h2>
+  <p class="hint">
+    Twenty pages, starting on page 1. Previous stays focusable with aria-disabled on the first page.
+  </p>
+  <kw-pagination
+    [(page)]="startPage"
+    [total]="120"
+    [pageSize]="6"
+    label="Pagination"
+    previousLabel="Previous page"
+    nextLabel="Next page"
+    pageLabel="Page"
+  />
+  <p class="status" role="status">Current page: {{ startPage() }}</p>
+</section>
+
+<section aria-labelledby="many">
+  <h2 id="many">Many pages</h2>
+  <p class="hint">One hundred pages, starting in the middle, with siblings set to 1.</p>
+  <kw-pagination
+    [(page)]="manyPage"
+    [total]="1000"
+    [pageSize]="10"
+    [siblings]="1"
+    label="Pagination"
+    previousLabel="Previous page"
+    nextLabel="Next page"
+    pageLabel="Page"
+  />
+  <p class="status" role="status">Current page: {{ manyPage() }}</p>
+</section>
+
+<section aria-labelledby="range">
+  <h2 id="range">Range helper</h2>
+  <p class="hint">
+    <code>kwPaginationRange(page, pageCount, siblings)</code> with siblings set to 1. A number is a
+    page; "…" is a gap that cannot be clicked.
+  </p>
+  <dl class="range">
+    @for (item of rangeResults(); track item.label) {
+      <dt>{{ item.label }}</dt>
+      <dd>
+        <code>{{ item.items }}</code>
+      </dd>
+    }
+  </dl>
+</section>

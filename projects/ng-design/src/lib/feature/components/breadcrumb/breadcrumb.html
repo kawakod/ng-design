@@ -1,0 +1,120 @@
+<nav class="kw-breadcrumb__nav" [attr.aria-label]="label()">
+  <ol class="kw-breadcrumb__list">
+    @for (segment of segments(); track $index; let i = $index, first = $first, last = $last) {
+      <li
+        class="kw-breadcrumb__item"
+        [class.kw-breadcrumb__item--middle]="!first && !last"
+        [class.kw-breadcrumb__item--last]="last"
+      >
+        @if (!first) {
+          <span class="kw-breadcrumb__separator" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </span>
+        }
+
+        @if (segment.menu) {
+          <kw-menu #menu [label]="segment.label">
+            @for (item of segment.menu; track $index) {
+              <!-- Link: o kw-menu-item expõe aria-current="page" e a classe de ativo em <a>. -->
+              <a
+                kw-menu-item
+                [routerLink]="commands(item.route)"
+                [queryParams]="item.queryParams"
+                [active]="!!item.current"
+              >
+                {{ item.label }}
+              </a>
+            }
+          </kw-menu>
+          <button
+            class="kw-breadcrumb__trigger"
+            type="button"
+            [kwMenuTriggerFor]="menu"
+            kwMenuPosition="bottom-start"
+            [attr.aria-current]="last ? 'page' : null"
+            [attr.title]="last ? segment.label : null"
+          >
+            <span class="kw-breadcrumb__text">{{ segment.label }}</span>
+            <svg
+              class="kw-breadcrumb__arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        } @else if (last || !segment.route) {
+          <span
+            class="kw-breadcrumb__text"
+            [attr.aria-current]="last ? 'page' : null"
+            [attr.title]="last ? segment.label : null"
+            >{{ segment.label }}</span
+          >
+        } @else {
+          <a
+            class="kw-breadcrumb__link"
+            [routerLink]="commands(segment.route)"
+            [queryParams]="segment.queryParams"
+            >{{ segment.label }}</a
+          >
+        }
+      </li>
+
+      @if (i === 0 && collapsible()) {
+        <li class="kw-breadcrumb__item kw-breadcrumb__item--collapsed">
+          <span class="kw-breadcrumb__separator" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </span>
+          <!-- Sem label: o menu é nomeado pelo próprio gatilho (aria-labelledby). -->
+          <kw-menu #hidden>
+            @for (item of hiddenItems(); track $index) {
+              @if (item.route) {
+                <a
+                  kw-menu-item
+                  [routerLink]="commands(item.route)"
+                  [queryParams]="item.queryParams"
+                >
+                  {{ item.label }}
+                </a>
+              } @else {
+                <button kw-menu-item type="button" disabled>{{ item.label }}</button>
+              }
+            }
+          </kw-menu>
+          <button
+            class="kw-breadcrumb__trigger"
+            type="button"
+            [attr.aria-label]="collapsedLabel()"
+            [kwMenuTriggerFor]="hidden"
+            kwMenuPosition="bottom-start"
+          >
+            <span aria-hidden="true">…</span>
+          </button>
+        </li>
+      }
+    }
+  </ol>
+</nav>

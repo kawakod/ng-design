@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  font-size: 1.75rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+section section {
+  margin-bottom: 0;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--kw-color-border);
+  font-size: 1.25rem;
+}
+
+.demo-card {
+  width: 22rem;
+  max-width: 100%;
+}
+
+.card-app {
+  border-radius: 0;
+  border-left: 4px solid var(--kw-color-primary);
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  color: var(--kw-color-text-muted);
+  font-size: 0.875rem;
+}

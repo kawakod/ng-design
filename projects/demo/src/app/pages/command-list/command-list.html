@@ -1,0 +1,55 @@
+<h1>KwCommandList</h1>
+
+<section aria-labelledby="basic">
+  <h2 id="basic">Basic</h2>
+  <div class="panel">
+    <kw-command-list
+      label="Search commands"
+      placeholder="Search projects, boards or tasks"
+      [groups]="groups()"
+      [(query)]="query"
+      (execute)="execute($event)"
+    >
+      <div kw-command-footer>↑ ↓ to navigate · Enter to run</div>
+    </kw-command-list>
+  </div>
+  <p class="status" role="status">Last executed: {{ lastExecuted() }}</p>
+</section>
+
+<section aria-labelledby="loading">
+  <h2 id="loading">Loading</h2>
+  <div class="panel">
+    <kw-command-list
+      label="Search with delay"
+      placeholder="Type to search (400ms delay)"
+      emptyText="Nothing found."
+      loadingLabel="Searching…"
+      [groups]="loadingResults()"
+      [query]="loadingQuery()"
+      (queryChange)="search($event)"
+      [loading]="loading()"
+      (execute)="execute($event)"
+    />
+  </div>
+</section>
+
+<section aria-labelledby="palette">
+  <h2 id="palette">Command palette</h2>
+  <button kw-button variant="outline" (click)="openPalette()">Open palette</button>
+  <p class="hint">Tab switches the scope (All or Projects). Esc closes the dialog.</p>
+  <p class="status" role="status">Scope: {{ scope() }}</p>
+
+  <kw-dialog label="Command palette" [(open)]="paletteOpen">
+    <kw-command-list
+      label="Search commands"
+      placeholder="Search projects, boards or tasks"
+      emptyText="Nothing found."
+      [groups]="paletteGroups()"
+      [(query)]="paletteQuery"
+      (execute)="executeInPalette($event)"
+      (keydownTab)="toggleScope($event)"
+    >
+      <div kw-command-footer>↑ ↓ navigate · Enter run · Tab scope: {{ scope() }} · Esc close</div>
+    </kw-command-list>
+  </kw-dialog>
+</section>

@@ -1,0 +1,97 @@
+<h1>KwDialog</h1>
+
+<section aria-labelledby="basic">
+  <h2 id="basic">Basic</h2>
+  <div class="row">
+    <button kw-button variant="outline" (click)="basicOpen.set(true)">Rename project</button>
+    <p class="status" role="status">Times closed: {{ closes() }}</p>
+  </div>
+  <p class="hint">
+    The visible title names the dialog (<code>[kw-dialog-title]</code>). Tab stays inside the panel;
+    Esc and a click on the backdrop close it, and focus returns to the button that opened it.
+  </p>
+
+  <kw-dialog [(open)]="basicOpen" (closed)="closes.set(closes() + 1)">
+    <div class="dialog-demo">
+      <h2 kw-dialog-title class="dialog-demo__title">Rename project</h2>
+      <p class="dialog-demo__text">Enter the new project name.</p>
+      <input kw-input type="text" aria-label="New name" />
+      <div class="dialog-demo__actions">
+        <button kw-button variant="outline" (click)="basicOpen.set(false)">Cancel</button>
+        <button kw-button (click)="basicOpen.set(false)">Save name</button>
+      </div>
+    </div>
+  </kw-dialog>
+</section>
+
+<section aria-labelledby="close-button">
+  <h2 id="close-button">Close button</h2>
+  <div class="row">
+    <button kw-button variant="outline" (click)="closeButtonOpen.set(true)">Show details</button>
+  </div>
+  <p class="hint">
+    <code>closeButton</code> draws an X in the corner, named by <code>closeLabel</code>. It is a
+    visible way out on touch screens, where Esc does not exist.
+  </p>
+
+  <kw-dialog closeButton closeLabel="Close" [(open)]="closeButtonOpen">
+    <div class="dialog-demo">
+      <h2 kw-dialog-title class="dialog-demo__title">Release notes</h2>
+      <p class="dialog-demo__text">
+        Version 2.4 adds keyboard shortcuts, faster search and a dark theme.
+      </p>
+    </div>
+  </kw-dialog>
+</section>
+
+<section aria-labelledby="initial-focus">
+  <h2 id="initial-focus">Initial focus</h2>
+  <div class="row">
+    <button kw-button variant="outline" color="danger" (click)="confirmOpen.set(true)">
+      Delete file
+    </button>
+    <p class="status" role="status">Last choice: {{ lastChoice() }}</p>
+  </div>
+  <p class="hint">
+    In a destructive confirmation, <code>autofocus</code> puts the initial focus on the safe action.
+  </p>
+
+  <kw-dialog [(open)]="confirmOpen">
+    <div class="dialog-demo">
+      <h2 kw-dialog-title class="dialog-demo__title">Delete file?</h2>
+      <p class="dialog-demo__text">report.pdf will be deleted. This cannot be undone.</p>
+      <div class="dialog-demo__actions">
+        <button kw-button variant="outline" autofocus (click)="choose('Cancel')">Cancel</button>
+        <button kw-button color="danger" (click)="choose('Delete')">Delete</button>
+      </div>
+    </div>
+  </kw-dialog>
+</section>
+
+<section aria-labelledby="unsaved">
+  <h2 id="unsaved">Unsaved changes</h2>
+  <div class="row">
+    <button kw-button variant="outline" (click)="openUnsaved()">Edit note</button>
+  </div>
+  <p class="hint">
+    After the first edit, Esc and the backdrop no longer close the dialog; they emit
+    <code>closeBlocked</code> instead.
+  </p>
+
+  <kw-dialog
+    [(open)]="unsavedOpen"
+    [closeOnBackdrop]="!dirty()"
+    [closeOnEscape]="!dirty()"
+    (closeBlocked)="onCloseBlocked()"
+  >
+    <div class="dialog-demo">
+      <h2 kw-dialog-title class="dialog-demo__title">Edit note</h2>
+      <input kw-input type="text" aria-label="Note" value="Call the supplier" (input)="edit()" />
+      <p class="dialog-demo__warning" role="status">{{ blockedMessage() }}</p>
+      <div class="dialog-demo__actions">
+        <button kw-button variant="outline" (click)="finish()">Discard</button>
+        <button kw-button (click)="finish()">Save</button>
+      </div>
+    </div>
+  </kw-dialog>
+</section>

@@ -5,6 +5,8 @@
   --kw-color-text-muted: #64748b;
   --kw-color-border:     #e2e8f0;
   --kw-color-border-strong: #64748b;
+  --kw-color-border-overlay: #e2e8f0;
+  --kw-color-backdrop: rgb(0 0 0 / 0.55);
 
   --kw-color-primary:   #4f46e5;  --kw-color-on-primary:   #ffffff;
   --kw-color-secondary: #0f766e;  --kw-color-on-secondary: #ffffff;

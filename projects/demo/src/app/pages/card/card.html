@@ -1,0 +1,43 @@
+<h1>KwCard</h1>
+
+<section aria-labelledby="basic">
+  <h2 id="basic">Basic</h2>
+  <kw-card class="demo-card">
+    <h3>Sign in</h3>
+    <p>Enter your credentials to access your account.</p>
+  </kw-card>
+</section>
+
+<section aria-labelledby="as-section">
+  <h2 id="as-section">As a section</h2>
+  <section kw-card class="demo-card" aria-labelledby="card-reset-title">
+    <h3 id="card-reset-title">Reset password</h3>
+    <p>We will send a link to your email.</p>
+  </section>
+  <p class="hint">
+    The <code>aria-labelledby</code> turns the section into a named region for screen readers.
+  </p>
+</section>
+
+<section aria-labelledby="tokens">
+  <h2 id="tokens">Tokens</h2>
+  <kw-card
+    class="demo-card"
+    style="
+      --kw-card-radius: 1.5rem;
+      --kw-card-padding: 2rem;
+      --kw-card-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+    "
+  >
+    <h3>Custom tokens</h3>
+    <p>Radius, padding and shadow come from CSS custom properties.</p>
+  </kw-card>
+</section>
+
+<section aria-labelledby="app-class">
+  <h2 id="app-class">App class</h2>
+  <kw-card class="demo-card card-app">
+    <h3>App class wins</h3>
+    <p>The app class overrides the default style without <code>!important</code>.</p>
+  </kw-card>
+</section>

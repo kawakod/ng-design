@@ -1,0 +1,124 @@
+/*
+ * Tokens opcionais: --kw-drawer-width (padrão 280px, máx. 85vw), --kw-drawer-background (padrão
+ * --kw-color-surface), --kw-drawer-border (padrão --kw-color-border-overlay) e
+ * --kw-drawer-backdrop (padrão --kw-color-backdrop).
+ *
+ * Os tokens globais de overlay entram no tema na integração; até lá valem os fallbacks.
+ * Propriedades lógicas: `start` é o início da linha (esquerda em LTR, direita em RTL).
+ */
+:where(.kw-drawer) {
+  display: contents;
+}
+
+:where(.kw-drawer__panel) {
+  --_kw-drawer-border: 1px solid
+    var(--kw-drawer-border, var(--kw-color-border-overlay, var(--kw-color-border)));
+  /* Deslocamento de entrada e saída: para fora pelo início da linha. */
+  --_kw-drawer-offset: -100%;
+
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  box-sizing: border-box;
+  width: min(var(--kw-drawer-width, 280px), 85vw);
+  max-width: 85vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--kw-drawer-background, var(--kw-color-surface));
+  color: var(--kw-color-text);
+  border: 0;
+  border-inline-end: var(--_kw-drawer-border);
+  font-family: var(--kw-font-sans);
+}
+
+:where(.kw-drawer--end) :where(.kw-drawer__panel) {
+  --_kw-drawer-offset: 100%;
+
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  border-inline-end: 0;
+  border-inline-start: var(--_kw-drawer-border);
+}
+
+/* Em RTL, o início da linha fica à direita: o sinal do deslocamento se inverte. */
+:where(.kw-drawer__panel:dir(rtl)) {
+  --_kw-drawer-offset: 100%;
+}
+
+:where(.kw-drawer--end) :where(.kw-drawer__panel:dir(rtl)) {
+  --_kw-drawer-offset: -100%;
+}
+
+:where(.kw-drawer__panel[open]) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Só o painel perde o contorno (recebe foco programático sem focáveis); os controles mantêm o deles. */
+:where(.kw-drawer__panel:focus) {
+  outline: none;
+}
+
+:where(.kw-drawer__panel)::backdrop {
+  background: var(--kw-drawer-backdrop, var(--kw-color-backdrop, rgb(0 0 0 / 0.55)));
+}
+
+/* O painel é fixo (camada superior), então o X se posiciona nele. */
+:where(.kw-drawer__close) {
+  position: absolute;
+  inset-block-start: calc(var(--kw-spacing) * 2);
+  inset-inline-end: calc(var(--kw-spacing) * 2);
+}
+
+:where(.kw-drawer--closable .kw-drawer__title) {
+  padding-inline-end: 2.5rem;
+}
+
+/*
+ * Entrada em 200ms (ease-out) e saída em 140ms (ease-in, ~70% da entrada). `allow-discrete` em
+ * `display` e `overlay` mantém o painel na camada superior até o fim da saída. Sem suporte, a
+ * gaveta só aparece e some, sem perder função.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.kw-drawer__panel) {
+    translate: var(--_kw-drawer-offset) 0;
+    transition:
+      translate 140ms ease-in,
+      display 140ms ease-in allow-discrete,
+      overlay 140ms ease-in allow-discrete;
+  }
+
+  :where(.kw-drawer__panel[open]) {
+    translate: 0 0;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  :where(.kw-drawer__panel)::backdrop {
+    opacity: 0;
+    transition:
+      opacity 140ms ease-in,
+      display 140ms ease-in allow-discrete,
+      overlay 140ms ease-in allow-discrete;
+  }
+
+  :where(.kw-drawer__panel[open])::backdrop {
+    opacity: 1;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  @starting-style {
+    :where(.kw-drawer__panel[open]) {
+      translate: var(--_kw-drawer-offset) 0;
+    }
+
+    :where(.kw-drawer__panel[open])::backdrop {
+      opacity: 0;
+    }
+  }
+}

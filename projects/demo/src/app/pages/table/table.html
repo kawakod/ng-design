@@ -1,0 +1,265 @@
+<h1>KwTable</h1>
+
+<section aria-labelledby="basic">
+  <h2 id="basic">Basic</h2>
+  <kw-table-container>
+    <table kw-table>
+      <caption>
+        Companies
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Company</th>
+          <th scope="col">City</th>
+          <th scope="col">Users</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (company of companies; track company.name) {
+          <tr>
+            <th scope="row">{{ company.name }}</th>
+            <td>{{ company.city }}</td>
+            <td>{{ company.users }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </kw-table-container>
+</section>
+
+<section aria-labelledby="actions">
+  <h2 id="actions">Actions</h2>
+  <kw-table-container>
+    <table kw-table>
+      <caption>
+        Companies with actions
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Company</th>
+          <th scope="col">Tax ID</th>
+          <th scope="col" kw-cell-align="end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (company of companies; track company.name) {
+          <tr>
+            <th scope="row">{{ company.name }}</th>
+            <td kw-cell-muted>{{ company.document }}</td>
+            <td kw-cell-align="end">
+              <button
+                kw-button
+                variant="ghost"
+                type="button"
+                [attr.aria-label]="'Edit ' + company.name"
+              >
+                Edit
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </kw-table-container>
+</section>
+
+<section aria-labelledby="footer">
+  <h2 id="footer">Footer</h2>
+  <kw-table-container>
+    <table kw-table>
+      <caption>
+        Companies with footer
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Company</th>
+          <th scope="col">City</th>
+          <th scope="col">Users</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (company of companies; track company.name) {
+          <tr>
+            <th scope="row">{{ company.name }}</th>
+            <td>{{ company.city }}</td>
+            <td>{{ company.users }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div kw-table-footer>3 companies</div>
+  </kw-table-container>
+</section>
+
+<section aria-labelledby="dense">
+  <h2 id="dense">Dense</h2>
+  <kw-table-container>
+    <table kw-table dense>
+      <caption>
+        Companies, dense
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Company</th>
+          <th scope="col">City</th>
+          <th scope="col">Users</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (company of companies; track company.name) {
+          <tr>
+            <th scope="row">{{ company.name }}</th>
+            <td>{{ company.city }}</td>
+            <td>{{ company.users }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </kw-table-container>
+</section>
+
+<section aria-labelledby="scroll">
+  <h2 id="scroll">Horizontal scroll</h2>
+  <p class="hint">
+    When the table overflows, the scroll area is focusable with Tab, named after the caption, and
+    the arrow keys scroll it.
+  </p>
+  <div class="narrow">
+    <kw-table-container>
+      <table kw-table>
+        <caption>
+          Companies with tax ID
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Company</th>
+            <th scope="col">Tax ID</th>
+            <th scope="col">City</th>
+            <th scope="col">Users</th>
+            <th scope="col" kw-cell-align="end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (company of companies; track company.name) {
+            <tr>
+              <th scope="row">{{ company.name }}</th>
+              <td kw-cell-muted>{{ company.document }}</td>
+              <td>{{ company.city }}</td>
+              <td>{{ company.users }}</td>
+              <td kw-cell-align="end">
+                <button
+                  kw-button
+                  variant="ghost"
+                  type="button"
+                  [attr.aria-label]="'Edit ' + company.name"
+                >
+                  Edit
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </kw-table-container>
+  </div>
+</section>
+
+<section aria-labelledby="no-caption">
+  <h2 id="no-caption">No visible caption</h2>
+  <p class="hint">The table's aria-label is copied to the scroll area when it overflows.</p>
+  <div class="narrow">
+    <kw-table-container>
+      <table kw-table aria-label="Companies by city">
+        <thead>
+          <tr>
+            <th scope="col">Company</th>
+            <th scope="col">City</th>
+            <th scope="col">Tax ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (company of companies; track company.name) {
+            <tr>
+              <th scope="row">{{ company.name }}</th>
+              <td>{{ company.city }}</td>
+              <td kw-cell-muted>{{ company.document }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </kw-table-container>
+  </div>
+</section>
+
+<section aria-labelledby="fit">
+  <h2 id="fit">Fit on small screens</h2>
+  <p class="hint">
+    With <code>--kw-table-min-width: 0</code> a narrow table shrinks instead of scrolling.
+  </p>
+  <div class="narrow">
+    <kw-table-container style="--kw-table-min-width: 0">
+      <table kw-table>
+        <caption>
+          Companies and users
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Company</th>
+            <th scope="col" kw-cell-align="end">Users</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (company of companies; track company.name) {
+            <tr>
+              <th scope="row">{{ company.name }}</th>
+              <td kw-cell-align="end">{{ company.users }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </kw-table-container>
+  </div>
+</section>
+
+<section aria-labelledby="search-sort">
+  <h2 id="search-sort">Search and sort</h2>
+  <p class="hint">
+    The library only emits: <code>(search)</code> sends the trimmed term after a short debounce
+    (Enter sends it right away, Esc clears it) and <code>(sortChange)</code> sends the active column
+    and direction (click cycles ascending, descending and unsorted). Here the page filters and sorts
+    a local array with <code>kwSortRows</code>; the same events can call an API instead.
+  </p>
+  <kw-table-container searchable searchLabel="Search companies" (search)="term.set($event)">
+    <div kw-table-toolbar>
+      <button kw-button variant="outline" type="button">Export</button>
+    </div>
+    <table kw-table [(sort)]="sort">
+      <caption>
+        Company directory
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" kwSortHeader="name">Company</th>
+          <th scope="col" kwSortHeader="city">City</th>
+          <th scope="col" kwSortHeader="users" kw-cell-align="end">Users</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (company of rows(); track company.name) {
+          <tr>
+            <th scope="row">{{ company.name }}</th>
+            <td>{{ company.city }}</td>
+            <td kw-cell-align="end">{{ company.users }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3" kw-cell-muted>
+              No companies match “{{ term() }}”. Try a company name or a city.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div kw-table-footer role="status">Showing {{ rows().length }} of {{ total }} companies</div>
+  </kw-table-container>
+</section>

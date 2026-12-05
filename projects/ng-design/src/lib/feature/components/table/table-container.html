@@ -1,0 +1,45 @@
+<div class="kw-table-container__toolbar">
+  @if (searchable()) {
+    <div class="kw-table-container__search">
+      <label class="kw-table-container__search-label" [for]="searchId">{{ searchLabel() }}</label>
+      <kw-input-group>
+        <svg
+          kw-prefix
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          kw-input
+          type="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          [id]="searchId"
+          [attr.placeholder]="searchPlaceholder() ?? searchLabel()"
+          (input)="onSearchInput($event)"
+          (keydown)="onSearchKeydown($event)"
+        />
+      </kw-input-group>
+    </div>
+  }
+  <ng-content select="[kw-table-toolbar]" />
+</div>
+<div
+  #scroll
+  class="kw-table-container__scroll"
+  [attr.tabindex]="scrollable() ? 0 : null"
+  [attr.role]="scrollable() && hasName() ? 'region' : null"
+  [attr.aria-labelledby]="scrollable() ? labelledBy() : null"
+  [attr.aria-label]="scrollable() ? label() : null"
+>
+  <ng-content />
+</div>
+<div class="kw-table-container__footer"><ng-content select="[kw-table-footer]" /></div>

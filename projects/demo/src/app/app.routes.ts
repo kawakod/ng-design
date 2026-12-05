@@ -87,5 +87,50 @@ export const routes: Routes = [
     title: 'Tooltip · ng-design',
     loadComponent: () => import('./pages/tooltip/tooltip').then((m) => m.TooltipPage),
   },
+  {
+    path: 'dialog',
+    title: 'Dialog · ng-design',
+    loadComponent: () => import('./pages/dialog/dialog').then((m) => m.DialogPage),
+  },
+  {
+    path: 'drawer',
+    title: 'Drawer · ng-design',
+    loadComponent: () => import('./pages/drawer/drawer').then((m) => m.DrawerPage),
+  },
+  {
+    path: 'tabs',
+    title: 'Tabs · ng-design',
+    loadComponent: () => import('./pages/tabs/tabs').then((m) => m.TabsPage),
+  },
+  {
+    path: 'breadcrumb',
+    title: 'Breadcrumb · ng-design',
+    loadComponent: () => import('./pages/breadcrumb/breadcrumb').then((m) => m.BreadcrumbPage),
+  },
+  {
+    path: 'pagination',
+    title: 'Pagination · ng-design',
+    loadComponent: () => import('./pages/pagination/pagination').then((m) => m.PaginationPage),
+  },
+  {
+    path: 'nav-group',
+    title: 'Nav group · ng-design',
+    loadComponent: () => import('./pages/nav-group/nav-group').then((m) => m.NavGroupPage),
+  },
+  {
+    path: 'command-list',
+    title: 'Command list · ng-design',
+    loadComponent: () => import('./pages/command-list/command-list').then((m) => m.CommandListPage),
+  },
+  {
+    path: 'card',
+    title: 'Card · ng-design',
+    loadComponent: () => import('./pages/card/card').then((m) => m.CardPage),
+  },
+  {
+    path: 'table',
+    title: 'Table · ng-design',
+    loadComponent: () => import('./pages/table/table').then((m) => m.TablePage),
+  },
   { path: '**', redirectTo: 'button' },
 ];

@@ -1,0 +1,108 @@
+<h1>KwNavGroup</h1>
+
+<section aria-labelledby="groups">
+  <h2 id="groups">Groups</h2>
+  <nav class="sidebar" aria-label="Workspace">
+    <kw-nav-group label="Personal" [(expanded)]="personalOpen">
+      <a
+        kw-nav-item
+        routerLink="/nav-group"
+        routerLinkActive
+        #home="routerLinkActive"
+        [active]="home.isActive"
+      >
+        <kw-icon name="home" />
+        Home
+      </a>
+      <button kw-nav-item [active]="selected() === 'My tasks'" (click)="select('My tasks')">
+        <kw-icon name="check" />
+        My tasks
+        <span kw-nav-item-end class="count">4</span>
+      </button>
+    </kw-nav-group>
+
+    <kw-nav-group label="Work" [(expanded)]="workOpen">
+      <button kw-nav-item [active]="selected() === 'Projects'" (click)="select('Projects')">
+        <kw-icon name="folder" />
+        Projects
+      </button>
+      <button
+        kw-nav-item
+        [active]="selected() === 'Notifications'"
+        (click)="select('Notifications')"
+      >
+        <kw-icon name="bell" />
+        Notifications
+        <span kw-nav-item-end class="count">12</span>
+      </button>
+    </kw-nav-group>
+  </nav>
+  <p class="status" role="status">
+    Selected: {{ selected() }}. Personal {{ personalOpen() ? 'open' : 'closed' }}, Work
+    {{ workOpen() ? 'open' : 'closed' }}.
+  </p>
+</section>
+
+<section aria-labelledby="static">
+  <h2 id="static">Static label</h2>
+  <nav class="sidebar" aria-label="Pinned">
+    <kw-nav-group label="Pinned" collapsible="false">
+      <button kw-nav-item>
+        <kw-icon name="folder" />
+        Customer portal
+      </button>
+    </kw-nav-group>
+  </nav>
+</section>
+
+<section aria-labelledby="compact">
+  <h2 id="compact">Compact rail</h2>
+  <nav class="rail" aria-label="Rail">
+    <kw-nav-group compact label="Main">
+      <button
+        kw-nav-item
+        kwTooltip="Home"
+        kwTooltipPosition="right"
+        [active]="railSelected() === 'Home'"
+        (click)="railSelected.set('Home')"
+      >
+        <kw-icon name="home" />
+        Home
+      </button>
+      <button
+        kw-nav-item
+        kwTooltip="My tasks"
+        kwTooltipPosition="right"
+        [active]="railSelected() === 'My tasks'"
+        (click)="railSelected.set('My tasks')"
+      >
+        <kw-icon name="check" />
+        My tasks
+      </button>
+      <button
+        kw-nav-item
+        kwTooltip="Notifications (12)"
+        kwTooltipPosition="right"
+        [active]="railSelected() === 'Notifications'"
+        (click)="railSelected.set('Notifications')"
+      >
+        <kw-icon name="bell" />
+        Notifications
+        <span kw-nav-item-end>12</span>
+      </button>
+    </kw-nav-group>
+    <kw-nav-group compact label="Work">
+      <button
+        kw-nav-item
+        kwTooltip="Projects"
+        kwTooltipPosition="right"
+        [active]="railSelected() === 'Projects'"
+        (click)="railSelected.set('Projects')"
+      >
+        <kw-icon name="folder" />
+        Projects
+      </button>
+    </kw-nav-group>
+  </nav>
+  <p class="status" role="status">Rail selected: {{ railSelected() }}.</p>
+</section>

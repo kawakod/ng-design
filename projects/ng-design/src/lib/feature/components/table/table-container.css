@@ -1,0 +1,68 @@
+@reference "../../../core/theme/tailwind.css";
+
+/* Moldura: borda, raio e fundo do tema. O recorte do raio fica com overflow hidden. */
+:where(.kw-table-container) {
+  display: block;
+  overflow: hidden;
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text);
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-lg, calc(var(--kw-radius-md) * 1.5));
+}
+
+/* A rolagem horizontal fica dentro da moldura; a página não rola na horizontal. */
+:where(.kw-table-container__scroll) {
+  overflow-x: auto;
+}
+
+/* Anel interno: o overflow hidden do host cortaria um anel externo. */
+:where(.kw-table-container__scroll:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: -2px;
+}
+
+:where(.kw-table-container__footer:empty) {
+  display: none;
+}
+
+:where(.kw-table-container__footer) {
+  padding: calc(var(--kw-spacing) * 3) calc(var(--kw-spacing) * 4);
+  border-top: 1px solid var(--kw-color-border);
+  color: var(--kw-color-text-muted);
+  font-size: 0.875rem;
+}
+
+/*
+ * Barra superior: busca à esquerda e ações do slot `[kw-table-toolbar]` à direita. Sem busca e sem
+ * slot ela não tem nós (o `@if` deixa só um comentário, que não conta para o `:empty`) e some.
+ */
+:where(.kw-table-container__toolbar) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 2) calc(var(--kw-spacing) * 3);
+  padding: calc(var(--kw-spacing) * 3) calc(var(--kw-spacing) * 4);
+  border-bottom: 1px solid var(--kw-color-border);
+}
+
+:where(.kw-table-container__toolbar:empty) {
+  display: none;
+}
+
+:where(.kw-table-container__search) {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+
+/* Rótulo do campo só para leitores de tela: a lupa e o placeholder fazem o papel visual. */
+:where(.kw-table-container__search-label) {
+  @apply sr-only;
+}
+
+:where(.kw-table-container__toolbar) > :where([kw-table-toolbar]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 2);
+  margin-inline-start: auto;
+}

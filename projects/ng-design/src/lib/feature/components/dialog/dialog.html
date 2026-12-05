@@ -1,0 +1,41 @@
+<dialog
+  kwModal
+  #panel
+  class="kw-dialog__panel"
+  tabindex="-1"
+  aria-modal="true"
+  [(open)]="open"
+  [closeOnBackdrop]="closeOnBackdrop()"
+  [closeOnEscape]="closeOnEscape()"
+  (closed)="closed.emit()"
+  (closeBlocked)="closeBlocked.emit($event)"
+  [attr.aria-labelledby]="labelledBy()"
+  [attr.aria-label]="ariaLabel()"
+>
+  @if (closeButton()) {
+    <button
+      kw-button
+      iconOnly
+      size="sm"
+      variant="ghost"
+      color="secondary"
+      type="button"
+      class="kw-dialog__close"
+      [attr.aria-label]="closeLabel()"
+      (click)="open.set(false)"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  }
+  <ng-content />
+</dialog>

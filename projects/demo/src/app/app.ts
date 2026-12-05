@@ -48,6 +48,15 @@ export class App {
     { path: '/badge', label: 'Badge' },
     { path: '/status', label: 'Status' },
     { path: '/tooltip', label: 'Tooltip' },
+    { path: '/dialog', label: 'Dialog' },
+    { path: '/drawer', label: 'Drawer' },
+    { path: '/tabs', label: 'Tabs' },
+    { path: '/breadcrumb', label: 'Breadcrumb' },
+    { path: '/pagination', label: 'Pagination' },
+    { path: '/nav-group', label: 'Nav group' },
+    { path: '/command-list', label: 'Command list' },
+    { path: '/card', label: 'Card' },
+    { path: '/table', label: 'Table' },
   ];
 
   /** Lista de navegação aberta em telas estreitas. Em telas largas ela fica sempre visível. */

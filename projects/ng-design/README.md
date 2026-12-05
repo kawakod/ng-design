@@ -41,6 +41,8 @@ Os pares `X`/`on-X` dos temas padrão atendem a WCAG AA. Temas próprios devem m
 | `--kw-color-text-muted`                                                         | Sim         | —                                                                 | Texto secundário                                                    |
 | `--kw-color-border`                                                             | Sim         | —                                                                 | Bordas neutras                                                      |
 | `--kw-color-border-strong`                                                      | Não         | `--kw-color-border`                                               | Borda dos controles de formulário (3:1 contra surface e background) |
+| `--kw-color-border-overlay`                                                     | Não         | `--kw-color-border`                                               | Borda de dialog e drawer sobre o véu                                |
+| `--kw-color-backdrop`                                                           | Não         | `rgb(0 0 0 / 0.55)`                                               | Véu de dialog e drawer                                              |
 | `--kw-color-X` (`primary`, `secondary`, `success`, `warning`, `danger`, `info`) | Sim         | —                                                                 | Cor de intenção                                                     |
 | `--kw-color-on-X`                                                               | Sim         | —                                                                 | Texto sobre a cor de intenção                                       |
 | `--kw-color-X-hover`                                                            | Não         | `color-mix(in oklab, X, black 12%)` (no dark padrão: `white 15%`) | Hover das variantes sólidas                                         |
@@ -1111,6 +1113,611 @@ Próprios (opcionais), que precisam manter 4,5:1 entre si:
 - `--kw-tooltip-color` (padrão `--kw-color-background`)
 
 Lidos: `--kw-radius-sm`, `--kw-font-sans`.
+
+## KwDialog
+
+Diálogo modal centralizado, sobre o `<dialog>` nativo com `showModal()`. Standalone, com `ViewEncapsulation.None`. Sem cabeçalho fixo: o conteúdo projetado decide a estrutura.
+
+```ts
+import { KwDialog, KwDialogTitle } from '@kawakod/ng-design';
+```
+
+```html
+<button kw-button (click)="open.set(true)">Excluir conta</button>
+
+<kw-dialog [(open)]="open" closeButton (closed)="onClosed()">
+  <h2 kw-dialog-title>Excluir conta?</h2>
+  <p>Essa ação não pode ser desfeita.</p>
+  <button kw-button (click)="open.set(false)">Cancelar</button>
+</kw-dialog>
+```
+
+Seletores: `kw-dialog` e `[kw-dialog-title]`.
+
+### Inputs e outputs
+
+| Membro            | Tipo                          | Padrão     | Descrição                                                                                               |
+| ----------------- | ----------------------------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| `open`            | `boolean` (`model`)           | `false`    | Estado aberto. Use `[(open)]`.                                                                          |
+| `label`           | `string`                      | —          | Nome acessível (`aria-label`), usado só quando não há `[kw-dialog-title]`.                              |
+| `closeOnBackdrop` | `boolean`                     | `true`     | O clique no véu fecha. Desligado, emite `closeBlocked('backdrop')`.                                     |
+| `closeOnEscape`   | `boolean`                     | `true`     | O Esc fecha. Desligado, emite `closeBlocked('escape')`.                                                 |
+| `closeButton`     | `boolean`                     | `false`    | Desenha o botão de fechar (X) no canto. Ele sempre fecha, mesmo com as opções acima desligadas.         |
+| `closeLabel`      | `string`                      | `'Fechar'` | Nome acessível do botão de fechar.                                                                      |
+| `closed`          | `output<void>`                | —          | Emitido ao fechar, por qualquer motivo (Esc, véu, botão, `open` falso).                                 |
+| `closeBlocked`    | `output<KwModalCloseAttempt>` | —          | Emitido quando o Esc ou o clique no véu são barrados. `KwModalCloseAttempt` é `'backdrop' \| 'escape'`. |
+
+### Nome acessível
+
+O título visível (`[kw-dialog-title]`, qualquer nível de heading) vence `label`: o diálogo usa `aria-labelledby`. Sem título, use `label`. Em desenvolvimento, um diálogo sem nenhum dos dois gera um aviso no console.
+
+### Foco, Esc e véu
+
+- Ao abrir, o foco vai para o primeiro `[autofocus]`, senão para o primeiro elemento focável, senão para o próprio painel.
+- O foco fica preso no painel (Tab e Shift+Tab dão a volta) e volta ao gatilho ao fechar.
+- Esc e clique no véu fecham. Para barrar (por exemplo, um formulário com alterações não salvas), desligue `closeOnEscape` ou `closeOnBackdrop` e trate `closeBlocked` (pergunte ao usuário e feche com `open.set(false)`).
+- O botão de fechar (`closeButton`) sempre funciona.
+
+### Rolagem e movimento
+
+A rolagem da página fica travada enquanto o diálogo está aberto. A animação de entrada só roda com `prefers-reduced-motion: no-preference`.
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-dialog-width` (padrão `560px`, limitado à largura da janela)
+- `--kw-dialog-background` (padrão `--kw-color-surface`)
+- `--kw-dialog-border` (padrão `--kw-color-border-overlay`)
+- `--kw-dialog-radius` (padrão `--kw-radius-md`)
+- `--kw-dialog-shadow` (padrão `none`)
+- `--kw-dialog-backdrop` (padrão `--kw-color-backdrop`)
+
+## KwDrawer
+
+Gaveta lateral modal, sobre o `<dialog>` nativo com `showModal()`. Foco, Esc, véu, trava de rolagem, `closeBlocked` e movimento são como no `KwDialog`.
+
+```ts
+import { KwDrawer, KwDrawerTitle } from '@kawakod/ng-design';
+```
+
+```html
+<kw-drawer [(open)]="menuOpen" position="start" closeButton>
+  <h2 kw-drawer-title>Menu</h2>
+  <nav aria-label="Principal">…</nav>
+</kw-drawer>
+```
+
+Seletores: `kw-drawer` e `[kw-drawer-title]`.
+
+### Inputs e outputs
+
+Os mesmos do `KwDialog` (`open`, `label`, `closeOnBackdrop`, `closeOnEscape`, `closeButton`, `closeLabel`, `closed`, `closeBlocked`), mais:
+
+| Input      | Tipo               | Padrão    | Descrição                                                                      |
+| ---------- | ------------------ | --------- | ------------------------------------------------------------------------------ |
+| `position` | `KwDrawerPosition` | `'start'` | `start` ou `end`. É lógico: `start` abre à esquerda em LTR e à direita em RTL. |
+
+`KwDrawerCloseAttempt` é o tipo do `closeBlocked` (`'backdrop' | 'escape'`).
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-drawer-width` (padrão `280px`, no máximo 85vw)
+- `--kw-drawer-background` (padrão `--kw-color-surface`)
+- `--kw-drawer-border` (padrão `--kw-color-border-overlay`)
+- `--kw-drawer-backdrop` (padrão `--kw-color-backdrop`)
+
+## KwTabs
+
+Abas em dois modos, definidos pela tag do contêiner: navegação por links ou tablist ARIA.
+
+```ts
+import { KwTab, KwTabPanel, KwTabs } from '@kawakod/ng-design';
+```
+
+Modo `nav`, para abas que mudam de rota:
+
+```html
+<nav kw-tabs label="Seções da conta">
+  <a kw-tab routerLink="/conta/perfil" [active]="section() === 'perfil'">Perfil</a>
+  <a kw-tab routerLink="/conta/seguranca" [active]="section() === 'seguranca'">Segurança</a>
+</nav>
+```
+
+Modo tablist, para painéis na mesma página:
+
+```html
+<kw-tabs #tabs="kwTabs" label="Detalhes" [(value)]="tab">
+  <button kw-tab value="resumo">Resumo</button>
+  <button kw-tab value="historico">Histórico</button>
+  <button kw-tab value="extra" disabled>Extra</button>
+</kw-tabs>
+
+<div kw-tab-panel [for]="tabs" value="resumo">…</div>
+<div kw-tab-panel [for]="tabs" value="historico">…</div>
+```
+
+Seletores: `kw-tabs`, `nav[kw-tabs]`, `div[kw-tabs]`, `a[kw-tab]`, `button[kw-tab]` e `[kw-tab-panel]`.
+
+### Inputs
+
+| Membro                 | Tipo                       | Descrição                                                                                                  |
+| ---------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `kw-tabs` `label`      | `string`                   | Nome acessível: `aria-label` da `<nav>` ou do `role="tablist"`.                                            |
+| `kw-tabs` `value`      | `string \| null` (`model`) | Valor da aba selecionada no modo tablist. Use `[(value)]`.                                                 |
+| `kw-tab` `active`      | `boolean`                  | Marca o link atual no modo `nav` (`aria-current="page"`).                                                  |
+| `kw-tab` `value`       | `string`                   | Valor da aba no modo tablist; liga a aba ao painel.                                                        |
+| `kw-tab` `disabled`    | `boolean`                  | Desabilita a aba: `aria-disabled="true"`, sem `disabled` nativo; bloqueia o clique e é pulada pelas setas. |
+| `kw-tab-panel` `for`   | `KwTabs`                   | Contêiner dono das abas (referência de template com `#tabs="kwTabs"`).                                     |
+| `kw-tab-panel` `value` | `string`                   | Valor da aba que mostra este painel.                                                                       |
+
+### Teclado (tablist)
+
+| Tecla          | Ação                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------- |
+| Setas          | Movem o foco e a seleção (ativação automática), em ciclo. Em RTL, as setas se invertem. |
+| `Home` / `End` | Primeira e última aba.                                                                  |
+| `Tab`          | Entra na aba selecionada e depois vai ao painel.                                        |
+
+Abas desabilitadas são puladas. No modo `nav`, não há roving: o Tab passa por cada link.
+
+### Acessibilidade
+
+- No tablist, as abas têm `role="tab"`, `aria-selected`, `aria-controls` e roving tabindex. O painel é `hidden` quando não selecionado, é nomeado pela aba (`aria-labelledby`) e recebe foco pelo Tab.
+- Em desenvolvimento, o console avisa de botão no modo `nav` e de aba sem `value` no modo tablist.
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-tabs-border` (padrão `--kw-color-border`)
+- `--kw-tabs-indicator` (padrão `--kw-color-primary`)
+- `--kw-tabs-font` (padrão `--kw-font-sans`)
+
+## KwBreadcrumb
+
+Caminho de navegação (`nav` com `ol`). Os segmentos vêm do app.
+
+```ts
+import { KwBreadcrumb, KwBreadcrumbSegment } from '@kawakod/ng-design';
+```
+
+```ts
+segments: KwBreadcrumbSegment[] = [
+  { label: 'Início', route: '/' },
+  { label: 'Projetos', route: ['/projetos'], queryParams: { aba: 'ativos' } },
+  { label: 'App 42' },
+];
+```
+
+```html
+<kw-breadcrumb [segments]="segments" />
+```
+
+Seletor: `kw-breadcrumb`.
+
+Os links são `RouterLink`: o `href` real sai no HTML (inclusive no prerender) e a navegação é SPA. O app precisa de `provideRouter`, e a lib exige `@angular/router` como peer dependency. Não há output `(navigate)`.
+
+### Inputs
+
+| Input            | Tipo                             | Padrão                        | Descrição                                          |
+| ---------------- | -------------------------------- | ----------------------------- | -------------------------------------------------- |
+| `segments`       | `readonly KwBreadcrumbSegment[]` | `[]`                          | Segmentos do caminho.                              |
+| `label`          | `string`                         | `'Caminho'`                   | Nome acessível da navegação (`aria-label`).        |
+| `collapsedLabel` | `string`                         | `'Mostrar segmentos ocultos'` | Nome do botão "…" e do menu dos segmentos ocultos. |
+
+### Tipos
+
+- `KwBreadcrumbRoute`: `string | readonly unknown[]`, no formato do `routerLink`.
+- `KwBreadcrumbSegment`: `label`, `route?`, `queryParams?` e `menu?`.
+- `KwBreadcrumbMenuItem`: `label`, `route`, `queryParams?` e `current?`.
+
+### Comportamento
+
+- O último segmento é a página atual: `aria-current="page"`, sem link.
+- Um segmento com `menu` vira um botão que abre um `kw-menu` com os irmãos; `current` marca o item em que o usuário está.
+- Abaixo de 30rem de largura do contêiner, com três ou mais segmentos, os do meio saem da linha e aparecem num botão "…" que abre um menu com todos eles.
+
+### Tokens
+
+Próprios (opcionais): `--kw-breadcrumb-font`, `--kw-breadcrumb-color`, `--kw-breadcrumb-separator`, `--kw-breadcrumb-current-color` e `--kw-breadcrumb-current-font`.
+
+## KwPagination
+
+Paginação controlada. Sem dados para mais de uma página, não renderiza nada.
+
+```ts
+import { KwPagination } from '@kawakod/ng-design';
+```
+
+```html
+<kw-pagination [(page)]="page" [total]="248" [pageSize]="20" />
+```
+
+Seletor: `kw-pagination`.
+
+### Inputs
+
+| Input           | Tipo               | Padrão              | Descrição                                                      |
+| --------------- | ------------------ | ------------------- | -------------------------------------------------------------- |
+| `page`          | `number` (`model`) | `1`                 | Página atual, a partir de 1. Use `[(page)]` ou `(pageChange)`. |
+| `total`         | `number`           | —                   | Obrigatório. Total de itens.                                   |
+| `pageSize`      | `number`           | `10`                | Itens por página.                                              |
+| `siblings`      | `number`           | `1`                 | Páginas de cada lado da atual.                                 |
+| `label`         | `string`           | `'Paginação'`       | Nome acessível da navegação.                                   |
+| `previousLabel` | `string`           | `'Página anterior'` | Nome do botão anterior.                                        |
+| `nextLabel`     | `string`           | `'Próxima página'`  | Nome do botão próximo.                                         |
+| `pageLabel`     | `string`           | `'Página'`          | Prefixo do nome de cada número, lido como "Página 3".          |
+
+### `kwPaginationRange`
+
+Função pura que calcula as páginas a mostrar: `kwPaginationRange(page, pageCount, siblings): KwPaginationItem[]`. Sempre inclui a primeira e a última página e uma janela de `2 × siblings + 1` em torno da atual, e usa `'…'` (tipo `KwPaginationItem = number | '…'`) nos vãos de duas ou mais páginas. Use-a para montar uma paginação própria.
+
+### Acessibilidade
+
+Anterior e Próxima nas bordas ficam focáveis com `aria-disabled`, para o foco não cair no `<body>`.
+
+### Tokens
+
+Próprios (opcionais): `--kw-pagination-active-background` (padrão `--kw-color-primary-soft`) e `--kw-pagination-active-border` (padrão `--kw-color-primary`).
+
+## KwNavGroup e KwNavItem
+
+Grupo recolhível de navegação e itens de navegação. O `<nav aria-label>` é do app.
+
+```ts
+import { KwNavGroup, KwNavItem } from '@kawakod/ng-design';
+```
+
+```html
+<nav aria-label="Principal">
+  <kw-nav-group label="Projetos" [(expanded)]="open">
+    <a
+      kw-nav-item
+      routerLink="/projetos"
+      routerLinkActive
+      #rla="routerLinkActive"
+      [active]="rla.isActive"
+    >
+      <kw-icon name="folder" />
+      Projetos
+      <span kw-nav-item-end>12</span>
+    </a>
+    <button kw-nav-item type="button" (click)="create()">Novo projeto</button>
+  </kw-nav-group>
+</nav>
+```
+
+Seletores: `kw-nav-group` e `a[kw-nav-item], button[kw-nav-item]`.
+
+### Inputs
+
+| Membro                       | Tipo                | Padrão  | Descrição                                                                                  |
+| ---------------------------- | ------------------- | ------- | ------------------------------------------------------------------------------------------ |
+| `kw-nav-group` `label`       | `string`            | —       | Rótulo do grupo, em caixa alta. Sem ele, não há cabeçalho.                                 |
+| `kw-nav-group` `expanded`    | `boolean` (`model`) | `true`  | Estado aberto. Use `[(expanded)]` para guardar o estado no app.                            |
+| `kw-nav-group` `collapsible` | `boolean`           | `true`  | Permite recolher pelo cabeçalho. Falso mantém o rótulo como texto e a lista sempre aberta. |
+| `kw-nav-group` `compact`     | `boolean`           | `false` | Sidenav reduzida: sem cabeçalho e com os itens visíveis só com ícone.                      |
+| `kw-nav-item` `active`       | `boolean`           | `false` | Marca o item atual: `aria-current="page"` em `<a>` e `aria-current="true"` em `<button>`.  |
+| `kw-nav-item` `compact`      | `boolean`           | `false` | Só ícone, mesmo fora de um grupo compacto. O rótulo continua no nome acessível.            |
+
+### Slots do `kw-nav-item`
+
+- `kw-icon`: ícone à esquerda.
+- `[kw-nav-item-end]`: contagem ou ação à direita.
+
+### Acessibilidade
+
+Com `label` e `collapsible`, o cabeçalho é um botão com `aria-expanded` e `aria-controls`. Os itens ficam num `role="group"` nomeado pelo rótulo. Use o `routerLinkActive` do app para calcular `active`.
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-nav-group-label-color` (padrão `--kw-color-text-muted`) e `--kw-nav-group-label-font`
+- `--kw-nav-item-color`, `--kw-nav-item-font`, `--kw-nav-item-hover-background`
+- `--kw-nav-item-active-color`, `--kw-nav-item-active-background`
+- `--kw-nav-item-indicator` (barra do item ativo; padrão `--kw-color-primary`)
+
+## KwCommandList
+
+Campo de busca com lista agrupada navegável pelo teclado, no padrão combobox + listbox. O foco fica sempre no campo, e o item ativo é indicado por `aria-activedescendant`. O app filtra os grupos.
+
+```ts
+import { KwCommandGroup, KwCommandItem, KwCommandList } from '@kawakod/ng-design';
+```
+
+```html
+<kw-command-list
+  label="Buscar tarefas"
+  placeholder="Digite para buscar"
+  [(query)]="query"
+  [groups]="filtered()"
+  (execute)="open($event)"
+  (keydownTab)="widen($event)"
+>
+  <div kw-command-footer>Enter abre, Tab amplia a busca</div>
+</kw-command-list>
+```
+
+Seletor: `kw-command-list`.
+
+### Inputs e outputs
+
+| Membro         | Tipo                           | Padrão               | Descrição                                                                                                          |
+| -------------- | ------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `groups`       | `readonly KwCommandGroup<T>[]` | `[]`                 | Grupos já filtrados pelo app. Ao mudar, o item ativo volta ao primeiro.                                            |
+| `query`        | `string` (`model`)             | `''`                 | Texto do campo. Use `[(query)]`.                                                                                   |
+| `placeholder`  | `string`                       | `''`                 | Placeholder do campo.                                                                                              |
+| `label`        | `string`                       | —                    | Nome acessível do campo e da lista. Na prática é obrigatório: o placeholder não é nome (aviso em desenvolvimento). |
+| `loading`      | `boolean`                      | `false`              | Mostra um indicador no campo enquanto a busca roda.                                                                |
+| `loadingLabel` | `string`                       | `'Carregando…'`      | Texto do indicador, lido por leitor de tela.                                                                       |
+| `emptyText`    | `string`                       | `'Nada encontrado.'` | Texto da lista vazia, só quando há `query`.                                                                        |
+| `execute`      | `output<KwCommandItem<T>>`     | —                    | Item acionado (Enter ou clique).                                                                                   |
+| `keydownTab`   | `output<KeyboardEvent>`        | —                    | Tab repassado sem tratamento, para o app decidir (por exemplo, ampliar o escopo).                                  |
+
+### Tipos
+
+- `KwCommandGroup<T>`: `label` e `items`.
+- `KwCommandItem<T>`: `id`, `label`, `data`, e opcionais `key` (código curto), `description`, `badge`, `icon` (nome registrado com `provideKwIcons`) e `highlight` (trecho do `label` destacado com `<mark>`).
+
+### Teclado
+
+Setas, `Home` e `End` movem o item ativo (sem dar a volta). `Enter` aciona o ativo. `Tab` é repassado por `keydownTab`.
+
+### Slots
+
+`[kw-command-footer]`: rodapé opcional.
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-command-list-active` (item ativo; padrão: texto a 10% sobre transparente)
+- `--kw-command-list-highlight` (trecho do `<mark>`; padrão: primária a 20%)
+- `--kw-command-list-group-font` (padrão `--kw-font-sans`)
+
+## KwCard
+
+Superfície para agrupar conteúdo. Standalone, com `ViewEncapsulation.None`, sem inputs.
+
+```ts
+import { KwCard } from '@kawakod/ng-design';
+```
+
+```html
+<kw-card>
+  <h3>Entrar</h3>
+  <p>Use seu e-mail e senha para continuar.</p>
+</kw-card>
+
+<section kw-card aria-labelledby="reset-title">
+  <h3 id="reset-title">Redefinir senha</h3>
+</section>
+```
+
+Seletor: `kw-card`, `[kw-card]`.
+
+### Acessibilidade
+
+- O card não renderiza título, e o nível (`h2`, `h3`…) é do app, seguindo a hierarquia da página.
+- `section[kw-card]` só vira região (landmark) com nome, então use `aria-labelledby` apontando para o título.
+- O card não é interativo (sem hover nem foco). Para um card que leva a outra página, coloque um link no título em vez de transformar o card inteiro em link.
+
+### Tokens lidos
+
+- `--kw-card-radius` (padrão `--kw-radius-lg`)
+- `--kw-card-padding` (padrão `--kw-spacing × 6`)
+- `--kw-card-shadow` (padrão `none`)
+- `--kw-color-surface`, `--kw-color-text`, `--kw-color-border`
+
+A borda é decorativa: o contraste de 3:1 não se aplica a ela.
+
+## KwTable e KwTableContainer
+
+Estilo sobre o `<table>` nativo e uma moldura com rolagem horizontal, barra superior e rodapé opcionais. Sem lógica de dados: o app escreve `caption`, `thead`, `tbody`, `tr`, `th` e `td`. Busca e ordenação são opcionais e só emitem eventos; quem filtra e ordena as linhas é o app (array local ou API).
+
+```ts
+import { KwTable, KwTableContainer } from '@kawakod/ng-design';
+```
+
+```html
+<kw-table-container>
+  <table kw-table>
+    <caption>
+      Empresas
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Nome</th>
+        <th scope="col">Cidade</th>
+        <th scope="col" kw-cell-align="end">Funcionários</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Alpha Trading</th>
+        <td kw-cell-muted>São Paulo</td>
+        <td kw-cell-align="end">120</td>
+      </tr>
+    </tbody>
+  </table>
+  <div kw-table-footer>3 empresas</div>
+</kw-table-container>
+```
+
+Seletores: `table[kw-table]`; `kw-table-container`, `[kw-table-container]`; `th[kwSortHeader]`.
+
+### Inputs e outputs
+
+`KwTable`:
+
+| Input / output | Tipo                            | Padrão  | Descrição                                                        |
+| -------------- | ------------------------------- | ------- | ---------------------------------------------------------------- |
+| `dense`        | `boolean`                       | `false` | Reduz o padding das células.                                     |
+| `sort`         | `KwTableSort \| null` (`model`) | `null`  | Ordenação ativa. Use `[(sort)]` ou `(sortChange)`.               |
+| `(sortChange)` | `KwTableSort \| null`           | —       | Emite a cada clique num `th[kwSortHeader]` (`null` = sem ordem). |
+
+`KwTableContainer`:
+
+| Input / output      | Tipo      | Padrão     | Descrição                                                            |
+| ------------------- | --------- | ---------- | -------------------------------------------------------------------- |
+| `searchable`        | `boolean` | `false`    | Mostra o campo de busca geral na barra superior.                     |
+| `searchLabel`       | `string`  | `'Search'` | Nome acessível do campo (rótulo visualmente oculto).                 |
+| `searchPlaceholder` | `string`  | —          | Texto de exemplo do campo. Sem ele, usa o `searchLabel`.             |
+| `searchDebounce`    | `number`  | `300`      | Espera, em ms, entre a última tecla e a emissão.                     |
+| `(search)`          | `string`  | —          | Termo digitado, sem espaços nas pontas. `''` quando o campo é limpo. |
+
+`KwSortHeader` (`th[kwSortHeader]`):
+
+| Input          | Tipo     | Padrão | Descrição                                                      |
+| -------------- | -------- | ------ | -------------------------------------------------------------- |
+| `kwSortHeader` | `string` | —      | Obrigatório. Chave da coluna, emitida em `KwTableSort.active`. |
+
+Tipos: `KwTableSort { active: string; direction: KwTableSortDirection }` e `KwTableSortDirection = 'asc' | 'desc'`.
+
+### Slots
+
+`KwTableContainer`:
+
+| Slot                 | Descrição                                                                               |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| conteúdo             | A tabela, dentro da área de rolagem.                                                    |
+| `[kw-table-toolbar]` | Ações extras na barra superior, à direita da busca. Sem busca e sem slot, a barra some. |
+| `[kw-table-footer]`  | Rodapé. Sem conteúdo, ele some.                                                         |
+
+### Busca
+
+Um campo geral na barra superior, ligado com `searchable`. A moldura só emite o termo:
+
+- digitando, emite depois de `searchDebounce` ms sem teclas;
+- Enter emite na hora (e não envia um `<form>` em volta);
+- Esc com texto limpa o campo e emite `''` na hora; com o campo vazio, o Esc segue adiante (fecha um diálogo, por exemplo);
+- apagar todo o texto emite `''` na hora;
+- o mesmo termo não é emitido duas vezes seguidas.
+
+```html
+<kw-table-container searchable searchLabel="Buscar empresas" (search)="termo.set($event)">
+  <table kw-table>
+    …
+  </table>
+  <div kw-table-toolbar><button kw-button variant="outline" type="button">Exportar</button></div>
+  <div kw-table-footer role="status">{{ linhas().length }} empresas</div>
+</kw-table-container>
+```
+
+O campo é um `input[kw-input]` `type="search"` dentro de um `kw-input-group`, com lupa decorativa.
+
+### Ordenação
+
+Ponha `kwSortHeader="<chave>"` nos `th` ordenáveis. O conteúdo do `th` vira um botão; cada clique cicla a coluna em crescente, decrescente e sem ordem, e outra coluna recomeça em crescente. A tabela guarda a ordem em `sort` e emite `sortChange`.
+
+```html
+<table kw-table [(sort)]="ordem">
+  <thead>
+    <tr>
+      <th scope="col" kwSortHeader="nome">Nome</th>
+      <th scope="col" kwSortHeader="cidade">Cidade</th>
+      <th scope="col" kwSortHeader="funcionarios" kw-cell-align="end">Funcionários</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (e of linhas(); track e.id) { … }
+  </tbody>
+</table>
+```
+
+### `kwSortRows`
+
+Função pura para ordenar um array local: `kwSortRows(rows, sort, accessor?): T[]`.
+
+- Sem `sort` (`null`), devolve uma cópia na ordem original. Nunca muta o array recebido.
+- Compara números, `Date`, booleanos e strings. Strings usam `Intl.Collator` com o locale padrão do ambiente, `numeric: true` ("item 2" antes de "item 10") e `sensitivity: 'base'` (sem diferenciar acento nem caixa).
+- `null`, `undefined`, `NaN` e datas inválidas ficam sempre no fim, nos dois sentidos.
+- A ordenação é estável: empates mantêm a ordem original.
+- O `accessor` padrão lê `row[key]`. Passe um para valores aninhados ou calculados: `(row, key) => key === 'cidade' ? row.endereco.cidade : row[key]`.
+
+Exemplo com dados locais (filtro do app e ordenação com `kwSortRows`):
+
+```ts
+import {
+  KwSortHeader,
+  KwTable,
+  KwTableContainer,
+  KwTableSort,
+  kwSortRows,
+} from '@kawakod/ng-design';
+
+export class EmpresasPage {
+  readonly empresas = signal<Empresa[]>([]);
+  readonly termo = signal('');
+  readonly ordem = signal<KwTableSort | null>(null);
+
+  readonly linhas = computed(() => {
+    const termo = this.termo().toLocaleLowerCase();
+    const filtradas = this.empresas().filter((e) => e.nome.toLocaleLowerCase().includes(termo));
+    return kwSortRows(filtradas, this.ordem());
+  });
+}
+```
+
+Exemplo com API (a busca e a ordem vão como parâmetros; a lib não filtra nem ordena nada):
+
+```html
+<kw-table-container searchable searchLabel="Buscar empresas" (search)="termo.set($event)">
+  <table kw-table [(sort)]="ordem">
+    …
+  </table>
+</kw-table-container>
+```
+
+```ts
+readonly termo = signal('');
+readonly ordem = signal<KwTableSort | null>(null);
+
+readonly empresas = httpResource<Empresa[]>(() => ({
+  url: '/api/empresas',
+  params: {
+    q: this.termo(),
+    sort: this.ordem()?.active ?? '',
+    dir: this.ordem()?.direction ?? '',
+  },
+}));
+```
+
+### Atributos de célula
+
+- `kw-cell-align="end"`: alinha ao fim e não quebra linha.
+- `kw-cell-align="center"`: centraliza.
+- `kw-cell-muted`: texto secundário.
+
+São atributos simples, sem diretiva.
+
+### Acessibilidade
+
+- Dê nome à tabela com `<caption>` (visível ou escondido com uma classe _visually hidden_ do app) ou com `aria-label`/`aria-labelledby` na `<table>`, e use `scope="col"` e `scope="row"` nos `th`.
+- Quando a tabela é mais larga que a moldura, a área de rolagem recebe `tabindex="0"` (Tab chega nela e as setas rolam) e `role="region"` com o nome da tabela, na ordem `aria-labelledby`, `aria-label` e `<caption>` (sem `id`, o caption recebe um gerado). Sem overflow, nenhum desses atributos entra.
+- Sem nome e com overflow, a área fica focável sem `role`, e um aviso aparece no console em desenvolvimento.
+- O foco usa um anel interno de 2px com `--kw-color-focus`.
+- O hover de linha só vale em dispositivos com ponteiro (`hover: hover`), e a transição desliga com `prefers-reduced-motion: reduce`.
+- Botões repetidos por linha precisam de nomes distintos, por exemplo `aria-label="Editar Alpha Trading"` com o texto visível "Editar".
+- Ordenação: o `th` da coluna ativa recebe `aria-sort="ascending"` ou `"descending"`; nas outras o atributo não existe. O botão tem o nome do conteúdo do `th`, e a seta é decorativa (`aria-hidden`). Sem ordem, a seta neutra fica sempre visível (a ordenação não depende de hover). A área de clique cobre a célula inteira, e o foco usa `:focus-visible` com `--kw-color-focus`. Em `kw-cell-align="end"`, o rótulo fica na borda e a seta à esquerda dele.
+- Busca: o campo tem um `<label>` visualmente oculto com o `searchLabel`, ligado pelo `id` (gerado). Use um `searchLabel` específico ("Buscar empresas", não só "Buscar").
+- A lib não anuncia o número de resultados (quem sabe é o app). Recomendado: mostrar a contagem no rodapé com `role="status"`, por exemplo `<div kw-table-footer role="status">3 de 12 empresas</div>`, e uma mensagem com sugestão quando nada for encontrado.
+
+### Contraste
+
+O cabeçalho usa `--kw-color-text` sobre o fundo de 4% (16,3:1 no claro). O hover padrão é de 2% no claro e de 4% no `dark.css`, para o texto `--kw-color-text-muted` ficar acima de 4,5:1 com a linha destacada. Em tema próprio, confira esse contraste se mudar `--kw-table-row-hover` ou `--kw-color-text-muted`.
+
+### Tokens lidos
+
+- `--kw-table-header-background` (padrão: texto a 4% sobre `surface`)
+- `--kw-table-row-hover` (padrão: texto a 2%; 4% no `dark.css`)
+- `--kw-table-min-width` (padrão `36rem`; use `0` para a tabela caber na largura disponível sem rolar)
+- `--kw-color-focus`, `--kw-color-surface`, `--kw-color-text`, `--kw-color-text-muted`, `--kw-color-border`, `--kw-radius-lg`, `--kw-radius-sm`, `--kw-spacing`
+- O campo de busca usa os tokens do `KwInput` e do `KwInputGroup`.
 
 ## Gráficos (base)
 

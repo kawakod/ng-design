@@ -1,0 +1,57 @@
+/*
+ * Tokens opcionais: --kw-pagination-active-background (padrão --kw-color-primary-soft) e
+ * --kw-pagination-active-border (padrão --kw-color-primary).
+ */
+:where(.kw-pagination) {
+  display: block;
+}
+
+:where(.kw-pagination__list) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.kw-pagination__list > li) {
+  display: flex;
+}
+
+:where(.kw-pagination__ellipsis) {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-family: var(--kw-font-sans);
+  font-size: 0.875rem;
+  color: var(--kw-color-text-muted);
+  user-select: none;
+}
+
+/* Prefixo "Página" lido por leitor de tela, mas fora da tela (nome contém o texto visível). */
+:where(.kw-pagination__sr) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Página atual: precisa vencer o fundo transparente e a cor do KwButton ghost, que também têm
+ * especificidade 0. Por isso a regra usa um seletor de descendente, com especificidade maior.
+ * Além do fundo, usa peso e contorno, para não depender só da cor.
+ */
+.kw-pagination .kw-pagination__page[aria-current='page'] {
+  background: var(--kw-pagination-active-background, var(--kw-color-primary-soft));
+  color: var(--kw-color-text);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--kw-pagination-active-border, var(--kw-color-primary));
+}

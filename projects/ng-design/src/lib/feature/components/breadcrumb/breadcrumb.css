@@ -1,0 +1,145 @@
+/*
+ * Tokens opcionais: --kw-breadcrumb-font (padrão --kw-font-sans), --kw-breadcrumb-color (padrão
+ * --kw-color-text-muted), --kw-breadcrumb-current-color (padrão --kw-color-text),
+ * --kw-breadcrumb-current-font (padrão --kw-breadcrumb-font) e --kw-breadcrumb-separator (padrão
+ * --kw-color-text-muted).
+ */
+
+/*
+ * Contêiner de consulta: o colapso lê a largura desta caixa, não a da janela. Com `inline-size`, a
+ * largura não vem mais do conteúdo; numa linha flex, sem `flex-grow`, a caixa ficaria com 0px e
+ * colapsaria sempre. Por isso ela cresce para ocupar o espaço livre.
+ */
+:where(.kw-breadcrumb) {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  container: kw-breadcrumb / inline-size;
+  font-family: var(--kw-breadcrumb-font, var(--kw-font-sans));
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+:where(.kw-breadcrumb__list) {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.kw-breadcrumb__item) {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* O último nunca some: é ele que encolhe e trunca com reticências. */
+:where(.kw-breadcrumb__item--last) {
+  flex-shrink: 1;
+}
+
+:where(.kw-breadcrumb__item--collapsed) {
+  display: none;
+}
+
+:where(.kw-breadcrumb__separator) {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-inline: calc(var(--kw-spacing) * 1.5);
+  color: var(--kw-breadcrumb-separator, var(--kw-color-text-muted));
+}
+
+:where(.kw-breadcrumb__separator) > svg {
+  width: 100%;
+  height: 100%;
+}
+
+:where(.kw-breadcrumb__link) {
+  color: var(--kw-breadcrumb-color, var(--kw-color-text-muted));
+  text-decoration: none;
+}
+
+:where(.kw-breadcrumb__link:hover) {
+  color: var(--kw-color-text);
+  text-decoration: underline;
+}
+
+:where(.kw-breadcrumb__trigger) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 1);
+  margin: 0;
+  padding: calc(var(--kw-spacing) * 1) calc(var(--kw-spacing) * 1);
+  border: 0;
+  border-radius: var(--kw-radius-sm, calc(var(--kw-radius-md) * 0.5));
+  background: transparent;
+  color: var(--kw-breadcrumb-color, var(--kw-color-text-muted));
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+:where(.kw-breadcrumb__trigger:hover) {
+  color: var(--kw-color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.kw-breadcrumb__trigger) {
+    transition: color 150ms ease;
+  }
+}
+
+:where(.kw-breadcrumb__arrow) {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+:where(.kw-breadcrumb__text) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.kw-breadcrumb__item--last .kw-breadcrumb__text),
+:where(.kw-breadcrumb__item--last .kw-breadcrumb__trigger) {
+  min-width: 0;
+}
+
+:where(.kw-breadcrumb__item--last .kw-breadcrumb__text) {
+  display: block;
+  color: var(--kw-breadcrumb-current-color, var(--kw-color-text));
+  font-family: var(--kw-breadcrumb-current-font, var(--kw-breadcrumb-font, var(--kw-font-sans)));
+  font-weight: 600;
+}
+
+:where(.kw-breadcrumb__item--last .kw-breadcrumb__trigger) {
+  max-width: 100%;
+  color: var(--kw-breadcrumb-current-color, var(--kw-color-text));
+  font-family: var(--kw-breadcrumb-current-font, var(--kw-breadcrumb-font, var(--kw-font-sans)));
+  font-weight: 600;
+}
+
+:where(.kw-breadcrumb__link:focus-visible, .kw-breadcrumb__trigger:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+  border-radius: var(--kw-radius-sm, calc(var(--kw-radius-md) * 0.5));
+}
+
+/* Em contêiner estreito, só o primeiro, o "…" e o último ficam na linha. */
+@container kw-breadcrumb (max-width: 30rem) {
+  :where(.kw-breadcrumb__item--middle) {
+    display: none;
+  }
+
+  :where(.kw-breadcrumb__item--collapsed) {
+    display: flex;
+  }
+}

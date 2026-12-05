@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--kw-color-border);
+  font-size: 1.25rem;
+}
+
+.panel {
+  width: 100%;
+  max-width: 36rem;
+  border: 1px solid var(--kw-color-border);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-color-surface);
+  overflow: hidden;
+}
+
+.hint,
+.status {
+  margin: 0.75rem 0 0;
+  color: var(--kw-color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* O cartão é quem indica o foco do campo; a lista não desenha contorno próprio. */
+.panel:focus-within {
+  border-color: var(--kw-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--kw-color-primary) 25%, transparent);
+}

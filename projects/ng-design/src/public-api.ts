@@ -52,3 +52,50 @@ export type { KwStatusColor } from './lib/feature/components/status/types/status
 
 export { KwTooltip } from './lib/feature/components/tooltip/tooltip';
 export type { KwTooltipPosition } from './lib/feature/components/tooltip/types/tooltip.types';
+
+export type { KwModalCloseAttempt } from './lib/core/overlay/types/modal.types';
+
+export { KwDialog } from './lib/feature/components/dialog/dialog';
+export { KwDialogTitle } from './lib/feature/components/dialog/dialog-title';
+
+export { KwDrawer } from './lib/feature/components/drawer/drawer';
+export { KwDrawerTitle } from './lib/feature/components/drawer/drawer-title';
+export type {
+  KwDrawerCloseAttempt,
+  KwDrawerPosition,
+} from './lib/feature/components/drawer/types/drawer.types';
+
+export { KwTabs } from './lib/feature/components/tabs/tabs';
+export { KwTab } from './lib/feature/components/tabs/tab';
+export { KwTabPanel } from './lib/feature/components/tabs/tab-panel';
+
+export { KwBreadcrumb } from './lib/feature/components/breadcrumb/breadcrumb';
+export type {
+  KwBreadcrumbMenuItem,
+  KwBreadcrumbRoute,
+  KwBreadcrumbSegment,
+} from './lib/feature/components/breadcrumb/types/breadcrumb-segment';
+
+export { KwPagination } from './lib/feature/components/pagination/pagination';
+export { kwPaginationRange } from './lib/feature/components/pagination/utils/pagination-range';
+export type { KwPaginationItem } from './lib/feature/components/pagination/utils/pagination-range';
+
+export { KwNavGroup } from './lib/feature/components/nav-group/nav-group';
+export { KwNavItem } from './lib/feature/components/nav-group/nav-item';
+
+export { KwCommandList } from './lib/feature/components/command-list/command-list';
+export type {
+  KwCommandGroup,
+  KwCommandItem,
+} from './lib/feature/components/command-list/types/command-item';
+
+export { KwCard } from './lib/feature/components/card/card';
+
+export { KwTable } from './lib/feature/components/table/table';
+export { KwTableContainer } from './lib/feature/components/table/table-container';
+export { KwSortHeader } from './lib/feature/components/table/sort-header';
+export { kwSortRows } from './lib/feature/components/table/utils/table-sort';
+export type {
+  KwTableSort,
+  KwTableSortDirection,
+} from './lib/feature/components/table/types/table.types';

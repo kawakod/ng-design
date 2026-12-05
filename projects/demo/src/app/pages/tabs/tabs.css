@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--kw-color-border);
+  font-size: 1.25rem;
+}
+
+.panel {
+  padding: 1rem 0.25rem;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+.panel p {
+  margin: 0;
+}
+
+.status {
+  margin: 0;
+  color: var(--kw-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  color: var(--kw-color-text-muted);
+  font-size: 0.875rem;
+}
