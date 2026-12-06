@@ -1,0 +1,40 @@
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <g class="traces">
+    @for (trace of traces; track $index) {
+      <path [attr.d]="trace.d" />
+    }
+  </g>
+
+  <g class="pulses">
+    @for (trace of traces; track $index) {
+      <path
+        class="pulse pulse--glow"
+        pathLength="100"
+        [attr.d]="trace.d"
+        [style.animation-duration.s]="trace.duration"
+        [style.animation-delay.s]="trace.delay"
+      />
+      <path
+        class="pulse"
+        pathLength="100"
+        [attr.d]="trace.d"
+        [style.animation-duration.s]="trace.duration"
+        [style.animation-delay.s]="trace.delay"
+      />
+    }
+  </g>
+
+  <g class="pads">
+    @for (trace of traces; track $index) {
+      <circle class="pad" r="4.5" [attr.cx]="trace.end[0]" [attr.cy]="trace.end[1]" />
+      <circle
+        class="pad__core"
+        r="1.75"
+        [attr.cx]="trace.end[0]"
+        [attr.cy]="trace.end[1]"
+        [style.animation-duration.s]="trace.duration"
+        [style.animation-delay.s]="trace.delay"
+      />
+    }
+  </g>
+</svg>

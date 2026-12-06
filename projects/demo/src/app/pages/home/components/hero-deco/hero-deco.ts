@@ -100,7 +100,7 @@ export class HeroDeco {
       const y = rows[index % rows.length] * height;
       const z = radiusZ * (cos - 1);
       const front = (cos + 1) / 2;
-      const opacity = 0.1 + 0.65 * Math.abs(sin) * (0.4 + 0.6 * front);
+      const opacity = 0.16 + 0.84 * Math.abs(sin) * (0.4 + 0.6 * front);
 
       const style = item.nativeElement.style;
       style.transform =

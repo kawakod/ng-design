@@ -1,4 +1,8 @@
 :host {
+  /* Contornos dos esboços um pouco mais claros que as trilhas do circuito, para se destacarem. */
+  --demo-ink-border: #3a5042;
+  --demo-ink-line: #26352b;
+
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -24,7 +28,7 @@ span {
 }
 
 .tag {
-  color: #4a5a50;
+  color: #6f8577;
   font-family: var(--demo-mono);
   font-size: 12px;
 }
@@ -42,8 +46,8 @@ span {
 }
 
 .btn--solid {
-  border-color: #1b6b3e;
-  background: #0f4a2a;
+  border-color: #2f9a5a;
+  background: #17643a;
 }
 
 .bar {
@@ -69,7 +73,7 @@ span {
 .field__caret {
   width: 2px;
   height: 18px;
-  background: #1b6b3e;
+  background: #2f9a5a;
 }
 
 .tabs {
@@ -84,7 +88,7 @@ span {
 }
 
 .tabs .tabs__active {
-  border-bottom: 2px solid #1b6b3e;
+  border-bottom: 2px solid #2f9a5a;
 }
 
 .page {
@@ -95,8 +99,8 @@ span {
 }
 
 .page--active {
-  border-color: #1b6b3e;
-  background: #0f4a2a;
+  border-color: #2f9a5a;
+  background: #17643a;
 }
 
 .card {
@@ -129,8 +133,8 @@ span {
 }
 
 .box--on {
-  border-color: #1b6b3e;
-  background: #0f4a2a;
+  border-color: #2f9a5a;
+  background: #17643a;
 }
 
 .chart {
@@ -145,11 +149,11 @@ span {
 .chart span {
   flex: 1;
   border-radius: 4px 4px 0 0;
-  background: #0f4a2a;
+  background: #17643a;
 }
 
 .chart span:nth-child(4) {
-  background: #1b6b3e;
+  background: #2f9a5a;
 }
 
 .alert {
@@ -158,14 +162,14 @@ span {
   gap: 10px;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid #1b6b3e;
+  border: 1px solid #2f9a5a;
   border-radius: 10px;
-  background: #0c1f14;
+  background: #0f2a1a;
 }
 
 .alert__dot {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #1b6b3e;
+  background: #2f9a5a;
 }

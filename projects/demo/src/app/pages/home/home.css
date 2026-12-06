@@ -39,69 +39,6 @@ a:focus-visible {
   position: absolute;
 }
 
-.hero__glow {
-  left: 50%;
-  top: 50%;
-  width: 1200px;
-  height: 760px;
-  margin: -380px 0 0 -600px;
-  background: radial-gradient(
-    closest-side,
-    rgba(26, 127, 69, 0.24),
-    rgba(26, 127, 69, 0.07) 55%,
-    transparent
-  );
-}
-
-.hero__grid {
-  inset: 0;
-  background-image:
-    linear-gradient(to right, #18221b 1px, transparent 1px),
-    linear-gradient(to bottom, #18221b 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, #000 35%, transparent 100%);
-}
-
-.hero__cell {
-  width: 71px;
-  height: 71px;
-  margin: 1px 0 0 1px;
-}
-
-.hero__beam {
-  animation: pulse 6s ease-in-out infinite;
-}
-
-.hero__beam--h {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--demo-mint), transparent);
-}
-
-.hero__beam--v {
-  width: 1px;
-  background: linear-gradient(180deg, transparent, var(--demo-mint), transparent);
-}
-
-.hero__floor {
-  left: -30%;
-  right: -30%;
-  bottom: 0;
-  height: 300px;
-  perspective: 480px;
-}
-
-.hero__floor-grid {
-  position: absolute;
-  inset: 0;
-  transform: rotateX(64deg);
-  transform-origin: 50% 100%;
-  background-image:
-    linear-gradient(to right, rgba(91, 214, 138, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(91, 214, 138, 0.16) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to top, #000 0%, transparent 90%);
-}
-
 .hero__edge {
   left: 0;
   right: 0;
@@ -140,16 +77,6 @@ a:focus-visible {
 
 .accent {
   color: var(--demo-mint);
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.15;
-  }
-  50% {
-    opacity: 0.9;
-  }
 }
 
 .scroll-cue {
@@ -230,12 +157,5 @@ a:focus-visible {
   }
   .footer__inner {
     padding: 24px 16px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__beam {
-    animation: none;
-    opacity: 0.6;
   }
 }
