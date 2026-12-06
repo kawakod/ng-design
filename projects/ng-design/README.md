@@ -1116,10 +1116,10 @@ Lidos: `--kw-radius-sm`, `--kw-font-sans`.
 
 ## KwDialog
 
-Diálogo modal centralizado, sobre o `<dialog>` nativo com `showModal()`. Standalone, com `ViewEncapsulation.None`. Sem cabeçalho fixo: o conteúdo projetado decide a estrutura.
+Diálogo modal centralizado, sobre o `<dialog>` nativo com `showModal()`. Standalone, com `ViewEncapsulation.None`. O painel tem respiro interno e empilha os filhos diretos com espaçamento; o título (`[kw-dialog-title]`) e o rodapé de ações (`[kw-dialog-actions]`) são opcionais.
 
 ```ts
-import { KwDialog, KwDialogTitle } from '@kawakod/ng-design';
+import { KwDialog, KwDialogActions, KwDialogTitle } from '@kawakod/ng-design';
 ```
 
 ```html
@@ -1128,17 +1128,49 @@ import { KwDialog, KwDialogTitle } from '@kawakod/ng-design';
 <kw-dialog [(open)]="open" closeButton (closed)="onClosed()">
   <h2 kw-dialog-title>Excluir conta?</h2>
   <p>Essa ação não pode ser desfeita.</p>
-  <button kw-button (click)="open.set(false)">Cancelar</button>
+  <div kw-dialog-actions>
+    <button kw-button variant="outline" (click)="open.set(false)">Cancelar</button>
+    <button kw-button color="danger" (click)="remove()">Excluir</button>
+  </div>
 </kw-dialog>
 ```
 
-Seletores: `kw-dialog` e `[kw-dialog-title]`.
+Seletores: `kw-dialog`, `[kw-dialog-title]` e `[kw-dialog-actions]`.
+
+### Estrutura
+
+- O painel tem padding (`--kw-dialog-padding`) e é uma coluna flex com `gap` (`--kw-dialog-gap`) entre os filhos diretos. Um `<form>` filho que queira o mesmo ritmo usa `display: flex; flex-direction: column` e o próprio `gap`.
+- `[kw-dialog-title]` zera a margem e usa 1.125rem, peso 600. Com `closeButton`, ganha recuo à direita para o X.
+- `[kw-dialog-actions]` alinha os botões à direita, vai até as bordas do painel com uma divisória em cima e fica preso à base quando o conteúdo rola, para que as ações continuem à vista. Pode ficar dentro de um `<form>` (o botão `submit` continua no formulário).
+- Sem ponto de quebra fixo: o padding (de 4 a 6 × `--kw-spacing`) e a distância do topo (de 4 a 12 × `--kw-spacing`) são fluidos e encolhem com a janela.
+- Quando a área de conteúdo do painel fica abaixo de 360px (medida no painel, por container query; na prática, só em celular), os botões de `[kw-dialog-actions]` empilham em largura total, com o último (a ação principal) no topo.
+
+### Largura
+
+`size` escolhe um de três modelos, cada um com um token que o tema pode sobrescrever:
+
+| `size` | Token                  | Padrão  |
+| ------ | ---------------------- | ------- |
+| `sm`   | `--kw-dialog-width-sm` | `440px` |
+| `md`   | `--kw-dialog-width-md` | `560px` |
+| `lg`   | `--kw-dialog-width-lg` | `800px` |
+
+Para um diálogo de largura muito específica, defina `--kw-dialog-width` numa classe do próprio `kw-dialog`: ela vence o modelo. O host é `display: contents`, então a classe não muda a caixa, mas a variável é herdada pelo painel.
+
+```css
+.paste-dialog {
+  --kw-dialog-width: 760px;
+}
+```
+
+Em qualquer caso, o painel não passa da largura da janela menos 8px de cada lado.
 
 ### Inputs e outputs
 
 | Membro            | Tipo                          | Padrão     | Descrição                                                                                               |
 | ----------------- | ----------------------------- | ---------- | ------------------------------------------------------------------------------------------------------- |
 | `open`            | `boolean` (`model`)           | `false`    | Estado aberto. Use `[(open)]`.                                                                          |
+| `size`            | `KwDialogSize`                | `'md'`     | Modelo de largura: `'sm'`, `'md'` ou `'lg'`. Veja "Largura".                                            |
 | `label`           | `string`                      | —          | Nome acessível (`aria-label`), usado só quando não há `[kw-dialog-title]`.                              |
 | `closeOnBackdrop` | `boolean`                     | `true`     | O clique no véu fecha. Desligado, emite `closeBlocked('backdrop')`.                                     |
 | `closeOnEscape`   | `boolean`                     | `true`     | O Esc fecha. Desligado, emite `closeBlocked('escape')`.                                                 |
@@ -1166,7 +1198,10 @@ A rolagem da página fica travada enquanto o diálogo está aberto. A animação
 
 Próprios (opcionais):
 
-- `--kw-dialog-width` (padrão `560px`, limitado à largura da janela)
+- `--kw-dialog-width-sm`, `--kw-dialog-width-md`, `--kw-dialog-width-lg` (padrões `440px`, `560px`, `800px`)
+- `--kw-dialog-width` (sem padrão; quando definido, vence o modelo de `size`)
+- `--kw-dialog-padding` (padrão fluido, `clamp(4 × --kw-spacing, 4vw, 6 × --kw-spacing)`)
+- `--kw-dialog-gap` (padrão `4 × --kw-spacing`)
 - `--kw-dialog-background` (padrão `--kw-color-surface`)
 - `--kw-dialog-border` (padrão `--kw-color-border-overlay`)
 - `--kw-dialog-radius` (padrão `--kw-radius-md`)
@@ -1718,6 +1753,305 @@ O cabeçalho usa `--kw-color-text` sobre o fundo de 4% (16,3:1 no claro). O hove
 - `--kw-table-min-width` (padrão `36rem`; use `0` para a tabela caber na largura disponível sem rolar)
 - `--kw-color-focus`, `--kw-color-surface`, `--kw-color-text`, `--kw-color-text-muted`, `--kw-color-border`, `--kw-radius-lg`, `--kw-radius-sm`, `--kw-spacing`
 - O campo de busca usa os tokens do `KwInput` e do `KwInputGroup`.
+
+## KwFileUpload
+
+Área de soltar arquivos (drag & drop) com botão "Escolher arquivo(s)" que aciona um `<input type="file">` escondido. Standalone, com `ViewEncapsulation.None`. Os tipos aceitos vêm de uma lista fechada (`KwFileType`) e cada arquivo é validado no navegador (vazio, tamanho, extensão, MIME e assinatura) antes de entrar em `files`.
+
+```ts
+import { KwFileUpload, KwFileValidator, provideKwIcons } from '@kawakod/ng-design';
+import type { KwFileRejection, KwFileType } from '@kawakod/ng-design';
+
+// app.config.ts (ou providers do componente): ícones usados pelo KwFileUpload
+providers: [
+  provideKwIcons({
+    upload: '<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+    close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  }),
+];
+```
+
+```html
+<kw-file-upload
+  label="Solte a foto do perfil aqui"
+  [accept]="['png', 'jpeg', 'webp']"
+  [maxSize]="5 * 1024 * 1024"
+  [(files)]="photo"
+  (rejected)="onRejected($event)"
+/>
+
+<kw-file-upload
+  label="Solte os documentos aqui"
+  [accept]="['pdf', 'docx', 'xlsx', 'csv']"
+  [maxFiles]="5"
+  [messages]="{ 'too-many': 'Limite de {maxFiles}: {name} ficou de fora.' }"
+  [(files)]="documents"
+/>
+```
+
+Seletor: `kw-file-upload`.
+
+### Inputs
+
+| Input      | Tipo                                    | Padrão                    | Descrição                                                                                                                     |
+| ---------- | --------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `accept`   | `readonly KwFileType[]` (obrigatório)   | -                         | Tipos permitidos, em lista fechada. Valores fora do registro são ignorados (com aviso em dev). Lista vazia não aceita nada.     |
+| `maxSize`  | `number`                                | `10485760` (10 MB)        | Tamanho máximo por arquivo, em bytes (base 1024). Zero, negativo, `NaN` ou `Infinity` recusam tudo como `too-large`.            |
+| `maxFiles` | `number`                                | `1`                       | Quantidade máxima. Com 1, o novo arquivo substitui o atual; com mais, o excedente é recusado (`too-many`). Inválido vira 1.     |
+| `disabled` | `boolean`                               | `false`                   | Desliga botão, input e botões de remover. Arquivo solto na área é ignorado (sem o navegador abri-lo).                          |
+| `label`    | `string`                                | "Arraste o(s) arquivo(s) para cá" | Texto visível da área e nome acessível do grupo.                                                                       |
+| `hint`     | `string`                                | tipos e tamanho           | Dica abaixo do texto. Padrão: "PNG, JPEG ou WebP, até 10 MB" (com `maxFiles` > 1: "…, até 10 MB cada, no máximo 5 arquivos"). |
+| `messages` | `Partial<Record<KwFileRejectReason, string>>` | `{}`                | Mensagens próprias por motivo. Marcadores: `{name}`, `{maxSize}` ("10 MB"), `{maxFiles}` ("3 arquivos") e `{types}` ("PNG, JPEG ou WebP"). |
+
+### Models e outputs
+
+| Nome       | Tipo                                | Descrição                                                                                   |
+| ---------- | ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| `files`    | `model<readonly File[]>` (`[]`)     | Arquivos aceitos. `[(files)]` sincroniza nos dois sentidos; zerar por fora limpa a lista.   |
+| `rejected` | `output<readonly KwFileRejection[]>` | Recusados da última escolha: `{ file: File; reason: KwFileRejectReason; message: string }`. |
+
+### Tipos aceitos (`KwFileType`)
+
+| Tipo   | Extensões       | MIME aceitos                                                                                   | Conteúdo conferido                                         | Miniatura |
+| ------ | --------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------- |
+| `png`  | `png`           | `image/png`                                                                                    | `89 50 4E 47 0D 0A 1A 0A`                                  | sim       |
+| `jpeg` | `jpg`, `jpeg`   | `image/jpeg`                                                                                   | `FF D8 FF`                                                 | sim       |
+| `webp` | `webp`          | `image/webp`                                                                                   | `RIFF` + `WEBP` no byte 8                                  | sim       |
+| `gif`  | `gif`           | `image/gif`                                                                                    | `GIF87a` ou `GIF89a`                                       | sim       |
+| `avif` | `avif`          | `image/avif`                                                                                   | caixa `ftyp` com marca `avif` ou `avis`                    | sim       |
+| `heic` | `heic`, `heif`  | `image/heic`, `image/heif`                                                                     | caixa `ftyp` com marca HEVC (`heic`, `heix`, `hevc`, …)    | não       |
+| `pdf`  | `pdf`           | `application/pdf`                                                                              | `%PDF-` no byte 0                                          | não       |
+| `docx` | `docx`          | `application/vnd.openxmlformats-officedocument.wordprocessingml.document`                     | ZIP (`PK 03 04`)                                           | não       |
+| `xlsx` | `xlsx`          | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`                           | ZIP (`PK 03 04`)                                           | não       |
+| `pptx` | `pptx`          | `application/vnd.openxmlformats-officedocument.presentationml.presentation`                   | ZIP (`PK 03 04`)                                           | não       |
+| `csv`  | `csv`           | `text/csv`, `text/plain`, `text/x-csv`, `application/csv`, `application/vnd.ms-excel`          | texto (veja "Segurança")                                   | não       |
+| `txt`  | `txt`           | `text/plain`                                                                                   | texto (veja "Segurança")                                   | não       |
+| `zip`  | `zip`           | `application/zip`, `application/x-zip-compressed`, `application/x-zip`                         | ZIP (`PK 03 04`)                                           | não       |
+
+O registro fica em `KwFileTypes.registry` (congelado). `KwFileTypes.acceptAttribute(types)` monta o atributo `accept` e `KwFileTypes.extensionOf(name)` devolve a última extensão.
+
+### Validação e ordem
+
+Para cada arquivo, nesta ordem: vazio (`empty`), tamanho (`too-large`), extensão (`extension`), MIME informado pelo navegador (`mime`), repetido (`duplicate`: mesmo nome, tamanho e `lastModified`, contra a lista e contra o próprio lote), quantidade (`too-many`) e assinatura (`signature`, lendo só os primeiros 512 bytes). Falha de leitura vira `read-error`. Quando não há mais vaga, o arquivo é recusado como `too-many` sem ler o conteúdo, para um lote enorme não disparar milhares de leituras. Escolhas seguidas entram em fila.
+
+Para revalidar antes de enviar, use a mesma regra:
+
+```ts
+const reason = await KwFileValidator.validate(file, ['pdf', 'docx'], 10 * 1024 * 1024);
+if (reason) { /* 'empty' | 'too-large' | 'extension' | 'mime' | 'signature' | 'read-error' */ }
+```
+
+`KwFileValidator.validateMetadata(file, accept, maxSize)` faz só as verificações que não leem o conteúdo (vazio, tamanho, extensão e MIME).
+
+### Slots
+
+Nenhum. Textos vêm de `label`, `hint` e `messages`.
+
+### Ícones
+
+A lib não traz ícones. Registre com `provideKwIcons`: `upload` (área e botão), `file` (item sem miniatura) e `close` (remover). Nome ausente não desenha nada e avisa no console em dev.
+
+### Acessibilidade
+
+- A área é um `role="group"` com `aria-labelledby` no texto de `label` e `aria-describedby` na dica.
+- Operável só por teclado: o botão "Escolher arquivo(s)" (`type="button"`, foco visível do `KwButton`) abre o seletor do sistema. Arrastar nunca é o único caminho (WCAG 2.5.7).
+- Erros aparecem numa região `role="alert"` que fica sempre no DOM; o botão aponta para ela em `aria-describedby`.
+- Adição e remoção são anunciadas numa região `role="status"` com `aria-live="polite"` ("Arquivo adicionado: foto.png.", "3 arquivos adicionados.", "Arquivo removido: foto.png.").
+- Cada item tem botão de remover com `aria-label` "Remover <nome>". Ao remover, o foco vai para o próximo item, o anterior ou, com a lista vazia, para o botão de escolher.
+- Nome longo é cortado com reticências e tem `title` com o nome inteiro; nas mensagens de erro ele quebra em vez de cortar.
+- Miniaturas têm `alt=""`, porque o nome está escrito ao lado.
+- Estados: hover e foco dentro da área trocam a borda para a primária; arrastando, a borda fica sólida com realce; com erro, borda `--kw-color-danger`; desabilitado, conteúdo esmaecido e `cursor: not-allowed`. Texto secundário passa de 4,5:1 nos dois temas, inclusive no fundo de hover.
+
+### Segurança
+
+- **A validação no cliente não substitui a do servidor.** Tudo o que roda no navegador pode ser contornado. O servidor precisa repetir as checagens, inspecionar o conteúdo completo, gerar o próprio nome de armazenamento e servir os arquivos com `Content-Type` correto, `X-Content-Type-Options: nosniff` e, quando couber, `Content-Disposition: attachment`.
+- **Lista fechada de tipos.** `accept` só aceita chaves do registro; string livre (`image/*`, `.exe`) não existe na API, e valores forçados com `as` (inclusive `__proto__`) são ignorados. O atributo `accept` do input é só dica para o seletor do sistema.
+- **SVG fica de fora de propósito**: é XML que pode carregar `<script>` e handlers de evento, e vira XSS quando servido do mesmo domínio ou aberto direto no navegador.
+- **Extensão:** vale a última (`foto.png.exe` → `exe`), em minúsculas; nome sem extensão, com ponto só no começo (`.png`) ou no fim (`foto.`) é recusado.
+- **MIME:** se o navegador informar, precisa estar entre os do tipo da extensão. MIME vazio é aceito e a assinatura decide. `application/octet-stream` é recusado.
+- **Assinatura:** confere os primeiros bytes contra o formato da extensão. CSV/TXT precisam começar como texto: sem NUL nem outros bytes de controle (além de tab, LF, CR e FF), sem a assinatura de um formato binário do registro e sem marcação HTML/XML/SVG no começo (`<html`, `<script`, `<!DOCTYPE html`, `<?xml`, `<svg`…), que o navegador poderia tratar como página ao adivinhar o tipo.
+- **Nome do arquivo** só entra como texto (interpolação do Angular), nunca como HTML. Caracteres de controle e de direção (bidi, como `U+202E`) são tirados do nome mostrado, para `foto‮gnp.exe` não aparecer como `fotoexe.png`.
+- **Miniaturas** usam object URL (`blob:`), só para arquivos aceitos pelo componente e em formatos que o `<img>` desenha; são revogadas ao remover, trocar, quando `files` muda por fora e no destroy. Sem `[innerHTML]` nem `bypassSecurityTrust*`.
+- **Mensagens próprias** recebem os marcadores numa passada só: um nome com `{maxSize}` ou `$&` não é expandido.
+- **SSR:** nada de `window`, `document` ou `URL.createObjectURL` fora de evento do usuário no navegador.
+
+Fora de escopo (servidor): conteúdo interno de ZIP/Office (zip bomb, arquivos internos, macros), PDF com JavaScript, malware, metadados EXIF, fórmulas em CSV (CSV injection) e o arquivo além dos 512 bytes lidos.
+
+### Limitações conhecidas
+
+- HEIC não tem miniatura: o Chrome e o Firefox não desenham HEIC num `<img>`.
+- DOCX, XLSX e PPTX são conferidos só como ZIP; um `.zip` renomeado para `.docx` passa no cliente.
+- ZIP vazio (`PK 05 06`) é recusado. PDF com lixo antes de `%PDF-` é recusado.
+- Texto em UTF-16 é recusado (tem bytes NUL). Texto com sequências ANSI (`ESC`) também.
+- `files` definido por fora não é validado nem ganha miniatura; revalide com `KwFileValidator.validate`.
+- O componente não envia nada nem participa de formulários (o input não tem `name`); o app envia `files`.
+
+### Tokens
+
+| Token                                | Padrão                         | Descrição                                       |
+| ------------------------------------ | ------------------------------ | ----------------------------------------------- |
+| `--kw-file-upload-background`        | `--kw-color-surface`           | Fundo da área.                                  |
+| `--kw-file-upload-background-active` | `--kw-color-background`        | Fundo em hover, foco dentro e arrastando.       |
+| `--kw-file-upload-border`            | `--kw-color-border-strong`     | Borda tracejada (3:1).                          |
+| `--kw-file-upload-border-active`     | `--kw-color-primary`           | Borda em hover, foco dentro e arrastando.       |
+| `--kw-file-upload-thumb-size`        | `2.5rem`                       | Lado da miniatura e do ícone de arquivo.        |
+
+Também lê `--kw-color-text`, `--kw-color-text-muted`, `--kw-color-danger`, `--kw-color-border` e `--kw-font-sans`.
+
+## KwImageCropper
+
+Editor de recorte de imagem raster. O usuário move e redimensiona o recorte sobre a imagem; o componente informa a área em pixels da imagem original e exporta o resultado como `Blob` ou `File`. Standalone, com `ViewEncapsulation.None`. Não precisa de ícones.
+
+```ts
+import { KwImageCropper } from '@kawakod/ng-design';
+```
+
+```html
+<kw-image-cropper
+  #cropper
+  mode="aspect"
+  [src]="file()"
+  [aspectRatios]="['1:1', '4:3', '16:9']"
+  [(aspectRatio)]="ratio"
+  [(crop)]="area"
+  (loadError)="error.set($event.message)"
+/>
+<button kw-button (click)="save(cropper)">Salvar</button>
+```
+
+```ts
+async save(cropper: KwImageCropper) {
+  const blob = await cropper.toBlob({ type: 'image/webp', quality: 0.9, maxSize: 1600 });
+  // envie o blob; ou: await cropper.toFile('foto.webp', { type: 'image/webp' })
+}
+```
+
+Seletor: `kw-image-cropper`.
+
+### Modos
+
+| `mode`    | Comportamento                                                                                                                                                                                              |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `free`    | Retângulo livre, com 8 alças. O recorte inicial é a imagem inteira.                                                                                                                                        |
+| `aspect`  | Proporção fixa, a de `aspectRatios`. Com mais de uma, aparece um grupo de botões (`aria-pressed`) para trocar. Recorte inicial: o maior centralizado na proporção.                                         |
+| `profile` | Sempre 1:1, com máscara redonda (fora do círculo fica escurecido), para mostrar como a foto fica num avatar. A imagem exportada continua **quadrada**: quem exibe aplica o círculo. Ignora `aspectRatios`. |
+
+Trocar de imagem, de modo ou de proporção volta ao recorte inicial.
+
+### Inputs, models e outputs
+
+| Membro         | Tipo                                 | Padrão                     | Descrição                                                                                                       |
+| -------------- | ------------------------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `src`          | `File \| Blob \| string \| null`     | —                          | Obrigatório. Veja "Fontes aceitas". `null` limpa o editor.                                                      |
+| `mode`         | `KwCropMode`                         | `'aspect'`                 | `'free'`, `'aspect'` ou `'profile'`.                                                                            |
+| `aspectRatios` | `readonly KwCropRatio[]`             | `['1:1']`                  | Proporções do modo `aspect`: `'1:1'`, `'4:3'`, `'3:4'`, `'3:2'`, `'2:3'`, `'16:9'`, `'9:16'`, `'4:5'`, `'5:4'`. |
+| `aspectRatio`  | `KwCropRatio \| undefined` (`model`) | `undefined`                | Proporção escolhida. Fora da lista (ou sem valor), vale a primeira de `aspectRatios`. Use `[(aspectRatio)]`.    |
+| `crop`         | `KwCropArea \| null` (`model`)       | `null`                     | Área em pixels inteiros da imagem original. Veja "Área do recorte".                                             |
+| `minSize`      | `number`                             | `32`                       | Lado menor mínimo do recorte, em pixels da imagem original. Encolhe se a imagem for menor.                      |
+| `maxPixels`    | `number`                             | `50000000`                 | Largura × altura máxima aceita (50 MP). Acima disso, emite `loadError` com `too-large`.                         |
+| `guides`       | `boolean`                            | `true`                     | Grade de terços sobre o recorte durante o arraste.                                                              |
+| `sizeControl`  | `boolean`                            | `true`                     | Controle deslizante de tamanho abaixo da imagem.                                                                |
+| `label`        | `string`                             | `'Área de recorte'`        | Nome acessível do recorte (seguido do tamanho atual).                                                           |
+| `imageAlt`     | `string`                             | `'Imagem a ser recortada'` | `alt` da imagem.                                                                                                |
+| `ratioLabel`   | `string`                             | `'Proporção'`              | Nome do grupo de botões de proporção.                                                                           |
+| `sizeLabel`    | `string`                             | `'Tamanho do recorte'`     | Rótulo visível do controle de tamanho.                                                                          |
+| `instructions` | `string`                             | instruções de teclado      | Texto oculto ligado ao recorte por `aria-describedby`.                                                          |
+| `imageLoaded`  | `output<KwCropSize>`                 | —                          | A imagem carregou. Traz `{ width, height }` originais (com a orientação EXIF aplicada).                         |
+| `loadError`    | `output<KwImageCropperError>`        | —                          | `{ reason, message }`, com `reason` `'unsupported'`, `'decode'` ou `'too-large'` e `message` pronta em pt-BR.   |
+
+### Métodos
+
+| Método                   | Retorno         | Descrição                                                                                                                      |
+| ------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `toBlob(options?)`       | `Promise<Blob>` | Desenha o recorte num canvas e devolve o Blob. Rejeita sem imagem carregada ou com o canvas "tainted" (veja "Fontes aceitas"). |
+| `toFile(name, options?)` | `Promise<File>` | O mesmo, embrulhado num `File` com o nome dado. A extensão do nome é responsabilidade do app.                                  |
+
+`KwCropExportOptions`:
+
+| Opção        | Tipo                                          | Padrão                                 | Descrição                                                                                           |
+| ------------ | --------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `type`       | `'image/jpeg' \| 'image/png' \| 'image/webp'` | `'image/jpeg'`                         | Formato. Navegador sem codificador WebP devolve PNG (confira `blob.type`).                          |
+| `quality`    | `number`                                      | `0.92`                                 | Qualidade de 0 a 1 (JPEG e WebP).                                                                   |
+| `maxSize`    | `number`                                      | `2048`                                 | Maior lado da saída, em px. Recortes maiores são reduzidos na proporção; menores não são ampliados. |
+| `background` | `string`                                      | `'#ffffff'` em JPEG, nenhum nos outros | Cor pintada antes da imagem. JPEG não tem transparência; sem fundo, o transparente sairia preto.    |
+
+### Área do recorte
+
+- `crop` é `{ x, y, width, height }` em pixels inteiros da imagem **original**, já com a orientação EXIF aplicada (o que o usuário vê). Com proporção, a altura sai da largura arredondada, então `1:1` é sempre um quadrado exato.
+- O valor muda ao carregar a imagem, ao fim de cada arraste (não a cada movimento), a cada tecla e ao soltar o controle de tamanho. Fica `null` sem imagem.
+- Um valor escrito de fora (`[(crop)]`) é ajustado: segue a proporção pela largura, respeita `minSize` e é trazido para dentro da imagem.
+
+### Fontes aceitas
+
+- `File`/`Blob` de imagem: vira object URL, revogado na troca de `src` e no destroy. Tipo vazio passa e o navegador decide; `image/svg+xml` e tipos que não são imagem são recusados.
+- `string`: só URL `blob:`, `data:image/...` raster ou http(s) (relativa também). `data:` de outro tipo, `data:image/svg+xml`, URL terminada em `.svg` e outros protocolos são recusados com `unsupported`.
+- URL http(s) é carregada com `crossOrigin="anonymous"`. Se ela vier de outra origem **sem** `Access-Control-Allow-Origin`, a imagem não carrega (`decode`) ou, se carregar sem CORS por outro caminho, o canvas fica "tainted" e `toBlob` rejeita com um erro que explica o motivo. Prefira enviar o `File` escolhido pelo usuário.
+- SVG fica de fora de propósito: o recorte é de imagem raster, e SVG pode trazer conteúdo ativo.
+- Formatos que o navegador não decodifica (HEIC no Chrome, por exemplo) emitem `decode`. Converta no servidor ou peça JPEG/PNG.
+
+### Interação
+
+- **Mover:** arraste o recorte. Um toque fora dele o centraliza no ponto tocado (alternativa de um toque só ao arraste, WCAG 2.5.7).
+- **Redimensionar:** 8 alças (cantos e lados). Em `aspect` e `profile` a proporção é mantida: nos cantos vale o eixo que o ponteiro mais deslocou; nas laterais o recorte cresce a partir do centro do outro eixo. Quando o recorte fica pequeno na tela (menos de 6rem), só os cantos aparecem, para não cobrir a área de mover.
+- **Controle de tamanho:** `input type="range"` que escala o recorte a partir do centro, mantendo a proporção (no modo livre, a proporção atual). É a alternativa de um ponteiro só às alças.
+- Pointer Events (mouse, toque e caneta), com `touch-action: none` e captura do ponteiro. O recorte nunca sai da imagem e nunca fica menor que `minSize`.
+
+### Teclado
+
+Com o foco no recorte (`tabindex="0"`):
+
+| Tecla               | Ação                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| Setas               | Movem 1% do lado menor da imagem (mínimo 1 px).                                            |
+| Alt + setas         | Movem 10%.                                                                                 |
+| Page Up / Page Down | Movem 10% para cima ou para baixo.                                                         |
+| Shift + → / ↓       | Aumentam. No modo livre, a largura (→) ou a altura (↓); com proporção, a partir do centro. |
+| Shift + ← / ↑       | Diminuem, do mesmo jeito. Com Alt ou com Shift + Page Up/Page Down, o passo é de 10%.      |
+| Home                | Centraliza o recorte.                                                                      |
+
+### Acessibilidade
+
+- O recorte tem `role="application"` (para que os leitores de tela entreguem as setas ao componente), `aria-roledescription="área de recorte"`, `aria-label` com `label` e o tamanho atual, e `aria-describedby` com as instruções.
+- Ao soltar o ponteiro, a cada tecla e ao soltar o controle de tamanho, uma região `role="status"` / `aria-live="polite"` anuncia o tamanho e a posição.
+- O seletor de proporção é um `role="group"` de botões com `aria-pressed`; o escolhido fica sólido e os outros com contorno (não depende só da cor).
+- Alças com área de toque de 24px (WCAG 2.5.8) e de 44px com ponteiro grosso (`pointer: coarse`).
+- A moldura e as alças usam duas linhas de tokens opostos (`--kw-color-surface` e `--kw-color-text`), então uma delas contrasta com qualquer foto, nos dois temas. Foco visível com `--kw-color-focus` (ou `--kw-color-primary`).
+- A grade de terços aparece com transição só com `prefers-reduced-motion: no-preference`.
+
+### Tamanho e leiaute
+
+O componente ocupa a largura do contêiner. A imagem é exibida no tamanho renderizado (ampliada ou reduzida para caber), com altura máxima `--kw-image-cropper-max-height`, e centralizada. O recorte é posicionado em porcentagem, então acompanha redimensionamentos da janela sem recalcular. Há 0.75rem de respiro em volta da imagem para as alças das bordas.
+
+### Orientação EXIF
+
+A exibição usa `image-orientation: from-image` (padrão dos navegadores atuais), e as dimensões e a área são as da imagem orientada. Na exportação de `File`/`Blob`, o componente usa `createImageBitmap(blob, { imageOrientation: 'from-image' })` quando existe; se o bitmap não bater com as dimensões exibidas (navegador que ignora a opção), desenha o próprio `<img>`, que os navegadores atuais já desenham orientado.
+
+### SSR
+
+Nada roda no servidor: o carregamento, os object URLs, os eventos de ponteiro e o canvas só existem no navegador. No servidor (e no prerender), o componente renderiza vazio, e `toBlob` rejeita.
+
+### Proteção contra imagem gigante
+
+Imagens acima de `maxPixels` são recusadas logo que as dimensões chegam (no `load`, sem forçar a decodificação completa) e emitem `too-large`. A exportação é limitada por `maxSize`.
+
+### Tokens
+
+Próprios (opcionais):
+
+- `--kw-image-cropper-max-height` (padrão `28rem`): altura máxima da imagem.
+- `--kw-image-cropper-mask` (padrão `--kw-color-backdrop`): sobreposição fora do recorte. Use uma cor com transparência.
+- `--kw-image-cropper-frame` (padrão `--kw-color-surface`): linha interna da moldura e preenchimento das alças.
+- `--kw-image-cropper-frame-contrast` (padrão `--kw-color-text`): linha externa da moldura e borda das alças. Mantenha contraste alto com `frame`.
+- `--kw-image-cropper-guide` (padrão `--kw-color-surface` a 70%): linhas da grade de terços.
+- `--kw-image-cropper-gap` (padrão `3 × --kw-spacing`): espaço entre o seletor de proporção, a imagem e o controle de tamanho.
+
+Globais lidos: `--kw-color-backdrop`, `--kw-color-surface`, `--kw-color-text`, `--kw-color-primary`, `--kw-color-focus`, `--kw-spacing` e `--kw-font-sans`. Os botões de proporção são `KwButton` (`size="sm"`, `solid`/`outline`) e seguem os tokens dele.
+
+### Fora do escopo
+
+- Zoom da imagem (roda do mouse e pinça) e rotação: o tamanho do recorte é controlado pelas alças, pelo teclado e pelo controle deslizante.
+- Recorte de SVG.
 
 ## Gráficos
 

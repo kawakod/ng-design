@@ -58,6 +58,8 @@ export class App {
     { path: '/charts', label: 'Charts' },
     { path: '/card', label: 'Card' },
     { path: '/table', label: 'Table' },
+    { path: '/file-upload', label: 'File upload' },
+    { path: '/image-cropper', label: 'Image cropper' },
   ];
 
   /** Lista de navegação aberta em telas estreitas. Em telas largas ela fica sempre visível. */

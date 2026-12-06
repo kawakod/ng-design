@@ -1,0 +1,161 @@
+@reference "../../../core/theme/tailwind.css";
+
+/*
+ * Tokens opcionais: --kw-file-upload-background, --kw-file-upload-background-active,
+ * --kw-file-upload-border, --kw-file-upload-border-active e --kw-file-upload-thumb-size.
+ *
+ * A borda tracejada usa `--kw-color-border-strong` (3:1, WCAG 1.4.11). Hover e arraste trocam a
+ * borda para a cor primária e o fundo para `--kw-color-background`, onde o texto secundário ainda
+ * passa de 4,5:1 nos dois temas (um fundo tingido de primária derrubaria o contraste da dica).
+ * A borda tem sempre 2px e o realce extra é `box-shadow`, para nada pular de lugar.
+ */
+:where(.kw-file-upload) {
+  display: block;
+  font-family: var(--kw-font-sans);
+  color: var(--kw-color-text);
+}
+
+:where(.kw-file-upload__group) {
+  @apply flex flex-col gap-2;
+}
+
+:where(.kw-file-upload__zone) {
+  @apply flex flex-col items-center gap-2 rounded-md px-4 py-6;
+  box-sizing: border-box;
+  text-align: center;
+  background: var(--kw-file-upload-background, var(--kw-color-surface));
+  border: 2px dashed var(--kw-file-upload-border, var(--kw-color-border-strong, var(--kw-color-border)));
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+:where(.kw-file-upload:not(.kw-file-upload--disabled)) :where(.kw-file-upload__zone:hover),
+:where(.kw-file-upload:not(.kw-file-upload--disabled)) :where(.kw-file-upload__zone:has(:focus-visible)) {
+  border-color: var(--kw-file-upload-border-active, var(--kw-color-primary));
+  background: var(--kw-file-upload-background-active, var(--kw-color-background));
+}
+
+:where(.kw-file-upload--dragging) :where(.kw-file-upload__zone) {
+  border-style: solid;
+  border-color: var(--kw-file-upload-border-active, var(--kw-color-primary));
+  background: var(--kw-file-upload-background-active, var(--kw-color-background));
+  box-shadow: 0 0 0 2px var(--kw-file-upload-border-active, var(--kw-color-primary));
+}
+
+:where(.kw-file-upload--invalid:not(.kw-file-upload--dragging)) :where(.kw-file-upload__zone) {
+  border-color: var(--kw-color-danger);
+}
+
+/* O `KwButton` desabilitado já se apaga sozinho; esmaecer a área inteira o apagaria duas vezes. */
+:where(.kw-file-upload--disabled) :where(.kw-file-upload__zone) {
+  cursor: not-allowed;
+  border-color: color-mix(
+    in oklab,
+    var(--kw-file-upload-border, var(--kw-color-border-strong, var(--kw-color-border))) 50%,
+    transparent
+  );
+}
+
+:where(.kw-file-upload--disabled)
+  :where(.kw-file-upload__zone-icon, .kw-file-upload__label, .kw-file-upload__hint) {
+  @apply opacity-50;
+}
+
+:where(.kw-file-upload__zone-icon) {
+  --kw-icon-size: 2rem;
+  color: var(--kw-color-text-muted);
+}
+
+:where(.kw-file-upload--dragging) :where(.kw-file-upload__zone-icon) {
+  color: var(--kw-color-primary);
+}
+
+:where(.kw-file-upload__label) {
+  @apply m-0 text-sm font-medium text-text;
+}
+
+:where(.kw-file-upload__hint) {
+  @apply m-0 text-xs text-text-muted;
+}
+
+:where(.kw-file-upload__pick) {
+  margin-top: 0.25rem;
+}
+
+/* A região de alerta nunca sai da árvore de acessibilidade (com `display: none`, o erro que surge
+   pode não ser anunciado). Vazia, ela só deixa de ocupar espaço. */
+:where(.kw-file-upload__errors:not(:has(li))) {
+  @apply sr-only;
+}
+
+:where(.kw-file-upload__error-list) {
+  @apply m-0 flex flex-col gap-1 p-0;
+  list-style: none;
+}
+
+/* Mensagem de erro é texto essencial: quebra em vez de cortar, mesmo com nome longo. */
+:where(.kw-file-upload__error) {
+  @apply text-xs text-danger;
+  overflow-wrap: anywhere;
+}
+
+:where(.kw-file-upload__list) {
+  @apply m-0 flex flex-col gap-2 p-0;
+  list-style: none;
+}
+
+:where(.kw-file-upload__item) {
+  @apply flex items-center gap-3 rounded-md px-3 py-2;
+  background: var(--kw-color-surface);
+  border: 1px solid var(--kw-color-border);
+}
+
+:where(.kw-file-upload__thumb) {
+  @apply rounded-sm;
+  flex-shrink: 0;
+  width: var(--kw-file-upload-thumb-size, 2.5rem);
+  height: var(--kw-file-upload-thumb-size, 2.5rem);
+  object-fit: cover;
+  background: var(--kw-color-background);
+}
+
+:where(.kw-file-upload__thumb--icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--kw-color-text-muted);
+  --kw-icon-size: 1.25rem;
+}
+
+:where(.kw-file-upload__meta) {
+  @apply flex flex-col;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:where(.kw-file-upload__name) {
+  @apply text-sm text-text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.kw-file-upload__size) {
+  @apply text-xs text-text-muted;
+}
+
+:where(.kw-file-upload__remove) {
+  flex-shrink: 0;
+}
+
+:where(.kw-file-upload__live) {
+  @apply sr-only;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.kw-file-upload__zone) {
+    transition: none;
+  }
+}

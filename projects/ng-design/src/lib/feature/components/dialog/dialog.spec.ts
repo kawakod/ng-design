@@ -2,12 +2,14 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { KwDialog } from './dialog';
+import { KwDialogActions } from './dialog-actions';
 import { KwDialogTitle } from './dialog-title';
+import { KwDialogSize } from './types/dialog.types';
 import { KwModalCloseAttempt } from '../../../core/overlay/types/modal.types';
 
 @Component({
   selector: 'kw-test-dialog-host',
-  imports: [KwDialog, KwDialogTitle],
+  imports: [KwDialog, KwDialogActions, KwDialogTitle],
   template: `
     <kw-dialog
       class="consumer"
@@ -17,6 +19,7 @@ import { KwModalCloseAttempt } from '../../../core/overlay/types/modal.types';
       [closeOnEscape]="closeOnEscape()"
       [closeButton]="closeButton()"
       [closeLabel]="closeLabel()"
+      [size]="size()"
       (closed)="closedCount.update((n) => n + 1)"
       (closeBlocked)="blocked.push($event)"
     >
@@ -24,7 +27,9 @@ import { KwModalCloseAttempt } from '../../../core/overlay/types/modal.types';
         <h2 kw-dialog-title>Renomear projeto</h2>
       }
       <input aria-label="Novo nome" />
-      <button class="save">Salvar</button>
+      <div kw-dialog-actions>
+        <button class="save">Salvar</button>
+      </div>
     </kw-dialog>
   `,
 })
@@ -36,6 +41,7 @@ class DialogHost {
   readonly closeOnEscape = signal(true);
   readonly closeButton = signal(false);
   readonly closeLabel = signal('Fechar');
+  readonly size = signal<KwDialogSize>('md');
   readonly closedCount = signal(0);
   readonly blocked: KwModalCloseAttempt[] = [];
 }
@@ -129,6 +135,21 @@ describe('KwDialog', () => {
     expect(title.classList).toContain('kw-dialog__title');
     expect(panel.getAttribute('aria-labelledby')).toBe(title.id);
     expect(panel.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('size troca a classe do modelo de largura sem tirar a do consumidor', async () => {
+    expect(el.classList).toContain('kw-dialog--md');
+
+    host.size.set('lg');
+    await fixture.whenStable();
+
+    expect(el.classList).toContain('kw-dialog--lg');
+    expect(el.classList).not.toContain('kw-dialog--md');
+    expect(el.classList).toContain('consumer');
+  });
+
+  it('[kw-dialog-actions] recebe a classe do rodapé', () => {
+    expect(el.querySelector('[kw-dialog-actions]')!.classList).toContain('kw-dialog__actions');
   });
 
   it('mantém o id estático do título', async () => {

@@ -1,0 +1,266 @@
+/*
+ * Tokens opcionais: --kw-image-cropper-max-height, --kw-image-cropper-mask,
+ * --kw-image-cropper-frame, --kw-image-cropper-frame-contrast, --kw-image-cropper-guide e
+ * --kw-image-cropper-gap.
+ */
+:where(.kw-image-cropper) {
+  display: block;
+  min-width: 0;
+  font-family: var(--kw-font-sans);
+  color: var(--kw-color-text);
+}
+
+:where(.kw-image-cropper__ratios) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--kw-spacing) * 2);
+  margin-bottom: var(--kw-image-cropper-gap, calc(var(--kw-spacing) * 3));
+}
+
+/* Respiro para que as alças nas bordas da imagem não sejam cortadas pelo contêiner. */
+:where(.kw-image-cropper__viewport) {
+  padding: 0.75rem;
+}
+
+/*
+ * O palco tem a proporção da imagem e ocupa a largura disponível, sem passar da altura máxima: a
+ * imagem é ampliada ou reduzida para caber, e o recorte é posicionado em %, sem medir a tela.
+ */
+:where(.kw-image-cropper__stage) {
+  position: relative;
+  width: min(100%, calc(var(--kw-image-cropper-max-height, 28rem) * var(--_kw-aspect, 1)));
+  aspect-ratio: var(--_kw-aspect, 1);
+  margin-inline: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+
+:where(.kw-image-cropper__image) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-orientation: from-image;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+:where(.kw-image-cropper__mask) {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A sombra gigante do "furo" escurece tudo fora do recorte; no perfil, o furo é redondo. */
+:where(.kw-image-cropper__hole) {
+  position: absolute;
+  box-shadow: 0 0 0 100vmax
+    var(--kw-image-cropper-mask, var(--kw-color-backdrop, rgb(0 0 0 / 0.55)));
+}
+
+:where(.kw-image-cropper--profile .kw-image-cropper__hole) {
+  border-radius: 50%;
+}
+
+/*
+ * Moldura com duas linhas de tokens opostos (superfície por dentro, texto por fora): sobre foto
+ * clara ou escura, uma das duas contrasta, nos dois temas.
+ */
+:where(.kw-image-cropper__crop) {
+  position: absolute;
+  box-sizing: border-box;
+  container: kw-image-cropper-crop / size;
+  cursor: move;
+  touch-action: none;
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px var(--kw-image-cropper-frame, var(--kw-color-surface)),
+    0 0 0 1px var(--kw-image-cropper-frame-contrast, var(--kw-color-text));
+}
+
+:where(.kw-image-cropper--profile .kw-image-cropper__crop) {
+  border-radius: 50%;
+}
+
+:where(.kw-image-cropper__crop:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 3px;
+}
+
+/* Grade de terços: só aparece durante o arraste. */
+:where(.kw-image-cropper__grid) {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+:where(.kw-image-cropper__grid)::before,
+:where(.kw-image-cropper__grid)::after {
+  content: '';
+  position: absolute;
+  --_kw-guide: var(
+    --kw-image-cropper-guide,
+    color-mix(in oklab, var(--kw-color-surface) 70%, transparent)
+  );
+}
+
+:where(.kw-image-cropper__grid)::before {
+  inset: 0 calc(100% / 3);
+  border-inline: 1px solid var(--_kw-guide);
+}
+
+:where(.kw-image-cropper__grid)::after {
+  inset: calc(100% / 3) 0;
+  border-block: 1px solid var(--_kw-guide);
+}
+
+:where(.kw-image-cropper--interacting .kw-image-cropper__grid) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.kw-image-cropper__grid) {
+    transition: opacity 150ms ease-out;
+  }
+}
+
+/*
+ * Alça: área de toque de 24px (WCAG 2.5.8) e de 44px com ponteiro grosso; o quadrado visível tem
+ * 12px no centro dela.
+ */
+:where(.kw-image-cropper__handle) {
+  --_kw-hit: 1.5rem;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--_kw-hit);
+  height: var(--_kw-hit);
+  translate: -50% -50%;
+  touch-action: none;
+}
+
+@media (pointer: coarse) {
+  :where(.kw-image-cropper__handle) {
+    --_kw-hit: 2.75rem;
+  }
+}
+
+:where(.kw-image-cropper__handle)::before {
+  content: '';
+  box-sizing: border-box;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--kw-image-cropper-frame, var(--kw-color-surface));
+  border: 2px solid var(--kw-image-cropper-frame-contrast, var(--kw-color-text));
+}
+
+:where(.kw-image-cropper__handle--nw) {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+
+:where(.kw-image-cropper__handle--n) {
+  left: 50%;
+  top: 0;
+  cursor: ns-resize;
+}
+
+:where(.kw-image-cropper__handle--ne) {
+  left: 100%;
+  top: 0;
+  cursor: nesw-resize;
+}
+
+:where(.kw-image-cropper__handle--e) {
+  left: 100%;
+  top: 50%;
+  cursor: ew-resize;
+}
+
+:where(.kw-image-cropper__handle--se) {
+  left: 100%;
+  top: 100%;
+  cursor: nwse-resize;
+}
+
+:where(.kw-image-cropper__handle--s) {
+  left: 50%;
+  top: 100%;
+  cursor: ns-resize;
+}
+
+:where(.kw-image-cropper__handle--sw) {
+  left: 0;
+  top: 100%;
+  cursor: nesw-resize;
+}
+
+:where(.kw-image-cropper__handle--w) {
+  left: 0;
+  top: 50%;
+  cursor: ew-resize;
+}
+
+/* Recorte pequeno na tela: as alças laterais cobririam a área de mover, então só ficam os cantos. */
+@container kw-image-cropper-crop (max-width: 6rem) or (max-height: 6rem) {
+  :where(
+    .kw-image-cropper__handle--n,
+    .kw-image-cropper__handle--e,
+    .kw-image-cropper__handle--s,
+    .kw-image-cropper__handle--w
+  ) {
+    display: none;
+  }
+}
+
+:where(.kw-image-cropper__size) {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--kw-spacing) * 3);
+  margin-top: var(--kw-image-cropper-gap, calc(var(--kw-spacing) * 3));
+  font-size: 0.875rem;
+  color: var(--kw-color-text);
+}
+
+:where(.kw-image-cropper__size-label) {
+  flex-shrink: 0;
+}
+
+:where(.kw-image-cropper__range) {
+  flex: 1;
+  min-width: 0;
+  min-height: 1.5rem;
+  margin: 0;
+  accent-color: var(--kw-color-primary);
+  cursor: pointer;
+}
+
+:where(.kw-image-cropper__range:disabled) {
+  cursor: not-allowed;
+}
+
+:where(.kw-image-cropper__range:focus-visible) {
+  outline: 2px solid var(--kw-color-focus, var(--kw-color-primary));
+  outline-offset: 2px;
+}
+
+:where(.kw-image-cropper__sr) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

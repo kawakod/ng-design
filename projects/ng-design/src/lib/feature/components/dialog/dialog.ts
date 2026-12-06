@@ -18,12 +18,14 @@ import { KwModal } from '../../../core/overlay/modal';
 import { KwModalCloseAttempt } from '../../../core/overlay/types/modal.types';
 import { KwButton } from '../button/button';
 import { KwDialogTitle } from './dialog-title';
+import { KwDialogSize } from './types/dialog.types';
 
 /**
  * Diálogo modal centralizado sobre `<dialog>` com `showModal()`, pela base interna `KwModal`:
  * foco preso no painel, rolagem da página travada e foco devolvido ao fechar. Esc e clique no
  * véu fecham, a menos que `closeOnEscape` ou `closeOnBackdrop` estejam desligados (aí sai
- * `closeBlocked`). Sem cabeçalho fixo: o conteúdo projetado decide a estrutura.
+ * `closeBlocked`). O painel tem respiro interno; título (`[kw-dialog-title]`) e rodapé de ações
+ * (`[kw-dialog-actions]`) são opcionais.
  *
  * O nome acessível vem do título visível (`[kw-dialog-title]`) ou, sem ele, de `label`.
  */
@@ -37,12 +39,19 @@ import { KwDialogTitle } from './dialog-title';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'kw-dialog',
+    '[class]': '`kw-dialog--${size()}`',
     '[class.kw-dialog--closable]': 'closeButton()',
   },
 })
 export class KwDialog {
   /** Estado aberto do diálogo; `[(open)]` sincroniza nos dois sentidos. */
   readonly open = model(false);
+
+  /**
+   * Modelo de largura: `sm`, `md` ou `lg` (tokens `--kw-dialog-width-*`). Para uma largura
+   * pontual, defina `--kw-dialog-width` numa classe do `kw-dialog`; ela vence o modelo.
+   */
+  readonly size = input<KwDialogSize>('md');
 
   /** Nome acessível (`aria-label`), usado só quando não há `[kw-dialog-title]`. */
   readonly label = input<string>();

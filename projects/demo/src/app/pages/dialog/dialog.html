@@ -12,14 +12,12 @@
   </p>
 
   <kw-dialog [(open)]="basicOpen" (closed)="closes.set(closes() + 1)">
-    <div class="dialog-demo">
-      <h2 kw-dialog-title class="dialog-demo__title">Rename project</h2>
-      <p class="dialog-demo__text">Enter the new project name.</p>
-      <input kw-input type="text" aria-label="New name" />
-      <div class="dialog-demo__actions">
-        <button kw-button variant="outline" (click)="basicOpen.set(false)">Cancel</button>
-        <button kw-button (click)="basicOpen.set(false)">Save name</button>
-      </div>
+    <h2 kw-dialog-title>Rename project</h2>
+    <p class="dialog-demo__text">Enter the new project name.</p>
+    <input kw-input type="text" aria-label="New name" />
+    <div kw-dialog-actions>
+      <button kw-button variant="outline" (click)="basicOpen.set(false)">Cancel</button>
+      <button kw-button (click)="basicOpen.set(false)">Save name</button>
     </div>
   </kw-dialog>
 </section>
@@ -35,12 +33,10 @@
   </p>
 
   <kw-dialog closeButton closeLabel="Close" [(open)]="closeButtonOpen">
-    <div class="dialog-demo">
-      <h2 kw-dialog-title class="dialog-demo__title">Release notes</h2>
-      <p class="dialog-demo__text">
-        Version 2.4 adds keyboard shortcuts, faster search and a dark theme.
-      </p>
-    </div>
+    <h2 kw-dialog-title>Release notes</h2>
+    <p class="dialog-demo__text">
+      Version 2.4 adds keyboard shortcuts, faster search and a dark theme.
+    </p>
   </kw-dialog>
 </section>
 
@@ -57,13 +53,11 @@
   </p>
 
   <kw-dialog [(open)]="confirmOpen">
-    <div class="dialog-demo">
-      <h2 kw-dialog-title class="dialog-demo__title">Delete file?</h2>
-      <p class="dialog-demo__text">report.pdf will be deleted. This cannot be undone.</p>
-      <div class="dialog-demo__actions">
-        <button kw-button variant="outline" autofocus (click)="choose('Cancel')">Cancel</button>
-        <button kw-button color="danger" (click)="choose('Delete')">Delete</button>
-      </div>
+    <h2 kw-dialog-title>Delete file?</h2>
+    <p class="dialog-demo__text">report.pdf will be deleted. This cannot be undone.</p>
+    <div kw-dialog-actions>
+      <button kw-button variant="outline" autofocus (click)="choose('Cancel')">Cancel</button>
+      <button kw-button color="danger" (click)="choose('Delete')">Delete</button>
     </div>
   </kw-dialog>
 </section>
@@ -84,14 +78,12 @@
     [closeOnEscape]="!dirty()"
     (closeBlocked)="onCloseBlocked()"
   >
-    <div class="dialog-demo">
-      <h2 kw-dialog-title class="dialog-demo__title">Edit note</h2>
-      <input kw-input type="text" aria-label="Note" value="Call the supplier" (input)="edit()" />
-      <p class="dialog-demo__warning" role="status">{{ blockedMessage() }}</p>
-      <div class="dialog-demo__actions">
-        <button kw-button variant="outline" (click)="finish()">Discard</button>
-        <button kw-button (click)="finish()">Save</button>
-      </div>
+    <h2 kw-dialog-title>Edit note</h2>
+    <input kw-input type="text" aria-label="Note" value="Call the supplier" (input)="edit()" />
+    <p class="dialog-demo__warning" role="status">{{ blockedMessage() }}</p>
+    <div kw-dialog-actions>
+      <button kw-button variant="outline" (click)="finish()">Discard</button>
+      <button kw-button (click)="finish()">Save</button>
     </div>
   </kw-dialog>
 </section>

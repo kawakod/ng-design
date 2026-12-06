@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { KwButton, KwDialog, KwDialogTitle, KwInput } from '@kawakod/ng-design';
+import { KwButton, KwDialog, KwDialogActions, KwDialogTitle, KwInput } from '@kawakod/ng-design';
 
 @Component({
   selector: 'app-dialog-page',
-  imports: [KwButton, KwDialog, KwDialogTitle, KwInput],
+  imports: [KwButton, KwDialog, KwDialogActions, KwDialogTitle, KwInput],
   templateUrl: './dialog.html',
   styleUrl: './dialog.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

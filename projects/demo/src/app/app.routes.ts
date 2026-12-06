@@ -137,5 +137,16 @@ export const routes: Routes = [
     title: 'Table · ng-design',
     loadComponent: () => import('./pages/table/table').then((m) => m.TablePage),
   },
+  {
+    path: 'file-upload',
+    title: 'File upload · ng-design',
+    loadComponent: () => import('./pages/file-upload/file-upload').then((m) => m.FileUploadPage),
+  },
+  {
+    path: 'image-cropper',
+    title: 'Image cropper · ng-design',
+    loadComponent: () =>
+      import('./pages/image-cropper/image-cropper').then((m) => m.ImageCropperPage),
+  },
   { path: '**', redirectTo: 'button' },
 ];

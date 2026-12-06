@@ -1,0 +1,102 @@
+@if (showRatioPicker()) {
+  <div class="kw-image-cropper__ratios" role="group" [attr.aria-label]="ratioLabel()">
+    @for (ratio of aspectRatios(); track ratio) {
+      <button
+        type="button"
+        kw-button
+        size="sm"
+        class="kw-image-cropper__ratio"
+        [variant]="ratio === activeRatio() ? 'solid' : 'outline'"
+        [attr.aria-pressed]="ratio === activeRatio() ? 'true' : 'false'"
+        (click)="selectRatio(ratio)"
+      >
+        {{ ratio }}
+      </button>
+    }
+  </div>
+}
+
+@if (displayUrl(); as url) {
+  <div class="kw-image-cropper__viewport">
+    <div
+      #stage
+      class="kw-image-cropper__stage"
+      [style.--_kw-aspect]="aspect()"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerEnd($event)"
+      (pointercancel)="onPointerEnd($event)"
+      (lostpointercapture)="onPointerEnd($event)"
+    >
+      <img
+        class="kw-image-cropper__image"
+        draggable="false"
+        [attr.crossorigin]="crossOrigin()"
+        [src]="url"
+        [alt]="imageAlt()"
+      />
+
+      @if (box(); as b) {
+        <div class="kw-image-cropper__mask" aria-hidden="true">
+          <div
+            class="kw-image-cropper__hole"
+            [style.left.%]="b.left"
+            [style.top.%]="b.top"
+            [style.width.%]="b.width"
+            [style.height.%]="b.height"
+          ></div>
+        </div>
+
+        <div
+          #cropBox
+          class="kw-image-cropper__crop"
+          tabindex="0"
+          role="application"
+          aria-roledescription="área de recorte"
+          [attr.aria-label]="label() + (sizeText() ? ', ' + sizeText() : '')"
+          [attr.aria-describedby]="hintId"
+          [style.left.%]="b.left"
+          [style.top.%]="b.top"
+          [style.width.%]="b.width"
+          [style.height.%]="b.height"
+          (keydown)="onKeydown($event)"
+        >
+          @if (guides()) {
+            <span class="kw-image-cropper__grid" aria-hidden="true"></span>
+          }
+          @for (handle of handles; track handle) {
+            <span
+              class="kw-image-cropper__handle kw-image-cropper__handle--{{ handle }}"
+              aria-hidden="true"
+              [attr.data-handle]="handle"
+            ></span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (sizeControl() && sizeRange(); as range) {
+    <label class="kw-image-cropper__size">
+      <span class="kw-image-cropper__size-label">{{ sizeLabel() }}</span>
+      <input
+        class="kw-image-cropper__range"
+        type="range"
+        step="1"
+        [min]="range.min"
+        [max]="range.max"
+        [value]="range.value"
+        [disabled]="range.disabled"
+        [attr.aria-valuetext]="sizeText()"
+        (input)="onSizeInput($event)"
+        (change)="onSizeChange()"
+      />
+    </label>
+  }
+
+  <span class="kw-image-cropper__sr" [id]="hintId">{{ instructions() }}</span>
+}
+
+<span class="kw-image-cropper__sr" role="status" aria-live="polite" aria-atomic="true">{{
+  announcement()
+}}</span>

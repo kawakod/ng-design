@@ -1,0 +1,69 @@
+<h1>KwFileUpload</h1>
+
+<p class="intro">
+  Tipos em lista fechada, validação de tamanho, extensão, MIME e assinatura no navegador. Ela não
+  substitui a validação do servidor.
+</p>
+
+<section aria-labelledby="single">
+  <h2 id="single">Imagem única com prévia</h2>
+  <kw-file-upload
+    label="Solte a foto do perfil aqui"
+    [accept]="photoTypes"
+    [maxSize]="photoMaxSize"
+    [(files)]="photo"
+    (rejected)="photoRejected.set($event)"
+  />
+  <p class="hint">
+    Com <code>maxFiles</code> igual a 1 (padrão), a nova foto substitui a atual. PNG, JPEG e WebP
+    ganham miniatura por object URL, revogado ao remover ou trocar.
+  </p>
+  <p class="status">Selecionado: {{ photo().length > 0 ? photo()[0].name : 'nenhum' }}</p>
+  @if (photoRejected().length > 0) {
+    <h3 class="log-title">Último <code>rejected</code></h3>
+    <ul class="log">
+      @for (item of photoRejected(); track $index) {
+        <li><code>{{ item.reason }}</code> {{ item.message }}</li>
+      }
+    </ul>
+  }
+</section>
+
+<section aria-labelledby="multiple">
+  <h2 id="multiple">Documentos múltiplos</h2>
+  <kw-file-upload
+    label="Solte os documentos aqui"
+    [accept]="documentTypes"
+    [maxSize]="documentMaxSize"
+    [maxFiles]="5"
+    [messages]="{ 'too-many': 'Limite de {maxFiles}: {name} ficou de fora.' }"
+    [(files)]="documents"
+    (rejected)="documentsRejected.set($event)"
+  />
+  <p class="hint">
+    Até 5 arquivos. Repetidos (mesmo nome, tamanho e data) não entram duas vezes. Teste renomear um
+    PDF para <code>.docx</code> ou um executável para <code>.pdf</code>: a assinatura recusa.
+  </p>
+  <div class="row">
+    <button kw-button variant="outline" type="button" (click)="revalidate()">
+      Revalidar antes de enviar
+    </button>
+    <p class="status">{{ revalidation() }}</p>
+  </div>
+  @if (documentsRejected().length > 0) {
+    <h3 class="log-title">Último <code>rejected</code></h3>
+    <ul class="log">
+      @for (item of documentsRejected(); track $index) {
+        <li><code>{{ item.reason }}</code> {{ item.message }}</li>
+      }
+    </ul>
+  }
+</section>
+
+<section aria-labelledby="disabled">
+  <h2 id="disabled">Desabilitado</h2>
+  <kw-file-upload disabled label="Envio de contratos indisponível" [accept]="disabledTypes" />
+  <p class="hint">
+    Botão e input ficam desligados. Arquivo solto na área é ignorado, sem o navegador abri-lo.
+  </p>
+</section>

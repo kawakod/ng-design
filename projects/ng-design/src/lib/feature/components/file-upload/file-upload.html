@@ -1,0 +1,96 @@
+<div
+  class="kw-file-upload__group"
+  role="group"
+  [attr.aria-labelledby]="id + '-label'"
+  [attr.aria-describedby]="id + '-hint'"
+>
+  <div
+    class="kw-file-upload__zone"
+    (dragenter)="onDragEnter($event)"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <kw-icon class="kw-file-upload__zone-icon" name="upload" />
+    <p class="kw-file-upload__label" [id]="id + '-label'">{{ resolvedLabel() }}</p>
+    <p class="kw-file-upload__hint" [id]="id + '-hint'">{{ resolvedHint() }}</p>
+    <button
+      #pickButton
+      kw-button
+      type="button"
+      variant="outline"
+      class="kw-file-upload__pick"
+      [disabled]="disabled()"
+      [attr.aria-describedby]="id + '-hint ' + id + '-errors'"
+      (click)="openPicker()"
+    >
+      <kw-icon kw-icon-start name="upload" />
+      {{ buttonText() }}
+    </button>
+    <input
+      #fileInput
+      class="kw-file-upload__input"
+      type="file"
+      hidden
+      tabindex="-1"
+      [attr.accept]="acceptAttribute()"
+      [multiple]="multiple()"
+      [disabled]="disabled()"
+      (change)="onInputChange($event)"
+    />
+  </div>
+
+  <div class="kw-file-upload__errors" role="alert" [id]="id + '-errors'">
+    @if (rejections().length > 0) {
+      <ul class="kw-file-upload__error-list">
+        @for (rejection of rejections(); track $index) {
+          <li class="kw-file-upload__error">{{ rejection.message }}</li>
+        }
+      </ul>
+    }
+  </div>
+
+  @if (items().length > 0) {
+    <ul class="kw-file-upload__list" aria-label="Arquivos selecionados">
+      @for (item of items(); track item.file) {
+        <li class="kw-file-upload__item">
+          @if (item.preview) {
+            <img
+              class="kw-file-upload__thumb"
+              alt=""
+              decoding="async"
+              [src]="item.preview"
+            />
+          } @else {
+            <span class="kw-file-upload__thumb kw-file-upload__thumb--icon">
+              <kw-icon name="file" />
+            </span>
+          }
+          <span class="kw-file-upload__meta">
+            <span class="kw-file-upload__name" [title]="item.name">{{ item.name }}</span>
+            <span class="kw-file-upload__size">{{ item.size }}</span>
+          </span>
+          <button
+            #removeButton
+            kw-button
+            type="button"
+            iconOnly
+            size="sm"
+            variant="ghost"
+            color="secondary"
+            class="kw-file-upload__remove"
+            [disabled]="disabled()"
+            [attr.aria-label]="'Remover ' + item.name"
+            (click)="remove(item.file)"
+          >
+            <kw-icon name="close" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="kw-file-upload__live" role="status" aria-live="polite" aria-atomic="true">
+    {{ announcement() }}
+  </div>
+</div>

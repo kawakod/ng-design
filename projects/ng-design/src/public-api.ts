@@ -56,7 +56,9 @@ export type { KwTooltipPosition } from './lib/feature/components/tooltip/types/t
 export type { KwModalCloseAttempt } from './lib/core/overlay/types/modal.types';
 
 export { KwDialog } from './lib/feature/components/dialog/dialog';
+export { KwDialogActions } from './lib/feature/components/dialog/dialog-actions';
 export { KwDialogTitle } from './lib/feature/components/dialog/dialog-title';
+export type { KwDialogSize } from './lib/feature/components/dialog/types/dialog.types';
 
 export { KwDrawer } from './lib/feature/components/drawer/drawer';
 export { KwDrawerTitle } from './lib/feature/components/drawer/drawer-title';
@@ -110,3 +112,30 @@ export type {
   KwTableSort,
   KwTableSortDirection,
 } from './lib/feature/components/table/types/table.types';
+
+export { KwFileUpload } from './lib/feature/components/file-upload/file-upload';
+export { KwFileTypes } from './lib/feature/components/file-upload/file-types';
+export { KwFileValidator } from './lib/feature/components/file-upload/file-validator';
+export type {
+  KwFileContentRule,
+  KwFileMagic,
+  KwFileMagicPart,
+  KwFileRejectReason,
+  KwFileRejection,
+  KwFileType,
+  KwFileTypeDefinition,
+  KwFileUploadMessages,
+} from './lib/feature/components/file-upload/types/file-upload.types';
+
+export { KwImageCropper } from './lib/feature/components/image-cropper/image-cropper';
+export { KwCropGeometry } from './lib/feature/components/image-cropper/utils/crop-geometry';
+export type {
+  KwCropArea,
+  KwCropExportOptions,
+  KwCropMode,
+  KwCropOutputType,
+  KwCropRatio,
+  KwCropSize,
+  KwImageCropperError,
+  KwImageCropperErrorReason,
+} from './lib/feature/components/image-cropper/types/image-cropper.types';

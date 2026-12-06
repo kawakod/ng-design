@@ -1,5 +1,11 @@
 /*
- * Tokens opcionais: --kw-dialog-width (padrão 560px, máx. 100% menos 16px de cada lado),
+ * Largura: `size` escolhe um dos três modelos, cada um com seu token (--kw-dialog-width-sm, padrão
+ * 440px; --kw-dialog-width-md, padrão 560px; --kw-dialog-width-lg, padrão 800px), que o tema pode
+ * sobrescrever. --kw-dialog-width, num caso pontual (por classe no `kw-dialog`), vence o modelo.
+ * Em qualquer caso, o painel não passa da janela menos 8px de cada lado.
+ *
+ * Demais tokens opcionais: --kw-dialog-padding (padrão fluido, de 4 a 6 × --kw-spacing conforme a
+ * janela), --kw-dialog-gap (padrão 4 × --kw-spacing, entre os filhos diretos do painel),
  * --kw-dialog-background (padrão --kw-color-surface), --kw-dialog-border (padrão
  * --kw-color-border-overlay), --kw-dialog-backdrop (padrão --kw-color-backdrop),
  * --kw-dialog-shadow (padrão none) e --kw-dialog-radius (padrão --kw-radius-md).
@@ -10,15 +16,29 @@
   display: contents;
 }
 
-/* Centralizado no topo: a margem superior é fixa e a horizontal vem do auto dentro da largura. */
+/*
+ * Centralizado no topo. Padding e margem superior são fluidos (clamp sobre a janela), sem ponto
+ * de quebra fixo: encolhem sozinhos em telas pequenas.
+ */
 :where(.kw-dialog__panel) {
+  --_kw-dialog-size: var(--kw-dialog-width-md, 560px);
+  --_kw-dialog-padding: var(
+    --kw-dialog-padding,
+    clamp(calc(var(--kw-spacing) * 4), 4vw, calc(var(--kw-spacing) * 6))
+  );
+  --_kw-dialog-top: clamp(calc(var(--kw-spacing) * 4), 6dvh, calc(var(--kw-spacing) * 12));
+
+  container: kw-dialog / inline-size;
   inset: 0 0 auto 0;
   box-sizing: border-box;
-  width: min(var(--kw-dialog-width, 560px), calc(100vw - calc(var(--kw-spacing) * 8)));
+  width: min(
+    var(--kw-dialog-width, var(--_kw-dialog-size)),
+    calc(100vw - calc(var(--kw-spacing) * 4))
+  );
   max-width: none;
-  max-height: calc(100dvh - calc(var(--kw-spacing) * 24));
-  margin: calc(var(--kw-spacing) * 12) auto 0;
-  padding: 0;
+  max-height: calc(100dvh - var(--_kw-dialog-top) * 2);
+  margin: var(--_kw-dialog-top) auto 0;
+  padding: var(--_kw-dialog-padding);
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--kw-dialog-background, var(--kw-color-surface));
@@ -29,9 +49,18 @@
   font-family: var(--kw-font-sans);
 }
 
+:where(.kw-dialog--sm) :where(.kw-dialog__panel) {
+  --_kw-dialog-size: var(--kw-dialog-width-sm, 440px);
+}
+
+:where(.kw-dialog--lg) :where(.kw-dialog__panel) {
+  --_kw-dialog-size: var(--kw-dialog-width-lg, 800px);
+}
+
 :where(.kw-dialog__panel[open]) {
   display: flex;
   flex-direction: column;
+  gap: var(--kw-dialog-gap, calc(var(--kw-spacing) * 4));
 }
 
 /* Só o painel perde o contorno (recebe foco programático sem focáveis); os controles mantêm o deles. */
@@ -43,15 +72,56 @@
   background: var(--kw-dialog-backdrop, var(--kw-color-backdrop, rgb(0 0 0 / 0.55)));
 }
 
-/* O painel é fixo (camada superior), então o X se posiciona nele. */
+/* O painel é fixo (camada superior), então o X se posiciona nele, alinhado à linha do título. */
 :where(.kw-dialog__close) {
   position: absolute;
-  inset-block-start: calc(var(--kw-spacing) * 2);
-  inset-inline-end: calc(var(--kw-spacing) * 2);
+  inset-block-start: calc(var(--_kw-dialog-padding) - var(--kw-spacing) * 1.5);
+  inset-inline-end: calc(var(--_kw-dialog-padding) - var(--kw-spacing) * 2);
+}
+
+:where(.kw-dialog__title) {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 :where(.kw-dialog--closable .kw-dialog__title) {
   padding-inline-end: 2.5rem;
+}
+
+/*
+ * As margens negativas levam o rodapé até as bordas do painel e o `sticky` o prende à base da área
+ * rolável (o deslocamento negativo compensa o padding do painel), deixando as ações à vista.
+ */
+:where(.kw-dialog__actions) {
+  position: sticky;
+  inset-block-end: calc(var(--_kw-dialog-padding) * -1);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--kw-spacing) * 3);
+  margin-block: auto calc(var(--_kw-dialog-padding) * -1);
+  margin-inline: calc(var(--_kw-dialog-padding) * -1);
+  padding: calc(var(--kw-spacing) * 4) var(--_kw-dialog-padding);
+  background: var(--kw-dialog-background, var(--kw-color-surface));
+  border-block-start: 1px solid var(--kw-color-border);
+}
+
+/*
+ * Painel estreito (área de conteúdo abaixo de 360px, medida no próprio painel e não na janela):
+ * botões empilhados em largura total, com o último (a ação principal) no topo. Na prática, só em
+ * celular, já que o `sm` tem 440px. Valor fixo: container query não lê variável.
+ */
+@container kw-dialog (max-width: 359px) {
+  :where(.kw-dialog__actions) {
+    flex-direction: column-reverse;
+  }
+
+  :where(.kw-dialog__actions > *) {
+    width: 100%;
+  }
 }
 
 /*

@@ -40,19 +40,6 @@ section > h2 {
   font-size: 0.875rem;
 }
 
-.dialog-demo {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--kw-spacing) * 4);
-  padding: calc(var(--kw-spacing) * 6);
-}
-
-.dialog-demo__title {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
 .dialog-demo__text {
   margin: 0;
   color: var(--kw-color-text-muted);
@@ -63,10 +50,4 @@ section > h2 {
   min-height: 1.25rem;
   color: var(--kw-color-text);
   font-size: 0.875rem;
-}
-
-.dialog-demo__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: calc(var(--kw-spacing) * 2);
 }
