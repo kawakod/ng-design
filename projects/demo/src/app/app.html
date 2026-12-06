@@ -22,26 +22,92 @@
       </button>
     </div>
 
-    <nav id="demo-nav" class="nav" [class.nav--open]="navOpen()" aria-label="Examples">
-      <h2 class="nav__title" id="nav-components">Components</h2>
-      <ul class="nav__list" aria-labelledby="nav-components">
-        @for (item of items; track item.path) {
-          <li>
-            <a
-              class="nav__link"
-              [routerLink]="item.path"
-              routerLinkActive="nav__link--active"
-              ariaCurrentWhenActive="page"
+    <div id="demo-nav" class="nav" [class.nav--open]="navOpen()">
+      <kw-form-field class="search">
+        <label kw-label>Search components</label>
+        <kw-input-group>
+          <kw-icon kw-prefix name="search" />
+          <input
+            #search
+            kw-input
+            type="search"
+            placeholder="E.g. button, kw-tabs…"
+            autocomplete="off"
+            [value]="query()"
+            (input)="onSearchInput($event)"
+          />
+          @if (searching()) {
+            <button
+              kw-button
+              kw-suffix
+              iconOnly
+              size="sm"
+              variant="ghost"
+              color="secondary"
+              type="button"
+              aria-label="Clear search"
+              (click)="clearSearch()"
             >
-              {{ item.label }}
-            </a>
-          </li>
+              <kw-icon name="close" />
+            </button>
+          }
+        </kw-input-group>
+      </kw-form-field>
+
+      <p class="sr-only" role="status">
+        @if (searching()) {
+          {{ resultCount() }} {{ resultCount() === 1 ? 'component' : 'components' }} found
         }
-      </ul>
-    </nav>
+      </p>
+
+      <nav class="nav__menu" aria-label="Components">
+        <div class="nav__bar">
+          <span class="nav__bar-title">Categories</span>
+          <button kw-button size="sm" variant="ghost" type="button" (click)="toggleAll()">
+            {{ allExpanded() ? 'Collapse all' : 'Expand all' }}
+          </button>
+        </div>
+
+        @for (group of groups(); track group.id) {
+          <kw-nav-group
+            [label]="group.label"
+            [expanded]="isOpen(group.id)"
+            (expandedChange)="setOpen(group.id, $event)"
+          >
+            @for (item of group.items; track item.slug) {
+              <a kw-nav-item [routerLink]="['/', item.slug]" [active]="current() === item">
+                {{ item.name }}
+              </a>
+            }
+          </kw-nav-group>
+        } @empty {
+          <p class="nav__empty">
+            No components match “{{ query().trim() }}”. Try a name like <em>button</em> or a
+            selector like <em>kw-menu</em>.
+          </p>
+        }
+      </nav>
+    </div>
   </header>
 
   <main #main id="main" class="content" tabindex="-1">
     <router-outlet />
+
+    @if (current()) {
+      <nav class="pager" aria-label="Component navigation">
+        @if (prev(); as prevItem) {
+          <a class="pager__link" [routerLink]="['/', prevItem.slug]">
+            <span class="pager__hint">Previous</span>
+            <span class="pager__name"><span aria-hidden="true">← </span>{{ prevItem.name }}</span>
+          </a>
+        }
+        @if (next(); as nextItem) {
+          <a class="pager__link pager__link--next" [routerLink]="['/', nextItem.slug]">
+            <span class="pager__hint">Next</span>
+            <span class="pager__name">{{ nextItem.name }}<span aria-hidden="true"> →</span></span>
+          </a>
+        }
+      </nav>
+    }
   </main>
 </div>
