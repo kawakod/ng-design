@@ -7,6 +7,7 @@
     "start": "ng serve demo",
     "build": "npm run build:lib && npm run build:demo",
     "build:demo": "ng build demo",
+    "build:demo:npm": "ng build demo --configuration production,npm",
     "build:lib": "ng build ng-design",
     "watch": "ng build ng-design --watch --configuration development",
     "publish:lib": "ng build ng-design --configuration production && npm publish ./dist/ng-design",
@@ -24,6 +25,7 @@
     "@angular/platform-server": "^22.1.0",
     "@angular/router": "^22.1.0",
     "@angular/ssr": "^22.2.3",
+    "@kawakod/ng-design": "22.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

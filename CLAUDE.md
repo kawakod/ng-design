@@ -47,10 +47,3 @@ A estrutura de pastas da lib de origem (`projects/ui`) é mantida e o prefixo `k
 6. Mostrar na demo.
 
 Código TypeScript novo ou adaptado segue a regra de usuário: nada de constante, função ou objeto solto acima da classe.
-
-## Adiado
-
-- Workflows do GitHub Actions (deploy da demo no Pages e publicação no npm), por decisão do usuário. Precedente: `angular-kawa-ui/.github/workflows/`.
-- Demais componentes da lib, um por spec, seguindo o roteiro acima.
-- Site de documentação da demo: layout, catálogo, i18n, tema próprio, toggle claro/escuro.
-- `README.pt-BR.md` da lib e README da raiz.

@@ -1,0 +1,7 @@
+/* Build da demo com a lib publicada no npm: limpa o "paths" herdado, que aponta para dist/ng-design. */
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "paths": {}
+  }
+}

@@ -103,6 +103,14 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "npm": {
+              "tsConfig": "projects/demo/tsconfig.app.npm.json",
+              "styles": [
+                "node_modules/@kawakod/ng-design/themes/default.css",
+                "node_modules/@kawakod/ng-design/themes/dark.css",
+                "projects/demo/src/styles.css"
+              ]
             }
           },
           "defaultConfiguration": "production"
