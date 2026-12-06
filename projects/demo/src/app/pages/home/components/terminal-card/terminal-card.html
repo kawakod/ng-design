@@ -1,0 +1,59 @@
+<div class="terminal__window">
+  <div class="terminal__bar">
+    <span class="terminal__dot" style="background: #ff5f57" aria-hidden="true"></span>
+    <span class="terminal__dot" style="background: #febc2e" aria-hidden="true"></span>
+    <span class="terminal__dot" style="background: #28c840" aria-hidden="true"></span>
+    <span class="terminal__title">terminal</span>
+    <button
+      class="terminal__copy"
+      [appCopyButton]="installCommand"
+      [label]="'Copy command ' + installCommand"
+    ></button>
+  </div>
+
+  <div class="terminal__body">
+    <div class="terminal__info">
+      <pre
+        class="cup"
+        role="img"
+        aria-label="Coffee cup drawn in terminal characters, with the code symbol in the middle and steam rising"
+      ><span class="cup__steam">{{ steam() }}</span><span class="cup__body">     .-------------.
+     |             |--.
+     |     <span class="cup__code">&lt;/&gt;</span>     |  |
+     |             |--'
+      \___________/</span><span class="cup__plate">   '-----------------'</span></pre>
+
+      <dl class="facts">
+        <div class="facts__who">
+          <span class="mint">kawakod</span><span class="dim">&#64;</span
+          ><span class="mint">ng-design</span>
+        </div>
+        <div class="facts__rule" aria-hidden="true">-------</div>
+        <div>
+          <dt>package</dt>
+          <dd>{{ site.packageName }}</dd>
+        </div>
+        <div>
+          <dt>version</dt>
+          <dd>v{{ site.version }}</dd>
+        </div>
+        <div>
+          <dt>for</dt>
+          <dd>Angular {{ site.angular }}</dd>
+        </div>
+        <div>
+          <dt>status</dt>
+          <dd>ready to serve</dd>
+        </div>
+      </dl>
+    </div>
+
+    <span class="dim"># install ng-design in your Angular project</span>
+    <code class="terminal__cmd">
+      <span class="mint">kawakod</span>
+      <span class="muted">~ $</span>
+      <span>{{ installCommand }}</span>
+      <span class="terminal__caret" aria-hidden="true"></span>
+    </code>
+  </div>
+</div>

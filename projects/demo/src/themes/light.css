@@ -1,0 +1,21 @@
+/*
+ * Tema verde da demo (claro). Sobrescreve os tokens --kw-* do tema padrão da lib.
+ * O warning fica no tom da lib (#b45309): o laranja #e08a00 tem contraste 2,5:1 como texto.
+ */
+:root {
+  --kw-color-background: #f6f7f9;
+  --kw-color-surface:    #ffffff;
+  --kw-color-text:       #10131a;
+  --kw-color-text-muted: #545b69;
+  --kw-color-border:     #e3e6eb;
+
+  --kw-color-primary:   #1a7f45;  --kw-color-on-primary:   #ffffff;
+  --kw-color-secondary: #2b313c;  --kw-color-on-secondary: #ffffff;
+  --kw-color-success:   #1d6b34;  --kw-color-on-success:   #ffffff;
+  --kw-color-warning:   #b45309;  --kw-color-on-warning:   #ffffff;
+  --kw-color-danger:    #c2302b;  --kw-color-on-danger:    #ffffff;
+  --kw-color-info:      #3b4fd0;  --kw-color-on-info:      #ffffff;
+
+  --kw-font-sans: "Geist", system-ui, sans-serif;
+  --kw-font-mono: "Geist Mono", ui-monospace, monospace;
+}

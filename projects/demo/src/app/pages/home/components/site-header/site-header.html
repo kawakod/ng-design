@@ -1,0 +1,25 @@
+<a class="brand" routerLink="/">
+  <img src="logo.svg" width="32" height="32" alt="ng-design, home" />
+</a>
+
+<span class="spacer"></span>
+
+<nav class="nav" aria-label="Main">
+  <a [routerLink]="['/', firstComponent]">Components</a>
+  <a [href]="site.npm">npm</a>
+  <a [href]="site.repository">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+    </svg>
+    Repository
+  </a>
+  <span class="version">v{{ site.version }}</span>
+</nav>

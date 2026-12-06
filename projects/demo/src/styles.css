@@ -1,3 +1,27 @@
+@import './themes/light.css';
+@import './themes/dark.css';
+
+/*
+ * Superfícies sempre escuras da apresentação (hero, terminal, cards e rodapé), iguais nos dois
+ * temas. O resto da demo usa os tokens --kw-*.
+ */
+:root {
+  --demo-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --demo-ink: #0a0f0c;
+  --demo-ink-2: #0c120f;
+  --demo-ink-3: #101712;
+  --demo-ink-4: #141c17;
+  --demo-ink-line: #1b241e;
+  --demo-ink-border: #29362e;
+  --demo-ink-text: #e6ede8;
+  --demo-ink-soft: #c5cfc8;
+  --demo-ink-muted: #a5b3aa;
+  --demo-ink-subtle: #7f8f85;
+  --demo-mint: #5bd68a;
+  --demo-moss: #3e8a5c;
+}
+
 *,
 *::before,
 *::after {
@@ -10,4 +34,11 @@ body {
   color: var(--kw-color-text);
   font-family: var(--kw-font-sans);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A apresentação é escura de ponta a ponta, inclusive no scroll elástico do macOS. */
+html:has(app-home-page),
+html:has(app-home-page) body {
+  background: var(--demo-ink);
 }

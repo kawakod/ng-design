@@ -1,14 +1,14 @@
 /*
- * Fundo escuro nos dois temas. Contraste sobre #0f172a:
- * texto #e2e8f0 ≈ 14.5:1, rótulo #94a3b8 ≈ 6.9:1, prompt #5eead4 ≈ 11:1.
+ * Fundo escuro nos dois temas, nos tons verdes da demo. Contraste sobre #0e1611:
+ * texto #e6ede8 ≈ 15.5:1, rótulo #a5b3aa ≈ 8.4:1, prompt #5bd68a ≈ 10:1.
  */
 :host {
-  --code-bg: #0f172a;
-  --code-line: #1e293b;
-  --code-text: #e2e8f0;
-  --code-muted: #94a3b8;
-  --code-accent: #5eead4;
-  --code-focus: #a5b4fc;
+  --code-bg: #0e1611;
+  --code-line: #1c2a21;
+  --code-text: #e6ede8;
+  --code-muted: #a5b3aa;
+  --code-accent: #5bd68a;
+  --code-focus: #5bd68a;
   --code-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   position: relative;
@@ -78,7 +78,7 @@
 
 @media (hover: hover) {
   .code-block__copy:hover {
-    background: #334155;
+    background: #26382c;
   }
 }
 

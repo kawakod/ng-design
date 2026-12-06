@@ -1,0 +1,15 @@
+/* Tema verde da demo (escuro). Sobrescreve os tokens --kw-* do tema escuro da lib. */
+:root[data-theme="dark"] {
+  --kw-color-background: #0a0f0c;
+  --kw-color-surface:    #101712;
+  --kw-color-text:       #e6ede8;
+  --kw-color-text-muted: #a5b3aa;
+  --kw-color-border:     #29362e;
+
+  --kw-color-primary:   #5bd68a;  --kw-color-on-primary:   #0a0f0c;
+  --kw-color-secondary: #c5cfc8;  --kw-color-on-secondary: #0a0f0c;
+  --kw-color-success:   #4cc27a;  --kw-color-on-success:   #04140a;
+  --kw-color-warning:   #f2b13a;  --kw-color-on-warning:   #1a1204;
+  --kw-color-danger:    #f07167;  --kw-color-on-danger:    #2a0806;
+  --kw-color-info:      #8c9bff;  --kw-color-on-info:      #0b1033;
+}
