@@ -65,6 +65,13 @@ a:focus-visible {
   height: 16px;
 }
 
+/* Seletor de idioma nas cores escuras do hero. */
+.lang {
+  --lang-menu-border: var(--demo-ink-border);
+  --lang-menu-hover: var(--demo-ink-line);
+  --lang-menu-focus: var(--demo-mint);
+}
+
 .version {
   margin-left: 8px;
   padding: 4px 8px;

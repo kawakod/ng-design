@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { KwButton, KwIcon, KwTooltip, KwTooltipPosition, provideKwIcons } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { TOOLTIP_I18N } from './tooltip.i18n';
 
 @Component({
   selector: 'app-tooltip-page',
@@ -15,5 +17,7 @@ import { KwButton, KwIcon, KwTooltip, KwTooltipPosition, provideKwIcons } from '
   ],
 })
 export class TooltipPage {
+  protected readonly t = inject(I18n).pick(TOOLTIP_I18N);
+
   protected readonly positions: KwTooltipPosition[] = ['top', 'right', 'bottom', 'left'];
 }

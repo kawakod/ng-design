@@ -1,24 +1,21 @@
 <header class="header">
   <h1>KwCheckbox</h1>
   <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
-    Dark theme
+    {{ t().darkTheme }}
   </button>
 </header>
 
 <section aria-labelledby="default">
-  <h2 id="default">Default</h2>
+  <h2 id="default">{{ t().default }}</h2>
   <label class="item">
     <input kw-checkbox type="checkbox" />
-    Send me product updates
+    {{ t().productUpdates }}
   </label>
-  <p class="hint">
-    The <code>label</code> wraps the checkbox, so the text is part of the click area and of the
-    accessible name.
-  </p>
+  <p class="hint">{{ t().defaultHint.before }}<code>label</code>{{ t().defaultHint.after }}</p>
 </section>
 
 <section aria-labelledby="colors">
-  <h2 id="colors">Colors</h2>
+  <h2 id="colors">{{ t().colors }}</h2>
   <div class="row">
     @for (color of colors; track color) {
       <label class="item">
@@ -30,29 +27,29 @@
 </section>
 
 <section aria-labelledby="states">
-  <h2 id="states">States</h2>
+  <h2 id="states">{{ t().states }}</h2>
   <div class="row">
     <label class="item">
       <input kw-checkbox type="checkbox" checked />
-      Checked
+      {{ t().checked }}
     </label>
     <label class="item">
       <input kw-checkbox type="checkbox" [indeterminate]="true" />
-      Indeterminate
+      {{ t().indeterminate }}
     </label>
     <label class="item">
       <input kw-checkbox type="checkbox" disabled />
-      Disabled
+      {{ t().disabled }}
     </label>
     <label class="item">
       <input kw-checkbox type="checkbox" [valid]="false" />
-      Invalid
+      {{ t().invalid }}
     </label>
   </div>
 </section>
 
 <section aria-labelledby="select-all">
-  <h2 id="select-all">Select all</h2>
+  <h2 id="select-all">{{ t().selectAll }}</h2>
   <div class="stack">
     <label class="item">
       <input
@@ -62,7 +59,7 @@
         [indeterminate]="someSelected()"
         (change)="toggleAll($event)"
       />
-      Select all
+      {{ t().selectAll }}
     </label>
     @for (user of users; track user) {
       <label class="item item--nested">
@@ -76,27 +73,24 @@
       </label>
     }
   </div>
-  <p class="hint">
-    The dash shows when only part of the list is selected. A click clears it, and the next change
-    from the app brings it back.
-  </p>
+  <p class="hint">{{ t().selectAllHint }}</p>
 </section>
 
 <section aria-labelledby="required">
-  <h2 id="required">Required in a form field</h2>
+  <h2 id="required">{{ t().required }}</h2>
   <div class="grid">
     <form class="form" [formGroup]="signup" (ngSubmit)="saveSignup()" novalidate>
       <kw-form-field>
         <label kw-label>
           <input kw-checkbox type="checkbox" formControlName="terms" />
-          I accept the terms
+          {{ t().acceptTerms }}
         </label>
-        <span kw-hint>Validators.requiredTrue. Required to create the account.</span>
+        <span kw-hint>{{ t().acceptTermsHint }}</span>
       </kw-form-field>
       <div class="actions">
-        <button kw-button type="submit">Create account</button>
+        <button kw-button type="submit">{{ t().createAccount }}</button>
         @if (signupSent()) {
-          <span class="hint" role="status">Created.</span>
+          <span class="hint" role="status">{{ t().created }}</span>
         }
       </div>
     </form>
@@ -105,67 +99,69 @@
       <kw-form-field>
         <label kw-label>
           <input kw-checkbox type="checkbox" [formField]="consentForm.terms" />
-          I read the privacy policy
+          {{ t().readPolicy }}
         </label>
-        <span kw-hint>Signal Forms with required().</span>
+        <span kw-hint>{{ t().readPolicyHint }}</span>
       </kw-form-field>
       <div class="actions">
-        <button kw-button type="submit">Continue</button>
+        <button kw-button type="submit">{{ t().continue }}</button>
         @if (consentSent()) {
-          <span class="hint" role="status">Sent.</span>
+          <span class="hint" role="status">{{ t().sent }}</span>
         }
       </div>
     </form>
   </div>
   <p class="hint">
-    One <code>kw-form-field</code> per checkbox. The checkbox gets <code>aria-required</code>, and
-    the error appears after the field is touched or the form is submitted.
+    {{ t().requiredHint.one }}<code>kw-form-field</code>{{ t().requiredHint.perCheckbox
+    }}<code>aria-required</code>{{ t().requiredHint.after }}
   </p>
 </section>
 
 <section aria-labelledby="group">
-  <h2 id="group">Group with fieldset</h2>
+  <h2 id="group">{{ t().group }}</h2>
   <fieldset class="fieldset">
-    <legend>Notifications</legend>
+    <legend>{{ t().notifications }}</legend>
     <label class="item">
       <input kw-checkbox type="checkbox" checked />
-      Email
+      {{ t().email }}
     </label>
     <label class="item">
       <input kw-checkbox type="checkbox" />
-      SMS
+      {{ t().sms }}
     </label>
     <label class="item">
       <input kw-checkbox type="checkbox" />
-      Push
+      {{ t().push }}
     </label>
   </fieldset>
   <p class="hint">
-    Related checkboxes go in a <code>fieldset</code> with a <code>legend</code>. For legend, hint
-    and error on the group, see <code>kw-choice-group</code>.
+    {{ t().groupHint.before }}<code>fieldset</code>{{ t().groupHint.with }}<code>legend</code
+    >{{ t().groupHint.forGroup }}<code>kw-choice-group</code>{{ t().groupHint.after }}
   </p>
 </section>
 
 <section aria-labelledby="no-label">
-  <h2 id="no-label">Without a visible label</h2>
+  <h2 id="no-label">{{ t().noLabel }}</h2>
   <table class="table">
     <thead>
       <tr>
-        <th scope="col"><span class="sr-only">Select</span></th>
-        <th scope="col">Name</th>
+        <th scope="col">
+          <span class="sr-only">{{ t().select }}</span>
+        </th>
+        <th scope="col">{{ t().name }}</th>
       </tr>
     </thead>
     <tbody>
       @for (row of rows; track row) {
         <tr>
-          <td><input kw-checkbox type="checkbox" [attr.aria-label]="'Select ' + row" /></td>
+          <td><input kw-checkbox type="checkbox" [attr.aria-label]="t().selectRow(row)" /></td>
           <td>{{ row }}</td>
         </tr>
       }
     </tbody>
   </table>
   <p class="hint">
-    Without a <code>label</code>, give each checkbox an <code>aria-label</code>. The click area is
-    24×24px even though the box is drawn at 20×20px.
+    {{ t().noLabelHint.before }}<code>label</code>{{ t().noLabelHint.give }}<code>aria-label</code
+    >{{ t().noLabelHint.after }}
   </p>
 </section>

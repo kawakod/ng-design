@@ -1,0 +1,23 @@
+<button
+  type="button"
+  class="trigger"
+  [kwMenuTriggerFor]="menu"
+  [attr.aria-label]="t().language + ': ' + i18n.label()"
+>
+  <app-flag [lang]="i18n.lang()" />
+</button>
+
+<kw-menu #menu="kwMenu" [label]="t().language">
+  @for (option of i18n.options; track option.lang) {
+    <button
+      kw-menu-item
+      [attr.role]="'menuitemradio'"
+      [attr.aria-checked]="option.lang === i18n.lang()"
+      [attr.lang]="option.lang"
+      [active]="option.lang === i18n.lang()"
+      (click)="i18n.use(option.lang)"
+    >
+      <span class="option"><app-flag [lang]="option.lang" />{{ option.label }}</span>
+    </button>
+  }
+</kw-menu>

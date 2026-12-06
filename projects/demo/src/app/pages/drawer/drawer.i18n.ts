@@ -1,0 +1,68 @@
+import { Translations } from '../../core/i18n/translations';
+
+const en = {
+  start: 'Start',
+  openNavigation: 'Open navigation',
+  currentSection: (section: string) => `Current section: ${section}`,
+  startHint:
+    'follows the text direction: left in left-to-right pages, right in right-to-left pages. Tab stays inside the panel, and the X closes it.',
+  close: 'Close',
+  navigation: 'Navigation',
+  sectionsLabel: 'Sections',
+  sections: { home: 'Home', companies: 'Companies', reports: 'Reports' },
+  end: 'End',
+  openFilters: 'Open filters',
+  filtersStatus: (filters: string) => `Filters: ${filters}`,
+  none: 'None',
+  filters: 'Filters',
+  company: 'Company',
+  city: 'City',
+  cancel: 'Cancel',
+  apply: 'Apply',
+  unsaved: 'Unsaved changes',
+  editProfile: 'Edit profile',
+  unsavedHintWith: 'With',
+  unsavedHintAnd: 'and',
+  unsavedHintEmit: 'off, Esc and a click outside emit',
+  unsavedHintEnd: 'instead of closing.',
+  displayName: 'Display name',
+  blocked: (attempt: 'escape' | 'other') =>
+    `${attempt === 'escape' ? 'Esc' : 'A click outside'} did not close the panel. Save or discard your changes first.`,
+  discard: 'Discard',
+  save: 'Save',
+};
+
+export const DRAWER_I18N: Translations<typeof en> = {
+  en,
+  'pt-BR': {
+    start: 'Início',
+    openNavigation: 'Abrir navegação',
+    currentSection: (section: string) => `Seção atual: ${section}`,
+    startHint:
+      'segue a direção do texto: à esquerda em páginas da esquerda para a direita, à direita em páginas da direita para a esquerda. O Tab fica dentro do painel, e o X o fecha.',
+    close: 'Fechar',
+    navigation: 'Navegação',
+    sectionsLabel: 'Seções',
+    sections: { home: 'Início', companies: 'Empresas', reports: 'Relatórios' },
+    end: 'Fim',
+    openFilters: 'Abrir filtros',
+    filtersStatus: (filters: string) => `Filtros: ${filters}`,
+    none: 'Nenhum',
+    filters: 'Filtros',
+    company: 'Empresa',
+    city: 'Cidade',
+    cancel: 'Cancelar',
+    apply: 'Aplicar',
+    unsaved: 'Alterações não salvas',
+    editProfile: 'Editar perfil',
+    unsavedHintWith: 'Com',
+    unsavedHintAnd: 'e',
+    unsavedHintEmit: 'desligados, Esc e um clique fora emitem',
+    unsavedHintEnd: 'em vez de fechar.',
+    displayName: 'Nome de exibição',
+    blocked: (attempt: 'escape' | 'other') =>
+      `${attempt === 'escape' ? 'O Esc' : 'Um clique fora'} não fechou o painel. Salve ou descarte as alterações primeiro.`,
+    discard: 'Descartar',
+    save: 'Salvar',
+  },
+};

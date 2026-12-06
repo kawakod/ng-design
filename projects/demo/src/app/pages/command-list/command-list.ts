@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import {
   KwButton,
   KwCommandGroup,
@@ -7,6 +14,8 @@ import {
   KwDialog,
   provideKwIcons,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { COMMAND_LIST_I18N } from './command-list.i18n';
 
 @Component({
   selector: 'app-command-list-page',
@@ -24,99 +33,121 @@ import {
   ],
 })
 export class CommandListPage implements OnDestroy {
-  private static readonly GROUPS: KwCommandGroup<string>[] = [
-    {
-      label: 'Projects',
-      items: [
-        {
-          id: 'prj-1',
-          label: 'Customer portal',
-          key: 'PRJ-1',
-          badge: 'SX',
-          icon: 'folder',
-          data: 'Customer portal',
-        },
-        {
-          id: 'prj-2',
-          label: 'Data migration',
-          key: 'PRJ-2',
-          badge: 'SX',
-          icon: 'folder',
-          data: 'Data migration',
-        },
-        {
-          id: 'prj-3',
-          label: 'Management reports',
-          key: 'PRJ-3',
-          badge: 'KW',
-          icon: 'folder',
-          data: 'Management reports',
-        },
-      ],
-    },
-    {
-      label: 'Boards',
-      items: [
-        { id: 'qd-1', label: 'Sprint 12', description: 'Board', icon: 'board', data: 'Sprint 12' },
-        {
-          id: 'qd-2',
-          label: 'General backlog',
-          description: 'Board',
-          icon: 'board',
-          data: 'General backlog',
-        },
-      ],
-    },
-    {
-      label: 'Tasks',
-      items: [
-        {
-          id: 'tf-1',
-          label: 'Review integration contract',
-          key: 'APP-42',
-          description: 'In progress',
-          icon: 'check',
-          data: 'Review integration contract',
-        },
-        {
-          id: 'tf-2',
-          label: 'Fix list pagination',
-          key: 'APP-57',
-          description: 'To do',
-          icon: 'check',
-          data: 'Fix list pagination',
-        },
-        {
-          id: 'tf-3',
-          label: 'Adjust access permissions',
-          key: 'APP-63',
-          description: 'To do',
-          icon: 'check',
-          data: 'Adjust access permissions',
-        },
-      ],
-    },
-  ];
+  protected readonly t = inject(I18n).pick(COMMAND_LIST_I18N);
+
+  /** Grupos no idioma atual. `data` guarda o id do item, traduzido na exibição. */
+  private readonly allGroups = computed<KwCommandGroup<string>[]>(() => {
+    const t = this.t();
+    return [
+      {
+        label: t.groups.projects,
+        items: [
+          {
+            id: 'prj-1',
+            label: t.items.customerPortal,
+            key: 'PRJ-1',
+            badge: 'SX',
+            icon: 'folder',
+            data: 'prj-1',
+          },
+          {
+            id: 'prj-2',
+            label: t.items.dataMigration,
+            key: 'PRJ-2',
+            badge: 'SX',
+            icon: 'folder',
+            data: 'prj-2',
+          },
+          {
+            id: 'prj-3',
+            label: t.items.managementReports,
+            key: 'PRJ-3',
+            badge: 'KW',
+            icon: 'folder',
+            data: 'prj-3',
+          },
+        ],
+      },
+      {
+        label: t.groups.boards,
+        items: [
+          {
+            id: 'qd-1',
+            label: t.items.sprint12,
+            description: t.board,
+            icon: 'board',
+            data: 'qd-1',
+          },
+          {
+            id: 'qd-2',
+            label: t.items.generalBacklog,
+            description: t.board,
+            icon: 'board',
+            data: 'qd-2',
+          },
+        ],
+      },
+      {
+        label: t.groups.tasks,
+        items: [
+          {
+            id: 'tf-1',
+            label: t.items.reviewContract,
+            key: 'APP-42',
+            description: t.inProgress,
+            icon: 'check',
+            data: 'tf-1',
+          },
+          {
+            id: 'tf-2',
+            label: t.items.fixPagination,
+            key: 'APP-57',
+            description: t.toDo,
+            icon: 'check',
+            data: 'tf-2',
+          },
+          {
+            id: 'tf-3',
+            label: t.items.adjustPermissions,
+            key: 'APP-63',
+            description: t.toDo,
+            icon: 'check',
+            data: 'tf-3',
+          },
+        ],
+      },
+    ];
+  });
 
   private searchTimer: ReturnType<typeof setTimeout> | undefined;
 
-  protected readonly lastExecuted = signal('None yet');
+  /** Id do último item executado; o rótulo sai do idioma atual. */
+  private readonly lastExecutedId = signal<string | null>(null);
+  protected readonly lastExecuted = computed(() => {
+    const id = this.lastExecutedId();
+    const item = this.allGroups()
+      .flatMap((group) => group.items)
+      .find((entry) => entry.id === id);
+    return item?.label ?? this.t().noneYet;
+  });
 
   /** Basic. */
   protected readonly query = signal('');
-  protected readonly groups = computed(() => this.filter(this.query(), null));
+  protected readonly groups = computed(() => this.filter(this.query(), false));
 
   /** Loading: a busca simulada responde depois de 400ms. */
   protected readonly loadingQuery = signal('');
-  protected readonly loadingResults = signal<KwCommandGroup<string>[]>(CommandListPage.GROUPS);
+  /** Termo já respondido pela busca simulada; os resultados seguem o idioma atual. */
+  private readonly loadingTerm = signal('');
+  protected readonly loadingResults = computed(() => this.filter(this.loadingTerm(), false));
   protected readonly loading = signal(false);
 
   /** Command palette. */
   protected readonly paletteOpen = signal(false);
   protected readonly paletteQuery = signal('');
-  protected readonly scope = signal<'All' | 'Projects'>('All');
+  protected readonly scope = signal<'all' | 'projects'>('all');
   protected readonly paletteGroups = computed(() =>
-    this.filter(this.paletteQuery(), this.scope() === 'Projects' ? 'Projects' : null),
+    this.filter(this.paletteQuery(), this.scope() === 'projects'),
   );
 
   ngOnDestroy(): void {
@@ -124,7 +155,7 @@ export class CommandListPage implements OnDestroy {
   }
 
   protected execute(item: KwCommandItem<string>): void {
-    this.lastExecuted.set(item.data);
+    this.lastExecutedId.set(item.data);
   }
 
   protected executeInPalette(item: KwCommandItem<string>): void {
@@ -137,35 +168,37 @@ export class CommandListPage implements OnDestroy {
     this.loading.set(true);
     clearTimeout(this.searchTimer);
     this.searchTimer = setTimeout(() => {
-      this.loadingResults.set(this.filter(term, null));
+      this.loadingTerm.set(term);
       this.loading.set(false);
     }, 400);
   }
 
   protected openPalette(): void {
     this.paletteQuery.set('');
-    this.scope.set('All');
+    this.scope.set('all');
     this.paletteOpen.set(true);
   }
 
   /** Tab troca o escopo da busca em vez de mover o foco para fora do campo. */
   protected toggleScope(event: KeyboardEvent): void {
     event.preventDefault();
-    this.scope.update((scope) => (scope === 'All' ? 'Projects' : 'All'));
+    this.scope.update((scope) => (scope === 'all' ? 'projects' : 'all'));
   }
 
-  /** Filtra os grupos pelo texto digitado e marca o trecho encontrado. */
-  private filter(query: string, onlyGroup: string | null): KwCommandGroup<string>[] {
+  /**
+   * Filtra os grupos pelo texto digitado e marca o trecho encontrado. `onlyProjects` mantém só o
+   * primeiro grupo, o de projetos.
+   */
+  private filter(query: string, onlyProjects: boolean): KwCommandGroup<string>[] {
     const term = query.trim();
     const needle = term.toLocaleLowerCase();
+    const groups = this.allGroups();
 
-    return CommandListPage.GROUPS.filter((group) => !onlyGroup || group.label === onlyGroup).map(
-      (group) => ({
-        label: group.label,
-        items: group.items
-          .filter((item) => item.label.toLocaleLowerCase().includes(needle))
-          .map((item) => ({ ...item, highlight: term || undefined })),
-      }),
-    );
+    return (onlyProjects ? groups.slice(0, 1) : groups).map((group) => ({
+      label: group.label,
+      items: group.items
+        .filter((item) => item.label.toLocaleLowerCase().includes(needle))
+        .map((item) => ({ ...item, highlight: term || undefined })),
+    }));
   }
 }

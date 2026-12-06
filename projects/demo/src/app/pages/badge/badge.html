@@ -1,34 +1,40 @@
 <h1>KwBadge</h1>
 
 <section aria-labelledby="dot">
-  <h2 id="dot">Dot</h2>
+  <h2 id="dot">{{ t().dot }}</h2>
   <div class="row">
-    <button kw-button iconOnly variant="ghost" aria-label="Notifications, new" [kwBadge]="true">
+    <button
+      kw-button
+      iconOnly
+      variant="ghost"
+      [attr.aria-label]="t().notificationsNew"
+      [kwBadge]="true"
+    >
       <kw-icon name="bell" />
     </button>
   </div>
 </section>
 
 <section aria-labelledby="counter">
-  <h2 id="counter">Counter</h2>
+  <h2 id="counter">{{ t().counter }}</h2>
   <div class="row">
-    <span class="target" [kwBadge]="3">Inbox</span>
-    <span class="target" [kwBadge]="120">Inbox</span>
-    <span class="target" [kwBadge]="0">Inbox</span>
+    <span class="target" [kwBadge]="3">{{ t().inbox }}</span>
+    <span class="target" [kwBadge]="120">{{ t().inbox }}</span>
+    <span class="target" [kwBadge]="0">{{ t().inbox }}</span>
   </div>
-  <p class="hint">3 shows 3, 120 shows 99+ and 0 hides the badge.</p>
+  <p class="hint">{{ t().counterHint }}</p>
 </section>
 
 <section aria-labelledby="max">
-  <h2 id="max">Max</h2>
+  <h2 id="max">{{ t().max }}</h2>
   <div class="row">
-    <span class="target" [kwBadge]="9" kwBadgeMax="9">Inbox</span>
-    <span class="target" [kwBadge]="10" kwBadgeMax="9">Inbox</span>
+    <span class="target" [kwBadge]="9" kwBadgeMax="9">{{ t().inbox }}</span>
+    <span class="target" [kwBadge]="10" kwBadgeMax="9">{{ t().inbox }}</span>
   </div>
 </section>
 
 <section aria-labelledby="colors">
-  <h2 id="colors">Colors</h2>
+  <h2 id="colors">{{ t().colors }}</h2>
   <div class="row">
     @for (color of colors; track color) {
       <span class="target" [kwBadge]="3" [kwBadgeColor]="color">{{ color }}</span>
@@ -37,34 +43,39 @@
 </section>
 
 <section aria-labelledby="label">
-  <h2 id="label">Screen reader label</h2>
+  <h2 id="label">{{ t().label }}</h2>
   <div class="row">
-    <kw-avatar name="Ana Souza" [kwBadge]="3" kwBadgeLabel="3 unread notifications" />
-    <button kw-button iconOnly variant="ghost" aria-label="Notifications, 3 unread" [kwBadge]="3">
+    <kw-avatar name="Ana Souza" [kwBadge]="3" [kwBadgeLabel]="t().unreadLabel(3)" />
+    <button
+      kw-button
+      iconOnly
+      variant="ghost"
+      [attr.aria-label]="t().notificationsUnread(3)"
+      [kwBadge]="3"
+    >
       <kw-icon name="bell" />
     </button>
   </div>
   <p class="hint">
-    When the host has aria-label or aria-labelledby, that name replaces the badge text, so put the
-    count in the aria-label (second example). The console warns in dev mode otherwise.
+    {{ t().labelHint }}
   </p>
 </section>
 
 <section aria-labelledby="dynamic">
-  <h2 id="dynamic">Dynamic</h2>
+  <h2 id="dynamic">{{ t().dynamic }}</h2>
   <div class="row">
-    <button kw-button (click)="add()">Add</button>
-    <button kw-button variant="outline" (click)="clear()">Clear</button>
-    <span class="target" [kwBadge]="count()">Inbox</span>
+    <button kw-button (click)="add()">{{ t().add }}</button>
+    <button kw-button variant="outline" (click)="clear()">{{ t().clear }}</button>
+    <span class="target" [kwBadge]="count()">{{ t().inbox }}</span>
   </div>
   <p class="hint" role="status">
     @if (count() > 0) {
-      {{ count() }} unread notifications
+      {{ t().unreadLabel(count()) }}
     } @else {
-      No unread notifications
+      {{ t().noUnread }}
     }
   </p>
   <p class="hint">
-    The badge is not a live region: the app announces the change once, in a single status region.
+    {{ t().dynamicHint }}
   </p>
 </section>

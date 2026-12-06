@@ -1,53 +1,48 @@
 <h1>KwTabs</h1>
 
 <section aria-labelledby="panels">
-  <h2 id="panels">Tabs with panels</h2>
-  <div kw-tabs #projectTabs="kwTabs" label="Project" [(value)]="view">
-    <button kw-tab value="overview">Overview</button>
-    <button kw-tab value="activity">Activity</button>
-    <button kw-tab value="settings">Settings</button>
+  <h2 id="panels">{{ t().panels }}</h2>
+  <div kw-tabs #projectTabs="kwTabs" [label]="t().project" [(value)]="view">
+    <button kw-tab value="overview">{{ t().overview }}</button>
+    <button kw-tab value="activity">{{ t().activity }}</button>
+    <button kw-tab value="settings">{{ t().settings }}</button>
   </div>
   <div kw-tab-panel class="panel" [for]="projectTabs" value="overview">
-    <p>Summary of the project: owners, status and the next milestone.</p>
+    <p>{{ t().overviewText }}</p>
   </div>
   <div kw-tab-panel class="panel" [for]="projectTabs" value="activity">
-    <p>Recent changes, comments and deployments.</p>
+    <p>{{ t().activityText }}</p>
   </div>
   <div kw-tab-panel class="panel" [for]="projectTabs" value="settings">
-    <p>Name, visibility and notification preferences.</p>
+    <p>{{ t().settingsText }}</p>
   </div>
-  <p class="status" role="status">Current tab: {{ view() }}</p>
-  <p class="hint">
-    Arrow Left and Arrow Right move between tabs and select them; Home and End go to the first and
-    the last. Tab moves focus into the panel.
-  </p>
+  <p class="status" role="status">{{ t().currentTab(view()) }}</p>
+  <p class="hint">{{ t().panelsHint }}</p>
 </section>
 
 <section aria-labelledby="disabled">
-  <h2 id="disabled">Disabled tab</h2>
-  <div kw-tabs #planTabs="kwTabs" label="Billing plan" [(value)]="plan">
-    <button kw-tab value="monthly">Monthly</button>
-    <button kw-tab value="yearly" disabled>Yearly</button>
-    <button kw-tab value="lifetime">Lifetime</button>
+  <h2 id="disabled">{{ t().disabled }}</h2>
+  <div kw-tabs #planTabs="kwTabs" [label]="t().billingPlan" [(value)]="plan">
+    <button kw-tab value="monthly">{{ t().monthly }}</button>
+    <button kw-tab value="yearly" disabled>{{ t().yearly }}</button>
+    <button kw-tab value="lifetime">{{ t().lifetime }}</button>
   </div>
   <div kw-tab-panel class="panel" [for]="planTabs" value="monthly">
-    <p>Billed every month. Cancel any time.</p>
+    <p>{{ t().monthlyText }}</p>
   </div>
   <div kw-tab-panel class="panel" [for]="planTabs" value="yearly">
-    <p>Billed once a year.</p>
+    <p>{{ t().yearlyText }}</p>
   </div>
   <div kw-tab-panel class="panel" [for]="planTabs" value="lifetime">
-    <p>A single payment, no renewals.</p>
+    <p>{{ t().lifetimeText }}</p>
   </div>
-  <p class="status" role="status">Current plan: {{ plan() }}</p>
-  <p class="hint">
-    The disabled tab is announced as unavailable, ignores clicks and is skipped by the arrow keys.
-  </p>
+  <p class="status" role="status">{{ t().currentPlan(plan()) }}</p>
+  <p class="hint">{{ t().disabledHint }}</p>
 </section>
 
 <section aria-labelledby="navigation">
-  <h2 id="navigation">Navigation</h2>
-  <nav kw-tabs label="Sections">
+  <h2 id="navigation">{{ t().navigation }}</h2>
+  <nav kw-tabs [label]="t().sections">
     <a
       kw-tab
       routerLink="/tabs"
@@ -55,7 +50,7 @@
       routerLinkActive
       #sectionA="routerLinkActive"
       [active]="sectionA.isActive"
-      >Section A</a
+      >{{ t().sectionA }}</a
     >
     <a
       kw-tab
@@ -64,11 +59,11 @@
       routerLinkActive
       #sectionB="routerLinkActive"
       [active]="sectionB.isActive"
-      >Section B</a
+      >{{ t().sectionB }}</a
     >
   </nav>
   <p class="hint">
-    Inside <code>&lt;nav&gt;</code>, tabs are plain links: Tab goes through each one and the active
-    link exposes <code>aria-current="page"</code>.
+    {{ t().navigationHintInside }} <code>&lt;nav&gt;</code>{{ t().navigationHintMiddle }}
+    <code>aria-current="page"</code>.
   </p>
 </section>

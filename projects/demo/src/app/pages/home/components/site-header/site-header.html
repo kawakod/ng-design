@@ -1,11 +1,11 @@
 <a class="brand" routerLink="/">
-  <img src="logo.svg" width="32" height="32" alt="ng-design, home" />
+  <img src="logo.svg" width="32" height="32" [alt]="t().home" />
 </a>
 
 <span class="spacer"></span>
 
-<nav class="nav" aria-label="Main">
-  <a [routerLink]="['/', firstComponent]">Components</a>
+<nav class="nav" [attr.aria-label]="t().nav">
+  <a [routerLink]="['/', firstComponent]">{{ t().components }}</a>
   <a [href]="site.npm">npm</a>
   <a [href]="site.repository">
     <svg
@@ -19,7 +19,9 @@
     >
       <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
     </svg>
-    Repository
+    {{ t().repository }}
   </a>
   <span class="version">v{{ site.version }}</span>
 </nav>
+
+<app-lang-menu class="lang" />

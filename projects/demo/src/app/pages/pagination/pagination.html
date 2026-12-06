@@ -1,59 +1,54 @@
 <h1>KwPagination</h1>
 
 <section aria-labelledby="few">
-  <h2 id="few">Few pages</h2>
-  <p class="hint">Three pages: all of them show, with no gap.</p>
+  <h2 id="few">{{ t().few }}</h2>
+  <p class="hint">{{ t().fewHint }}</p>
   <kw-pagination
     [(page)]="fewPage"
     [total]="25"
     [pageSize]="10"
-    label="Pagination"
-    previousLabel="Previous page"
-    nextLabel="Next page"
-    pageLabel="Page"
+    [label]="t().pagination"
+    [previousLabel]="t().previousPage"
+    [nextLabel]="t().nextPage"
+    [pageLabel]="t().page"
   />
-  <p class="status" role="status">Current page: {{ fewPage() }}</p>
+  <p class="status" role="status">{{ t().currentPage(fewPage()) }}</p>
 </section>
 
 <section aria-labelledby="start">
-  <h2 id="start">Start / middle</h2>
-  <p class="hint">
-    Twenty pages, starting on page 1. Previous stays focusable with aria-disabled on the first page.
-  </p>
+  <h2 id="start">{{ t().start }}</h2>
+  <p class="hint">{{ t().startHint }}</p>
   <kw-pagination
     [(page)]="startPage"
     [total]="120"
     [pageSize]="6"
-    label="Pagination"
-    previousLabel="Previous page"
-    nextLabel="Next page"
-    pageLabel="Page"
+    [label]="t().pagination"
+    [previousLabel]="t().previousPage"
+    [nextLabel]="t().nextPage"
+    [pageLabel]="t().page"
   />
-  <p class="status" role="status">Current page: {{ startPage() }}</p>
+  <p class="status" role="status">{{ t().currentPage(startPage()) }}</p>
 </section>
 
 <section aria-labelledby="many">
-  <h2 id="many">Many pages</h2>
-  <p class="hint">One hundred pages, starting in the middle, with siblings set to 1.</p>
+  <h2 id="many">{{ t().many }}</h2>
+  <p class="hint">{{ t().manyHint }}</p>
   <kw-pagination
     [(page)]="manyPage"
     [total]="1000"
     [pageSize]="10"
     [siblings]="1"
-    label="Pagination"
-    previousLabel="Previous page"
-    nextLabel="Next page"
-    pageLabel="Page"
+    [label]="t().pagination"
+    [previousLabel]="t().previousPage"
+    [nextLabel]="t().nextPage"
+    [pageLabel]="t().page"
   />
-  <p class="status" role="status">Current page: {{ manyPage() }}</p>
+  <p class="status" role="status">{{ t().currentPage(manyPage()) }}</p>
 </section>
 
 <section aria-labelledby="range">
-  <h2 id="range">Range helper</h2>
-  <p class="hint">
-    <code>kwPaginationRange(page, pageCount, siblings)</code> with siblings set to 1. A number is a
-    page; "…" is a gap that cannot be clicked.
-  </p>
+  <h2 id="range">{{ t().range }}</h2>
+  <p class="hint"><code>kwPaginationRange(page, pageCount, siblings)</code> {{ t().rangeHint }}</p>
   <dl class="range">
     @for (item of rangeResults(); track item.label) {
       <dt>{{ item.label }}</dt>

@@ -1,0 +1,46 @@
+import { Translations } from '../../core/i18n/translations';
+
+const en = {
+  colors: 'Colors',
+  loading: 'Loading…',
+  noColorBefore: 'Without ',
+  noColorMiddle: ', the spinner inherits ',
+  noColorAfter: '.',
+  size: 'Size',
+  sizeHintBefore: 'The size comes from ',
+  sizeHintMiddle: ' (default ',
+  sizeHintAfter: ').',
+  modes: 'Modes',
+  withLabel: 'With label (default)',
+  loadingData: 'Loading data…',
+  withLabelHintBefore: 'Announced by screen readers with ',
+  withLabelHintAfter: '.',
+  decorative: 'Decorative',
+  saving: 'Saving…',
+  decorativeHintBefore: 'Hidden from screen readers with ',
+  decorativeHintAfter: '. Use it when the parent control already announces the state.',
+};
+
+export const SPINNER_I18N: Translations<typeof en> = {
+  en,
+  'pt-BR': {
+    colors: 'Cores',
+    loading: 'Carregando…',
+    noColorBefore: 'Sem ',
+    noColorMiddle: ', o spinner herda ',
+    noColorAfter: '.',
+    size: 'Tamanho',
+    sizeHintBefore: 'O tamanho vem de ',
+    sizeHintMiddle: ' (padrão ',
+    sizeHintAfter: ').',
+    modes: 'Modos',
+    withLabel: 'Com label (padrão)',
+    loadingData: 'Carregando dados…',
+    withLabelHintBefore: 'Anunciado por leitores de tela com ',
+    withLabelHintAfter: '.',
+    decorative: 'Decorativo',
+    saving: 'Salvando…',
+    decorativeHintBefore: 'Escondido de leitores de tela com ',
+    decorativeHintAfter: '. Use quando o controle pai já anuncia o estado.',
+  },
+};

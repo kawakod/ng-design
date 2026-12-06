@@ -1,10 +1,11 @@
 import { Type } from '@angular/core';
+import { Translations } from '../i18n/translations';
 
 export type CatalogCategoryId = 'actions' | 'forms' | 'data' | 'feedback' | 'navigation' | 'layout';
 
 export interface CatalogCategory {
   readonly id: CatalogCategoryId;
-  readonly label: string;
+  readonly label: Translations<string>;
 }
 
 export interface CatalogItem {

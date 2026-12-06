@@ -7,6 +7,8 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n';
+import { COPY_BUTTON_I18N } from './copy-button.i18n';
 
 /** Botão que copia `appCopyButton` para a área de transferência e mostra "Copied" por 1,5 s. */
 @Component({
@@ -16,7 +18,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     type: 'button',
-    '[attr.aria-label]': "copied() ? 'Copied' : accessibleLabel()",
+    '[attr.aria-label]': 'copied() ? t().copied : accessibleLabel()',
     '(click)': 'copy()',
   },
 })
@@ -25,10 +27,11 @@ export class CopyButton {
 
   /** Texto copiado. */
   readonly appCopyButton = input.required<string>();
-  /** Nome acessível do botão. Deve começar com "Copy", o texto visível. */
+  /** Nome acessível do botão. Deve começar com o texto visível ("Copy" ou "Copiar"). */
   readonly label = input<string>();
 
-  protected readonly accessibleLabel = computed(() => this.label() ?? 'Copy');
+  protected readonly t = inject(I18n).pick(COPY_BUTTON_I18N);
+  protected readonly accessibleLabel = computed(() => this.label() ?? this.t().copy);
   protected readonly copied = signal(false);
 
   private resetTimer: ReturnType<typeof setTimeout> | undefined;

@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { KwAvatar, KwBadge, KwButton, KwColor, KwIcon, provideKwIcons } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { BADGE_I18N } from './badge.i18n';
 
 @Component({
   selector: 'app-badge-page',
@@ -14,6 +16,8 @@ import { KwAvatar, KwBadge, KwButton, KwColor, KwIcon, provideKwIcons } from '@k
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgePage {
+  protected readonly t = inject(I18n).pick(BADGE_I18N);
+
   protected readonly colors: KwColor[] = [
     'primary',
     'secondary',

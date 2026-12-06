@@ -1,24 +1,22 @@
 <h1>KwAlert</h1>
 
 <section aria-labelledby="colors">
-  <h2 id="colors">Colors</h2>
+  <h2 id="colors">{{ t().colors }}</h2>
   <div class="stack">
     @for (color of colors; track color) {
-      <kw-alert [color]="color">{{ color }}: a short message in this intent.</kw-alert>
+      <kw-alert [color]="color">{{ t().colorMessage(color) }}</kw-alert>
     }
   </div>
-  <p class="hint">
-    Color is never the only signal: put the intent in the text or the title ("Error: ...").
-  </p>
+  <p class="hint">{{ t().colorsHint }}</p>
 </section>
 
 <section aria-labelledby="icon-title">
-  <h2 id="icon-title">Icon and title</h2>
+  <h2 id="icon-title">{{ t().iconTitle }}</h2>
   <div class="stack">
     <kw-alert color="danger">
       <kw-icon kw-alert-icon name="alert-triangle" />
-      <span kw-alert-title>Could not sign in</span>
-      Incorrect email or password. Check your details and try again.
+      <span kw-alert-title>{{ t().signInTitle }}</span>
+      {{ t().signInText }}
     </kw-alert>
     <kw-alert color="success">
       <svg
@@ -34,48 +32,43 @@
         <circle cx="12" cy="12" r="10" />
         <path d="m9 12 2 2 4-4" />
       </svg>
-      <span kw-alert-title>Own inline svg</span>
-      The slot accepts a plain svg as well as kw-icon.
+      <span kw-alert-title>{{ t().ownSvgTitle }}</span>
+      {{ t().ownSvgText }}
     </kw-alert>
   </div>
 </section>
 
 <section aria-labelledby="optional">
-  <h2 id="optional">Optional slots</h2>
+  <h2 id="optional">{{ t().optional }}</h2>
   <div class="stack">
-    <kw-alert>Content only, no icon or title.</kw-alert>
-    <kw-alert><kw-icon kw-alert-icon name="info" />Icon only, no title.</kw-alert>
-    <kw-alert><span kw-alert-title>Title only</span></kw-alert>
+    <kw-alert>{{ t().contentOnly }}</kw-alert>
+    <kw-alert><kw-icon kw-alert-icon name="info" />{{ t().iconOnly }}</kw-alert>
+    <kw-alert
+      ><span kw-alert-title>{{ t().titleOnly }}</span></kw-alert
+    >
   </div>
 </section>
 
 <section aria-labelledby="live">
-  <h2 id="live">Live region</h2>
+  <h2 id="live">{{ t().live }}</h2>
   <div class="stack">
-    <kw-alert color="info" live="assertive"
-      >Assertive (role alert), even though it is info.</kw-alert
-    >
-    <kw-alert color="danger" live="polite"
-      >Polite (role status), even though it is danger.</kw-alert
-    >
-    <kw-alert color="warning" live="off">Off (no role): a static note, not announced.</kw-alert>
+    <kw-alert color="info" live="assertive">{{ t().assertive }}</kw-alert>
+    <kw-alert color="danger" live="polite">{{ t().polite }}</kw-alert>
+    <kw-alert color="warning" live="off">{{ t().off }}</kw-alert>
   </div>
   <div class="row">
     <button kw-button variant="outline" (click)="showDynamic.set(!showDynamic())">
-      {{ showDynamic() ? 'Hide' : 'Show' }} dynamic alert
+      {{ showDynamic() ? t().hideDynamic : t().showDynamic }}
     </button>
   </div>
   @if (showDynamic()) {
-    <kw-alert color="info" live="assertive">Inserted by &#64;if with live="assertive".</kw-alert>
+    <kw-alert color="info" live="assertive">{{ t().inserted }}</kw-alert>
   }
-  <p class="hint">
-    A polite alert inserted already filled by &#64;if may not be announced by screen readers. Keep
-    the kw-alert in the DOM and change its text, or use live="assertive".
-  </p>
+  <p class="hint">{{ t().liveHint }}</p>
 </section>
 
 <section aria-labelledby="action">
-  <h2 id="action">Action</h2>
+  <h2 id="action">{{ t().action }}</h2>
   <button
     #showActionButton
     kw-button
@@ -83,21 +76,21 @@
     [disabled]="showAction()"
     (click)="showAction.set(true)"
   >
-    Show alert
+    {{ t().showAlert }}
   </button>
   @if (showAction()) {
     <div class="spaced">
       <kw-alert color="warning">
         <kw-icon kw-alert-icon name="alert-triangle" />
-        <span kw-alert-title>Heads up</span>
-        Your trial ends tomorrow.
+        <span kw-alert-title>{{ t().headsUp }}</span>
+        {{ t().trialEnds }}
         <button
           kw-alert-action
           kw-button
           iconOnly
           size="sm"
           variant="ghost"
-          aria-label="Dismiss"
+          [attr.aria-label]="t().dismiss"
           (click)="dismissAction()"
         >
           <kw-icon name="close" />
@@ -105,5 +98,5 @@
       </kw-alert>
     </div>
   }
-  <p class="hint">The close button belongs to the consumer: the alert only offers the slot.</p>
+  <p class="hint">{{ t().actionHint }}</p>
 </section>

@@ -1,5 +1,14 @@
-import { ChangeDetectionStrategy, Component, signal, viewChild, ElementRef } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { KwAlert, KwButton, KwColor, KwIcon, provideKwIcons } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { ALERT_I18N } from './alert.i18n';
 
 @Component({
   selector: 'app-alert-page',
@@ -19,6 +28,8 @@ import { KwAlert, KwButton, KwColor, KwIcon, provideKwIcons } from '@kawakod/ng-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AlertPage {
+  protected readonly t = inject(I18n).pick(ALERT_I18N);
+
   protected readonly colors: KwColor[] = [
     'primary',
     'secondary',

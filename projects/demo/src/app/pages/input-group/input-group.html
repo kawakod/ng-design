@@ -1,44 +1,44 @@
 <header class="header">
   <h1>KwInputGroup</h1>
   <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
-    Dark theme
+    {{ t().darkTheme }}
   </button>
 </header>
 
 <section aria-labelledby="prefix-icon">
-  <h2 id="prefix-icon">Prefix icon</h2>
+  <h2 id="prefix-icon">{{ t().prefixIcon }}</h2>
   <div class="form">
     <kw-input-group>
       <kw-icon kw-prefix name="search" />
-      <input kw-input placeholder="Search" aria-label="Search" />
+      <input kw-input [placeholder]="t().search" [attr.aria-label]="t().search" />
     </kw-input-group>
   </div>
 </section>
 
 <section aria-labelledby="prefix-suffix-text">
-  <h2 id="prefix-suffix-text">Prefix and suffix text</h2>
+  <h2 id="prefix-suffix-text">{{ t().prefixSuffixText }}</h2>
   <div class="form">
     <kw-form-field>
-      <label kw-label>Amount in dollars</label>
+      <label kw-label>{{ t().amountInDollars }}</label>
       <kw-input-group>
         <span kw-prefix>$</span>
         <input kw-input placeholder="0" inputmode="numeric" />
         <span kw-suffix>.00</span>
       </kw-input-group>
-      <span kw-hint>The unit goes in the label or hint: the prefix is visual only.</span>
+      <span kw-hint>{{ t().unitHint }}</span>
     </kw-form-field>
   </div>
 </section>
 
 <section aria-labelledby="password-toggle">
-  <h2 id="password-toggle">Password toggle</h2>
+  <h2 id="password-toggle">{{ t().passwordToggle }}</h2>
   <div class="form">
     <kw-input-group>
       <input
         kw-input
         [type]="showPassword() ? 'text' : 'password'"
-        placeholder="Password"
-        aria-label="Password"
+        [placeholder]="t().password"
+        [attr.aria-label]="t().password"
       />
       <button
         kw-button
@@ -47,7 +47,7 @@
         iconOnly
         size="sm"
         type="button"
-        aria-label="Show password"
+        [attr.aria-label]="t().showPassword"
         [attr.aria-pressed]="showPassword()"
         (click)="showPassword.update((v) => !v)"
       >
@@ -55,20 +55,18 @@
       </button>
     </kw-input-group>
   </div>
-  <p class="hint">
-    A toggle button: the name stays fixed and <code>aria-pressed</code> carries the state.
-  </p>
+  <p class="hint">{{ t().toggleHintStart }}<code>aria-pressed</code>{{ t().toggleHintEnd }}</p>
 </section>
 
 <section aria-labelledby="clear-button">
-  <h2 id="clear-button">Clear button</h2>
+  <h2 id="clear-button">{{ t().clearButton }}</h2>
   <div class="form">
     <kw-input-group>
       <kw-icon kw-prefix name="search" />
       <input
         kw-input
-        placeholder="Search"
-        aria-label="Search"
+        [placeholder]="t().search"
+        [attr.aria-label]="t().search"
         [value]="search()"
         (input)="onSearch($event)"
       />
@@ -80,7 +78,7 @@
           iconOnly
           size="sm"
           type="button"
-          aria-label="Clear"
+          [attr.aria-label]="t().clear"
           (click)="search.set('')"
         >
           <kw-icon name="x" />
@@ -91,56 +89,56 @@
 </section>
 
 <section aria-labelledby="side-by-side">
-  <h2 id="side-by-side">Next to a standalone input</h2>
+  <h2 id="side-by-side">{{ t().sideBySide }}</h2>
   <div class="row">
-    <input kw-input placeholder="Standalone input" aria-label="Standalone input" />
+    <input kw-input [placeholder]="t().standaloneInput" [attr.aria-label]="t().standaloneInput" />
     <kw-input-group>
       <span kw-prefix>$</span>
-      <input kw-input placeholder="Inside a group" aria-label="Inside a group" />
+      <input kw-input [placeholder]="t().insideGroup" [attr.aria-label]="t().insideGroup" />
       <span kw-suffix>.00</span>
     </kw-input-group>
   </div>
-  <p class="hint">Same height.</p>
+  <p class="hint">{{ t().sameHeight }}</p>
 </section>
 
 <section aria-labelledby="invalid">
-  <h2 id="invalid">Invalid</h2>
+  <h2 id="invalid">{{ t().invalid }}</h2>
   <div class="form">
     <kw-input-group>
       <span kw-prefix>$</span>
-      <input kw-input [valid]="false" placeholder="Amount" aria-label="Amount" />
+      <input kw-input [valid]="false" [placeholder]="t().amount" [attr.aria-label]="t().amount" />
     </kw-input-group>
   </div>
 </section>
 
 <section aria-labelledby="disabled">
-  <h2 id="disabled">Disabled</h2>
+  <h2 id="disabled">{{ t().disabled }}</h2>
   <div class="form">
     <kw-input-group>
       <span kw-prefix>$</span>
-      <input kw-input disabled placeholder="Amount" aria-label="Amount" />
+      <input kw-input disabled [placeholder]="t().amount" [attr.aria-label]="t().amount" />
       <span kw-suffix>.00</span>
     </kw-input-group>
   </div>
 </section>
 
 <section aria-labelledby="readonly">
-  <h2 id="readonly">Readonly</h2>
+  <h2 id="readonly">{{ t().readonly }}</h2>
   <div class="form">
     <kw-input-group>
       <span kw-prefix>$</span>
-      <input kw-input readonly value="1250" aria-label="Amount" />
+      <input kw-input readonly value="1250" [attr.aria-label]="t().amount" />
       <span kw-suffix>.00</span>
     </kw-input-group>
   </div>
-  <p class="hint">Page background, like a standalone readonly input.</p>
+  <p class="hint">{{ t().readonlyHint }}</p>
 </section>
 
 <section aria-labelledby="forms">
-  <h2 id="forms">In a form field with Reactive and Signal Forms</h2>
+  <h2 id="forms">{{ t().forms }}</h2>
   <div class="row">
     <kw-form-field>
-      <label kw-label>Amount (Reactive forms)</label>
+      <label kw-label>{{ t().amountReactive }}</label>
       <kw-input-group>
         <span kw-prefix>$</span>
         <input kw-input [formControl]="amountControl" />
@@ -149,7 +147,7 @@
     </kw-form-field>
 
     <kw-form-field>
-      <label kw-label>Amount (Signal Forms)</label>
+      <label kw-label>{{ t().amountSignal }}</label>
       <kw-input-group>
         <span kw-prefix>$</span>
         <input kw-input [formField]="signalForm.amount" />

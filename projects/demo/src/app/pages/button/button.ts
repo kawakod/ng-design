@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   KwButton,
   KwButtonSize,
@@ -7,7 +7,9 @@ import {
   KwIcon,
   provideKwIcons,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
 import { CodeBlock } from '../../shared/code-block/code-block';
+import { BUTTON_I18N } from './button.i18n';
 
 @Component({
   selector: 'app-button-page',
@@ -25,6 +27,8 @@ import { CodeBlock } from '../../shared/code-block/code-block';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonPage {
+  protected readonly t = inject(I18n).pick(BUTTON_I18N);
+
   protected readonly usageTs = `import { KwButton } from '@kawakod/ng-design';
 
 @Component({

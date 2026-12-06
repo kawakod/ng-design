@@ -4,6 +4,7 @@ import {
   DOCUMENT,
   DestroyRef,
   afterNextRender,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -13,7 +14,10 @@ import {
   KwCropRatio,
   KwImageCropper,
   KwImageCropperError,
+  KwImageCropperErrorReason,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { IMAGE_CROPPER_I18N } from './image-cropper.i18n';
 
 @Component({
   selector: 'app-image-cropper-page',
@@ -23,6 +27,8 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageCropperPage {
+  protected readonly t = inject(I18n).pick(IMAGE_CROPPER_I18N);
+
   private static readonly SAMPLE_WIDTH = 1200;
   private static readonly SAMPLE_HEIGHT = 800;
   private static readonly PREVIEW_SIZE = 256;
@@ -35,7 +41,29 @@ export class ImageCropperPage {
 
   protected readonly src = signal<File | Blob | null>(null);
   protected readonly fileName = signal<string | null>(null);
-  protected readonly error = signal<string | null>(null);
+  /**
+   * Erro de carga guardado pelo motivo, para a mensagem acompanhar o idioma. Falha ao exportar a
+   * prévia guarda a mensagem do próprio erro.
+   */
+  protected readonly error = signal<
+    | { readonly reason: KwImageCropperErrorReason; readonly megapixels: number }
+    | { readonly message: string }
+    | null
+  >(null);
+  protected readonly errorMessage = computed(() => {
+    const error = this.error();
+    if (!error) return null;
+    if ('message' in error) return error.message;
+    const messages = this.t().errors;
+    switch (error.reason) {
+      case 'unsupported':
+        return messages.unsupported;
+      case 'decode':
+        return messages.decode;
+      case 'too-large':
+        return messages.tooLarge(error.megapixels);
+    }
+  });
 
   protected readonly freeCrop = signal<KwCropArea | null>(null);
   protected readonly aspectCrop = signal<KwCropArea | null>(null);
@@ -63,13 +91,16 @@ export class ImageCropperPage {
     this.src.set(file);
   }
 
-  protected onLoadError(error: KwImageCropperError): void {
-    this.error.set(error.message);
+  protected onLoadError(error: KwImageCropperError, cropper: KwImageCropper): void {
+    this.error.set({
+      reason: error.reason,
+      megapixels: Math.round(cropper.maxPixels() / 1_000_000),
+    });
     this.setPreview(null);
   }
 
   protected describe(crop: KwCropArea | null): string {
-    return crop ? `x ${crop.x}, y ${crop.y}, ${crop.width} × ${crop.height} px` : 'Sem recorte';
+    return crop ? `x ${crop.x}, y ${crop.y}, ${crop.width} × ${crop.height} px` : this.t().noCrop;
   }
 
   protected async onProfileCrop(crop: KwCropArea | null, cropper: KwImageCropper): Promise<void> {
@@ -86,7 +117,7 @@ export class ImageCropperPage {
       });
       if (request === this.previewRequest) this.setPreview(URL.createObjectURL(blob));
     } catch (error) {
-      this.error.set(error instanceof Error ? error.message : String(error));
+      this.error.set({ message: error instanceof Error ? error.message : String(error) });
     }
   }
 

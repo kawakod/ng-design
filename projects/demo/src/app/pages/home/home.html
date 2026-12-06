@@ -73,15 +73,17 @@
   <app-site-header />
 
   <div class="hero__content">
-    <span class="eyebrow">// component library for Angular</span>
-    <h1 class="hero__title">Angular components, <span class="accent">ready to use.</span></h1>
+    <span class="eyebrow">{{ t().eyebrow }}</span>
+    <h1 class="hero__title">
+      {{ t().title }} <span class="accent">{{ t().titleAccent }}</span>
+    </h1>
 
     <app-terminal-card />
 
     <span class="hero__spacer" aria-hidden="true"></span>
 
     <a class="scroll-cue" routerLink="/" fragment="get-started">
-      Scroll to get started
+      {{ t().scrollCue }}
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -103,10 +105,10 @@
   <footer class="footer">
     <div class="footer__inner">
       <span class="footer__meta">{{ site.name }} · v{{ site.version }} · {{ site.license }}</span>
-      <nav class="footer__nav" aria-label="Footer">
-        <a [routerLink]="['/', firstComponent]">Components</a>
+      <nav class="footer__nav" [attr.aria-label]="t().footer">
+        <a [routerLink]="['/', firstComponent]">{{ t().components }}</a>
         <a [href]="site.npm">npm</a>
-        <a [href]="site.repository">Repository</a>
+        <a [href]="site.repository">{{ t().repository }}</a>
       </nav>
     </div>
   </footer>

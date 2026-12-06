@@ -1,0 +1,66 @@
+import { Translations } from '../../core/i18n/translations';
+
+const en = {
+  colors: 'Colors',
+  colorMessage: (color: string) => `${color}: a short message in this intent.`,
+  colorsHint:
+    'Color is never the only signal: put the intent in the text or the title ("Error: ...").',
+  iconTitle: 'Icon and title',
+  signInTitle: 'Could not sign in',
+  signInText: 'Incorrect email or password. Check your details and try again.',
+  ownSvgTitle: 'Own inline svg',
+  ownSvgText: 'The slot accepts a plain svg as well as kw-icon.',
+  optional: 'Optional slots',
+  contentOnly: 'Content only, no icon or title.',
+  iconOnly: 'Icon only, no title.',
+  titleOnly: 'Title only',
+  live: 'Live region',
+  assertive: 'Assertive (role alert), even though it is info.',
+  polite: 'Polite (role status), even though it is danger.',
+  off: 'Off (no role): a static note, not announced.',
+  showDynamic: 'Show dynamic alert',
+  hideDynamic: 'Hide dynamic alert',
+  inserted: 'Inserted by @if with live="assertive".',
+  liveHint:
+    'A polite alert inserted already filled by @if may not be announced by screen readers. Keep the kw-alert in the DOM and change its text, or use live="assertive".',
+  action: 'Action',
+  showAlert: 'Show alert',
+  headsUp: 'Heads up',
+  trialEnds: 'Your trial ends tomorrow.',
+  dismiss: 'Dismiss',
+  actionHint: 'The close button belongs to the consumer: the alert only offers the slot.',
+};
+
+export const ALERT_I18N: Translations<typeof en> = {
+  en,
+  'pt-BR': {
+    colors: 'Cores',
+    colorMessage: (color: string) => `${color}: uma mensagem curta com esta intenção.`,
+    colorsHint:
+      'A cor nunca é o único sinal: coloque a intenção no texto ou no título ("Erro: ...").',
+    iconTitle: 'Ícone e título',
+    signInTitle: 'Não foi possível entrar',
+    signInText: 'E-mail ou senha incorretos. Confira seus dados e tente de novo.',
+    ownSvgTitle: 'Svg inline próprio',
+    ownSvgText: 'O slot aceita um svg simples, além do kw-icon.',
+    optional: 'Slots opcionais',
+    contentOnly: 'Só conteúdo, sem ícone nem título.',
+    iconOnly: 'Só ícone, sem título.',
+    titleOnly: 'Só título',
+    live: 'Região live',
+    assertive: 'Assertive (role alert), mesmo sendo info.',
+    polite: 'Polite (role status), mesmo sendo danger.',
+    off: 'Off (sem role): uma nota estática, não anunciada.',
+    showDynamic: 'Mostrar alert dinâmico',
+    hideDynamic: 'Esconder alert dinâmico',
+    inserted: 'Inserido por @if com live="assertive".',
+    liveHint:
+      'Um alert polite inserido já preenchido por @if pode não ser anunciado pelos leitores de tela. Mantenha o kw-alert no DOM e troque o texto dele, ou use live="assertive".',
+    action: 'Ação',
+    showAlert: 'Mostrar alert',
+    headsUp: 'Atenção',
+    trialEnds: 'Seu período de teste termina amanhã.',
+    dismiss: 'Dispensar',
+    actionHint: 'O botão de fechar é do consumidor: o alert só oferece o slot.',
+  },
+};

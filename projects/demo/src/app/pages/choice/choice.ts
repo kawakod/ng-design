@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DOCUMENT,
   DestroyRef,
   inject,
@@ -16,6 +17,8 @@ import {
   KwRadio,
   provideKwIcons,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { CHOICE_I18N } from './choice.i18n';
 
 @Component({
   selector: 'app-choice-page',
@@ -32,15 +35,20 @@ import {
   ],
 })
 export class ChoicePage {
+  protected readonly t = inject(I18n).pick(CHOICE_I18N);
+
   private readonly document = inject(DOCUMENT);
 
   protected readonly dark = signal(false);
 
-  protected readonly plans = [
-    { value: 'free', title: 'Free', description: 'One project, community support.' },
-    { value: 'pro', title: 'Pro', description: 'Unlimited projects and email support.' },
-    { value: 'team', title: 'Team', description: 'Shared workspaces and roles.' },
-  ] as const;
+  protected readonly plans = computed(() => {
+    const t = this.t();
+    return [
+      { value: 'free', title: t.free, description: t.freeDescription },
+      { value: 'pro', title: t.pro, description: t.proDescription },
+      { value: 'team', title: t.team, description: t.teamDescription },
+    ] as const;
+  });
 
   protected readonly plan = new FormControl('pro', { nonNullable: true });
 
@@ -50,11 +58,14 @@ export class ChoicePage {
     inventory: new FormControl(false, { nonNullable: true }),
   });
 
-  protected readonly layouts = [
-    { value: 'grid', icon: 'grid', label: 'Grid' },
-    { value: 'list', icon: 'list', label: 'List' },
-    { value: 'columns', icon: 'columns', label: 'Columns' },
-  ] as const;
+  protected readonly layouts = computed(() => {
+    const t = this.t();
+    return [
+      { value: 'grid', icon: 'grid', label: t.grid },
+      { value: 'list', icon: 'list', label: t.list },
+      { value: 'columns', icon: 'columns', label: t.columns },
+    ] as const;
+  });
 
   protected readonly layout = new FormControl('grid', { nonNullable: true });
 

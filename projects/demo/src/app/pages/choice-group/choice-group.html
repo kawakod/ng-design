@@ -1,81 +1,80 @@
 <header class="header">
   <h1>KwChoiceGroup</h1>
   <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
-    Dark theme
+    {{ t().darkTheme }}
   </button>
 </header>
 
 <section aria-labelledby="reactive">
-  <h2 id="reactive">Radios with Reactive forms</h2>
+  <h2 id="reactive">{{ t().reactive }}</h2>
   <form class="form" [formGroup]="access" (ngSubmit)="saveAccess()" novalidate>
     <fieldset kw-choice-group>
-      <legend kw-legend>Role</legend>
+      <legend kw-legend>{{ t().role }}</legend>
       <label class="item">
         <input kw-radio type="radio" formControlName="role" value="admin" />
-        Administrator
+        {{ t().administrator }}
       </label>
       <label class="item">
         <input kw-radio type="radio" formControlName="role" value="editor" />
-        Editor
+        {{ t().editor }}
       </label>
       <label class="item">
         <input kw-radio type="radio" formControlName="role" value="viewer" />
-        Viewer
+        {{ t().viewer }}
       </label>
-      <span kw-hint>Sets what the user can do.</span>
+      <span kw-hint>{{ t().roleHint }}</span>
     </fieldset>
     <div class="actions">
-      <button kw-button type="submit">Save</button>
+      <button kw-button type="submit">{{ t().save }}</button>
       @if (accessSent()) {
-        <span class="hint" role="status">Saved.</span>
+        <span class="hint" role="status">{{ t().saved }}</span>
       }
     </div>
   </form>
   <p class="hint">
-    <code>Validators.required</code> marks the group with <code>aria-required</code> and the legend
-    with an asterisk. The message comes from <code>provideKwErrorMessages</code> and appears after
-    the group is touched or the form is submitted.
+    <code>Validators.required</code>{{ t().reactiveHint.marks }}<code>aria-required</code
+    >{{ t().reactiveHint.legend }}<code>provideKwErrorMessages</code>{{ t().reactiveHint.after }}
   </p>
 </section>
 
 <section aria-labelledby="signal">
-  <h2 id="signal">Radios with Signal Forms</h2>
+  <h2 id="signal">{{ t().signal }}</h2>
   <form class="form" [formRoot]="planForm">
     <fieldset kw-choice-group>
-      <legend kw-legend>Plan</legend>
+      <legend kw-legend>{{ t().plan }}</legend>
       <label class="item">
         <input kw-radio type="radio" value="free" [formField]="planForm.plan" />
-        Free
+        {{ t().free }}
       </label>
       <label class="item">
         <input kw-radio type="radio" value="pro" [formField]="planForm.plan" />
-        Pro
+        {{ t().pro }}
       </label>
       <label class="item">
         <input kw-radio type="radio" value="team" [formField]="planForm.plan" />
-        Team
+        {{ t().team }}
       </label>
-      <span kw-hint>You can change it later.</span>
+      <span kw-hint>{{ t().planHint }}</span>
     </fieldset>
     <div class="actions">
-      <button kw-button type="submit">Continue</button>
+      <button kw-button type="submit">{{ t().continue }}</button>
       @if (planSent()) {
-        <span class="hint" role="status">Sent.</span>
+        <span class="hint" role="status">{{ t().sent }}</span>
       }
     </div>
   </form>
   <p class="hint">
-    The message from <code>required(p.plan, &#123; message &#125;)</code> takes priority over the
-    provider.
+    {{ t().signalHint.before }}<code>required(p.plan, &#123; message &#125;)</code
+    >{{ t().signalHint.after }}
   </p>
 </section>
 
 <section aria-labelledby="cards">
-  <h2 id="cards">Choice cards</h2>
+  <h2 id="cards">{{ t().cards }}</h2>
   <fieldset kw-choice-group>
-    <legend kw-legend>Layout</legend>
+    <legend kw-legend>{{ t().layout }}</legend>
     <div class="tiles">
-      @for (option of layouts; track option.value) {
+      @for (option of layouts(); track option.value) {
         <label kw-choice hideControl>
           <input kw-radio type="radio" [formControl]="layout" [value]="option.value" />
           <span class="tile">
@@ -85,59 +84,59 @@
         </label>
       }
     </div>
-    <span kw-hint>Used on the dashboard.</span>
+    <span kw-hint>{{ t().layoutHint }}</span>
   </fieldset>
   <p class="hint">
-    The group finds the radios inside the cards. When it is invalid, the cards show the error
-    border.
+    {{ t().cardsHint }}
   </p>
 </section>
 
 <section aria-labelledby="checkboxes">
-  <h2 id="checkboxes">Checkboxes (at least one)</h2>
+  <h2 id="checkboxes">{{ t().checkboxes }}</h2>
   <form class="form" [formGroup]="modules" (ngSubmit)="saveModules()" novalidate>
     <fieldset kw-choice-group [valid]="modulesValid()">
-      <legend kw-legend>Modules</legend>
+      <legend kw-legend>{{ t().modules }}</legend>
       <label class="item">
         <input kw-checkbox type="checkbox" formControlName="reports" />
-        Reports
+        {{ t().reports }}
       </label>
       <label class="item">
         <input kw-checkbox type="checkbox" formControlName="billing" />
-        Billing
+        {{ t().billing }}
       </label>
       <label class="item">
         <input kw-checkbox type="checkbox" formControlName="inventory" />
-        Inventory
+        {{ t().inventory }}
       </label>
-      <span kw-hint>Pick at least one.</span>
-      <span kw-error>Choose at least one module.</span>
+      <span kw-hint>{{ t().modulesHint }}</span>
+      <span kw-error>{{ t().modulesError }}</span>
     </fieldset>
     <div class="actions">
-      <button kw-button type="submit">Activate</button>
+      <button kw-button type="submit">{{ t().activate }}</button>
       @if (modulesSent()) {
-        <span class="hint" role="status">Activated.</span>
+        <span class="hint" role="status">{{ t().activated }}</span>
       }
     </div>
   </form>
   <p class="hint">
-    The "at least one" rule belongs to the app's <code>FormGroup</code>. The group gets its state
-    through <code>[valid]</code> and shows the projected <code>kw-error</code>.
+    {{ t().checkboxesHint.before }}<code>FormGroup</code>{{ t().checkboxesHint.state
+    }}<code>[valid]</code>{{ t().checkboxesHint.shows }}<code>kw-error</code
+    >{{ t().checkboxesHint.after }}
   </p>
 </section>
 
 <section aria-labelledby="disabled">
-  <h2 id="disabled">Disabled</h2>
+  <h2 id="disabled">{{ t().disabled }}</h2>
   <fieldset kw-choice-group disabled>
-    <legend kw-legend>Region</legend>
+    <legend kw-legend>{{ t().region }}</legend>
     <label class="item">
       <input kw-radio type="radio" name="region" value="us" checked />
-      United States
+      {{ t().unitedStates }}
     </label>
     <label class="item">
       <input kw-radio type="radio" name="region" value="eu" />
-      Europe
+      {{ t().europe }}
     </label>
-    <span kw-hint>Set by your organization.</span>
+    <span kw-hint>{{ t().regionHint }}</span>
   </fieldset>
 </section>

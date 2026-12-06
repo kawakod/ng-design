@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { KwIcon, KwNavGroup, KwNavItem, KwTooltip, provideKwIcons } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { NAV_GROUP_I18N } from './nav-group.i18n';
 
 @Component({
   selector: 'app-nav-group-page',
@@ -19,12 +21,15 @@ import { KwIcon, KwNavGroup, KwNavItem, KwTooltip, provideKwIcons } from '@kawak
   ],
 })
 export class NavGroupPage {
+  protected readonly t = inject(I18n).pick(NAV_GROUP_I18N);
+
   protected readonly personalOpen = signal(true);
   protected readonly workOpen = signal(true);
-  protected readonly selected = signal('My tasks');
-  protected readonly railSelected = signal('Home');
+  /** Ids dos itens; o rótulo sai do idioma atual. */
+  protected readonly selected = signal<keyof (typeof NAV_GROUP_I18N)['en']['items']>('myTasks');
+  protected readonly railSelected = signal<keyof (typeof NAV_GROUP_I18N)['en']['items']>('home');
 
-  protected select(label: string): void {
-    this.selected.set(label);
+  protected select(id: keyof (typeof NAV_GROUP_I18N)['en']['items']): void {
+    this.selected.set(id);
   }
 }

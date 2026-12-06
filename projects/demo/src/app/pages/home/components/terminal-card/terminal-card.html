@@ -7,7 +7,7 @@
     <button
       class="terminal__copy"
       [appCopyButton]="installCommand"
-      [label]="'Copy command ' + installCommand"
+      [label]="t().copyCommand(installCommand)"
     ></button>
   </div>
 
@@ -16,7 +16,7 @@
       <pre
         class="cup"
         role="img"
-        aria-label="Coffee cup drawn in terminal characters, with the code symbol in the middle and steam rising"
+        [attr.aria-label]="t().cup"
       ><span class="cup__steam">{{ steam() }}</span><span class="cup__body">     .-------------.
      |             |--.
      |     <span class="cup__code">&lt;/&gt;</span>     |  |
@@ -30,25 +30,25 @@
         </div>
         <div class="facts__rule" aria-hidden="true">-------</div>
         <div>
-          <dt>package</dt>
+          <dt>{{ t().package }}</dt>
           <dd>{{ site.packageName }}</dd>
         </div>
         <div>
-          <dt>version</dt>
+          <dt>{{ t().version }}</dt>
           <dd>v{{ site.version }}</dd>
         </div>
         <div>
-          <dt>for</dt>
+          <dt>{{ t().for }}</dt>
           <dd>Angular {{ site.angular }}</dd>
         </div>
         <div>
-          <dt>status</dt>
-          <dd>ready to serve</dd>
+          <dt>{{ t().status }}</dt>
+          <dd>{{ t().ready }}</dd>
         </div>
       </dl>
     </div>
 
-    <span class="dim"># install ng-design in your Angular project</span>
+    <span class="dim">{{ t().comment }}</span>
     <code class="terminal__cmd">
       <span class="mint">kawakod</span>
       <span class="muted">~ $</span>

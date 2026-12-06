@@ -10,6 +10,8 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { KwButton, KwColor, KwRadio } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { RADIO_I18N } from './radio.i18n';
 
 @Component({
   selector: 'app-radio-page',
@@ -19,6 +21,8 @@ import { KwButton, KwColor, KwRadio } from '@kawakod/ng-design';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RadioPage {
+  protected readonly t = inject(I18n).pick(RADIO_I18N);
+
   private readonly document = inject(DOCUMENT);
 
   protected readonly dark = signal(false);
@@ -32,7 +36,7 @@ export class RadioPage {
     'info',
   ];
 
-  protected readonly sizes = ['Small', 'Medium', 'Large'] as const;
+  protected readonly sizes = ['sm', 'md', 'lg'] as const;
 
   // Reactive forms: os três radios compartilham o mesmo controle.
   protected readonly shipping = new FormControl('standard', { nonNullable: true });

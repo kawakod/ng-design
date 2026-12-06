@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   KwButton,
   KwColor,
@@ -9,6 +9,16 @@ import {
   KwMenuTrigger,
   provideKwIcons,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { MENU_I18N, MenuTexts } from './menu.i18n';
+
+/** Última ação escolhida: ids, traduzidos na exibição. */
+interface LastAction {
+  /** Id do item (`items` ou `countries`) ou valor de API, como uma cor. */
+  readonly item: string;
+  /** Id do prefixo (`scopes`) ou valor de API, como uma posição. */
+  readonly scope?: string;
+}
 
 @Component({
   selector: 'app-menu-page',
@@ -34,6 +44,10 @@ import {
   ],
 })
 export class MenuPage {
+  protected readonly t = inject(I18n).pick(MENU_I18N);
+
+  private readonly lang = inject(I18n).lang;
+
   protected readonly positions: KwMenuPosition[] = [
     'bottom-start',
     'bottom-end',
@@ -50,51 +64,56 @@ export class MenuPage {
     'info',
   ];
 
-  protected readonly sections = ['Overview', 'Activity', 'Settings'];
-  protected readonly sortOptions = ['Newest', 'Oldest', 'Name'];
-  protected readonly countries = [
-    'Argentina',
-    'Brazil',
-    'Canada',
-    'Chile',
-    'Colombia',
-    'Denmark',
-    'Egypt',
-    'Finland',
-    'France',
-    'Germany',
-    'Greece',
-    'Hungary',
-    'India',
-    'Italy',
-    'Japan',
-    'Kenya',
-    'Mexico',
-    'Netherlands',
-    'Norway',
-    'Peru',
-    'Portugal',
-    'Spain',
-    'Sweden',
-    'Uruguay',
+  protected readonly sections: (keyof MenuTexts['sections'])[] = [
+    'overview',
+    'activity',
+    'settings',
   ];
+  protected readonly sortOptions: (keyof MenuTexts['sortOptions'])[] = ['newest', 'oldest', 'name'];
 
-  protected readonly currentSection = signal('Overview');
-  protected readonly sort = signal('Newest');
-  protected readonly lastAction = signal('None yet');
+  /** Países em ordem alfabética no idioma atual, para a busca por letra seguir a lista. */
+  protected readonly countries = computed(() => {
+    const names = this.t().countries;
+    const lang = this.lang();
+    return (Object.keys(names) as (keyof MenuTexts['countries'])[])
+      .map((id) => ({ id, name: names[id] }))
+      .sort((a, b) => a.name.localeCompare(b.name, lang));
+  });
+
+  protected readonly currentSection = signal<keyof MenuTexts['sections']>('overview');
+  protected readonly sort = signal<keyof MenuTexts['sortOptions']>('newest');
+  protected readonly lastAction = signal<LastAction | null>(null);
   protected readonly disabledDemo = signal(true);
 
-  protected run(action: string): void {
-    this.lastAction.set(action);
+  protected readonly lastActionText = computed(() => {
+    const t = this.t();
+    const action = this.lastAction();
+    if (!action) {
+      return t.lastAction(t.noneYet);
+    }
+    const item =
+      MenuPage.lookup(t.items, action.item) ??
+      MenuPage.lookup(t.countries, action.item) ??
+      action.item;
+    const scope = action.scope && (MenuPage.lookup(t.scopes, action.scope) ?? action.scope);
+    return t.lastAction(scope ? `${scope}: ${item}` : item);
+  });
+
+  protected run(item: string, scope?: string): void {
+    this.lastAction.set({ item, scope });
   }
 
   /** A demo não navega: o link só marca a seção atual. */
-  protected selectSection(section: string, event: Event): void {
+  protected selectSection(section: keyof MenuTexts['sections'], event: Event): void {
     event.preventDefault();
     this.currentSection.set(section);
   }
 
   protected toggleDisabled(): void {
     this.disabledDemo.update((value) => !value);
+  }
+
+  private static lookup(texts: Readonly<Record<string, string>>, key: string): string | undefined {
+    return Object.hasOwn(texts, key) ? texts[key] : undefined;
   }
 }

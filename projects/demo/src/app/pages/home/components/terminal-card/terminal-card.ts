@@ -6,8 +6,10 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { I18n } from '../../../../core/i18n/i18n';
 import { SITE } from '../../../../core/site/site';
 import { CopyButton } from '../../../../shared/copy-button/copy-button';
+import { TERMINAL_CARD_I18N } from './terminal-card.i18n';
 
 /** Janela de terminal do hero: xícara em ASCII, dados do pacote e comando de instalação. */
 @Component({
@@ -31,6 +33,7 @@ export class TerminalCard {
 
   private static readonly STEAM_INTERVAL_MS = 420;
 
+  protected readonly t = inject(I18n).pick(TERMINAL_CARD_I18N);
   protected readonly site = SITE;
   protected readonly installCommand = `npm install ${SITE.packageName}`;
   protected readonly steam = signal(TerminalCard.STEAM_FRAMES[0]);

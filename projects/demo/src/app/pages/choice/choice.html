@@ -1,16 +1,16 @@
 <header class="header">
   <h1>KwChoice</h1>
   <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
-    Dark theme
+    {{ t().darkTheme }}
   </button>
 </header>
 
 <section aria-labelledby="radio-cards">
-  <h2 id="radio-cards">Radio cards</h2>
+  <h2 id="radio-cards">{{ t().radioCards }}</h2>
   <fieldset class="fieldset">
-    <legend>Plan</legend>
+    <legend>{{ t().plan }}</legend>
     <div class="cards">
-      @for (option of plans; track option.value) {
+      @for (option of plans(); track option.value) {
         <label kw-choice>
           <input kw-radio type="radio" [formControl]="plan" [value]="option.value" />
           <span class="text">
@@ -22,35 +22,34 @@
     </div>
   </fieldset>
   <p class="hint">
-    Value: {{ plan.value }}. The checked card gets a 2px border, so the selection does not depend on
-    color alone.
+    {{ t().planHint(plan.value) }}
   </p>
 </section>
 
 <section aria-labelledby="checkbox-cards">
-  <h2 id="checkbox-cards">Checkbox cards</h2>
+  <h2 id="checkbox-cards">{{ t().checkboxCards }}</h2>
   <fieldset class="fieldset" [formGroup]="modules">
-    <legend>Modules</legend>
+    <legend>{{ t().modules }}</legend>
     <div class="cards">
       <label kw-choice>
         <input kw-checkbox type="checkbox" formControlName="reports" />
         <span class="text">
-          <span class="title">Reports</span>
-          <span class="description">Dashboards and exports.</span>
+          <span class="title">{{ t().reports }}</span>
+          <span class="description">{{ t().reportsDescription }}</span>
         </span>
       </label>
       <label kw-choice>
         <input kw-checkbox type="checkbox" formControlName="billing" />
         <span class="text">
-          <span class="title">Billing</span>
-          <span class="description">Invoices and payments.</span>
+          <span class="title">{{ t().billing }}</span>
+          <span class="description">{{ t().billingDescription }}</span>
         </span>
       </label>
       <label kw-choice>
         <input kw-checkbox type="checkbox" formControlName="inventory" />
         <span class="text">
-          <span class="title">Inventory</span>
-          <span class="description">Stock and suppliers.</span>
+          <span class="title">{{ t().inventory }}</span>
+          <span class="description">{{ t().inventoryDescription }}</span>
         </span>
       </label>
     </div>
@@ -58,11 +57,11 @@
 </section>
 
 <section aria-labelledby="hidden-control">
-  <h2 id="hidden-control">Hidden control</h2>
+  <h2 id="hidden-control">{{ t().hiddenControl }}</h2>
   <fieldset class="fieldset">
-    <legend>Layout</legend>
+    <legend>{{ t().layout }}</legend>
     <div class="tiles">
-      @for (option of layouts; track option.value) {
+      @for (option of layouts(); track option.value) {
         <label kw-choice hideControl>
           <input kw-radio type="radio" [formControl]="layout" [value]="option.value" />
           <span class="tile">
@@ -74,15 +73,14 @@
     </div>
   </fieldset>
   <p class="hint">
-    The radio is visually hidden but still focusable: Tab reaches the group and the arrow keys move
-    between cards. The text stays in the text color; only the icon takes the intent color.
+    {{ t().hiddenControlHint }}
   </p>
 </section>
 
 <section aria-labelledby="colors">
-  <h2 id="colors">Colors</h2>
+  <h2 id="colors">{{ t().colors }}</h2>
   <fieldset class="fieldset">
-    <legend>Intent colors with a hidden control</legend>
+    <legend>{{ t().colorsLegend }}</legend>
     <div class="tiles">
       @for (color of colors; track color) {
         <label kw-choice hideControl [color]="color">
@@ -95,34 +93,33 @@
       }
     </div>
   </fieldset>
-  <p class="hint">Switch to the dark theme to check the contrast in both themes.</p>
+  <p class="hint">{{ t().colorsHint }}</p>
 </section>
 
 <section aria-labelledby="states">
-  <h2 id="states">States</h2>
+  <h2 id="states">{{ t().states }}</h2>
   <fieldset class="fieldset">
-    <legend>Disabled and invalid</legend>
+    <legend>{{ t().statesLegend }}</legend>
     <div class="cards">
       <label kw-choice>
         <input kw-radio type="radio" name="state-disabled" disabled />
-        Disabled
+        {{ t().disabled }}
       </label>
       <label kw-choice>
         <input kw-radio type="radio" name="state-disabled-checked" disabled checked />
-        Disabled and checked
+        {{ t().disabledChecked }}
       </label>
       <label kw-choice>
         <input kw-radio type="radio" name="state-invalid" [valid]="false" />
-        Invalid
+        {{ t().invalid }}
       </label>
       <label kw-choice hideControl>
         <input kw-radio type="radio" name="state-invalid-hidden" [valid]="false" />
-        Invalid, hidden control
+        {{ t().invalidHidden }}
       </label>
     </div>
   </fieldset>
   <p class="hint">
-    For legend, hint and automatic error messages on a group of cards, see
-    <code>kw-choice-group</code>.
+    {{ t().statesHint.before }}<code>kw-choice-group</code>{{ t().statesHint.after }}
   </p>
 </section>

@@ -1,31 +1,30 @@
 <h1>KwBreadcrumb</h1>
 
-<p class="status" role="status">Current level: {{ level() }}</p>
+<p class="status" role="status">{{ t().currentLevel(level()) }}</p>
 
 <section aria-labelledby="basic">
-  <h2 id="basic">Basic</h2>
-  <kw-breadcrumb [segments]="basic" />
+  <h2 id="basic">{{ t().basic }}</h2>
+  <kw-breadcrumb [label]="t().path" [collapsedLabel]="t().showHidden" [segments]="basic()" />
   <p class="hint">
-    Links are router links with a real <code>href</code>: open them in a new tab or middle-click.
-    The last segment is the current page (<code>aria-current="page"</code>).
+    {{ t().basicHintStart }}<code>href</code>{{ t().basicHintMiddle
+    }}<code>aria-current="page"</code>{{ t().basicHintEnd }}
   </p>
 </section>
 
 <section aria-labelledby="menu">
-  <h2 id="menu">Sibling menu</h2>
-  <kw-breadcrumb label="Sprint path" [segments]="withMenu()" />
-  <p class="hint">
-    A segment with <code>menu</code> opens its siblings; the current one is marked as the page.
-  </p>
+  <h2 id="menu">{{ t().menu }}</h2>
+  <kw-breadcrumb
+    [label]="t().sprintPath"
+    [collapsedLabel]="t().showHidden"
+    [segments]="withMenu()"
+  />
+  <p class="hint">{{ t().menuHintStart }}<code>menu</code>{{ t().menuHintEnd }}</p>
 </section>
 
 <section aria-labelledby="collapsed">
-  <h2 id="collapsed">Collapsed</h2>
+  <h2 id="collapsed">{{ t().collapsed }}</h2>
   <div class="resizable">
-    <kw-breadcrumb label="Task path" collapsedLabel="Show hidden segments" [segments]="long" />
+    <kw-breadcrumb [label]="t().taskPath" [collapsedLabel]="t().showHidden" [segments]="long()" />
   </div>
-  <p class="hint">
-    Drag the corner to resize. Below 30rem, the middle segments move into the "…" menu, including
-    the one without a route, which is listed as unavailable.
-  </p>
+  <p class="hint">{{ t().collapsedHint }}</p>
 </section>

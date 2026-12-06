@@ -1,20 +1,20 @@
 <div class="inner">
   <div class="about">
-    <span class="eyebrow">// what it is</span>
+    <span class="eyebrow">{{ t().aboutEyebrow }}</span>
     <p class="about__text">
-      <strong>ng-design</strong> is a UI component library for Angular, built to
-      <span class="accent">standardize</span>, <span class="accent">simplify</span> and
-      <span class="accent">speed up</span> the way you build screens.
+      {{ t().about.before }} <strong>ng-design</strong> {{ t().about.middle }}
+      <span class="accent">{{ t().about.standardize }}</span>,
+      <span class="accent">{{ t().about.simplify }}</span> {{ t().about.and }}
+      <span class="accent">{{ t().about.speedUp }}</span> {{ t().about.after }}
     </p>
     <p class="about__sub">
-      You build consistent interfaces with less code, and the whole team speaks the same visual
-      language.
+      {{ t().aboutSub }}
     </p>
   </div>
 
   <div class="head">
-    <span class="eyebrow">// next step</span>
-    <h2>Where do you want to start?</h2>
+    <span class="eyebrow">{{ t().nextEyebrow }}</span>
+    <h2>{{ t().nextTitle }}</h2>
   </div>
 
   <div class="cards">
@@ -33,10 +33,8 @@
         </svg>
       </span>
       <span class="card__text">
-        <span class="card__title">Installation guide</span>
-        <span class="card__desc"
-          >From npm install to your first component, on the package page.</span
-        >
+        <span class="card__title">{{ t().install.title }}</span>
+        <span class="card__desc">{{ t().install.description }}</span>
       </span>
       <svg
         class="card__arrow"
@@ -70,8 +68,8 @@
         </svg>
       </span>
       <span class="card__text">
-        <span class="card__title">Component catalog</span>
-        <span class="card__desc">Every component, with examples and code.</span>
+        <span class="card__title">{{ t().catalog.title }}</span>
+        <span class="card__desc">{{ t().catalog.description }}</span>
       </span>
       <svg
         class="card__arrow"

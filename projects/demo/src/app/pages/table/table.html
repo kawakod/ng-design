@@ -1,17 +1,19 @@
 <h1>KwTable</h1>
 
 <section aria-labelledby="basic">
-  <h2 id="basic">Basic</h2>
+  <h2 id="basic">{{ t().basic }}</h2>
   <kw-table-container>
     <table kw-table>
       <caption>
-        Companies
+        {{
+          t().companies
+        }}
       </caption>
       <thead>
         <tr>
-          <th scope="col">Company</th>
-          <th scope="col">City</th>
-          <th scope="col">Users</th>
+          <th scope="col">{{ t().company }}</th>
+          <th scope="col">{{ t().city }}</th>
+          <th scope="col">{{ t().users }}</th>
         </tr>
       </thead>
       <tbody>
@@ -28,17 +30,19 @@
 </section>
 
 <section aria-labelledby="actions">
-  <h2 id="actions">Actions</h2>
+  <h2 id="actions">{{ t().actions }}</h2>
   <kw-table-container>
     <table kw-table>
       <caption>
-        Companies with actions
+        {{
+          t().companiesWithActions
+        }}
       </caption>
       <thead>
         <tr>
-          <th scope="col">Company</th>
-          <th scope="col">Tax ID</th>
-          <th scope="col" kw-cell-align="end">Actions</th>
+          <th scope="col">{{ t().company }}</th>
+          <th scope="col">{{ t().taxId }}</th>
+          <th scope="col" kw-cell-align="end">{{ t().actions }}</th>
         </tr>
       </thead>
       <tbody>
@@ -51,9 +55,9 @@
                 kw-button
                 variant="ghost"
                 type="button"
-                [attr.aria-label]="'Edit ' + company.name"
+                [attr.aria-label]="t().editCompany(company.name)"
               >
-                Edit
+                {{ t().edit }}
               </button>
             </td>
           </tr>
@@ -64,17 +68,19 @@
 </section>
 
 <section aria-labelledby="footer">
-  <h2 id="footer">Footer</h2>
+  <h2 id="footer">{{ t().footer }}</h2>
   <kw-table-container>
     <table kw-table>
       <caption>
-        Companies with footer
+        {{
+          t().companiesWithFooter
+        }}
       </caption>
       <thead>
         <tr>
-          <th scope="col">Company</th>
-          <th scope="col">City</th>
-          <th scope="col">Users</th>
+          <th scope="col">{{ t().company }}</th>
+          <th scope="col">{{ t().city }}</th>
+          <th scope="col">{{ t().users }}</th>
         </tr>
       </thead>
       <tbody>
@@ -87,22 +93,24 @@
         }
       </tbody>
     </table>
-    <div kw-table-footer>3 companies</div>
+    <div kw-table-footer>{{ t().companyCount(companies.length) }}</div>
   </kw-table-container>
 </section>
 
 <section aria-labelledby="dense">
-  <h2 id="dense">Dense</h2>
+  <h2 id="dense">{{ t().dense }}</h2>
   <kw-table-container>
     <table kw-table dense>
       <caption>
-        Companies, dense
+        {{
+          t().companiesDense
+        }}
       </caption>
       <thead>
         <tr>
-          <th scope="col">Company</th>
-          <th scope="col">City</th>
-          <th scope="col">Users</th>
+          <th scope="col">{{ t().company }}</th>
+          <th scope="col">{{ t().city }}</th>
+          <th scope="col">{{ t().users }}</th>
         </tr>
       </thead>
       <tbody>
@@ -119,24 +127,23 @@
 </section>
 
 <section aria-labelledby="scroll">
-  <h2 id="scroll">Horizontal scroll</h2>
-  <p class="hint">
-    When the table overflows, the scroll area is focusable with Tab, named after the caption, and
-    the arrow keys scroll it.
-  </p>
+  <h2 id="scroll">{{ t().scroll }}</h2>
+  <p class="hint">{{ t().scrollHint }}</p>
   <div class="narrow">
     <kw-table-container>
       <table kw-table>
         <caption>
-          Companies with tax ID
+          {{
+            t().companiesWithTaxId
+          }}
         </caption>
         <thead>
           <tr>
-            <th scope="col">Company</th>
-            <th scope="col">Tax ID</th>
-            <th scope="col">City</th>
-            <th scope="col">Users</th>
-            <th scope="col" kw-cell-align="end">Actions</th>
+            <th scope="col">{{ t().company }}</th>
+            <th scope="col">{{ t().taxId }}</th>
+            <th scope="col">{{ t().city }}</th>
+            <th scope="col">{{ t().users }}</th>
+            <th scope="col" kw-cell-align="end">{{ t().actions }}</th>
           </tr>
         </thead>
         <tbody>
@@ -151,9 +158,9 @@
                   kw-button
                   variant="ghost"
                   type="button"
-                  [attr.aria-label]="'Edit ' + company.name"
+                  [attr.aria-label]="t().editCompany(company.name)"
                 >
-                  Edit
+                  {{ t().edit }}
                 </button>
               </td>
             </tr>
@@ -165,16 +172,16 @@
 </section>
 
 <section aria-labelledby="no-caption">
-  <h2 id="no-caption">No visible caption</h2>
-  <p class="hint">The table's aria-label is copied to the scroll area when it overflows.</p>
+  <h2 id="no-caption">{{ t().noCaption }}</h2>
+  <p class="hint">{{ t().noCaptionHint }}</p>
   <div class="narrow">
     <kw-table-container>
-      <table kw-table aria-label="Companies by city">
+      <table kw-table [attr.aria-label]="t().companiesByCity">
         <thead>
           <tr>
-            <th scope="col">Company</th>
-            <th scope="col">City</th>
-            <th scope="col">Tax ID</th>
+            <th scope="col">{{ t().company }}</th>
+            <th scope="col">{{ t().city }}</th>
+            <th scope="col">{{ t().taxId }}</th>
           </tr>
         </thead>
         <tbody>
@@ -192,20 +199,22 @@
 </section>
 
 <section aria-labelledby="fit">
-  <h2 id="fit">Fit on small screens</h2>
+  <h2 id="fit">{{ t().fit }}</h2>
   <p class="hint">
-    With <code>--kw-table-min-width: 0</code> a narrow table shrinks instead of scrolling.
+    {{ t().fitHintBefore }}<code>--kw-table-min-width: 0</code>{{ t().fitHintAfter }}
   </p>
   <div class="narrow">
     <kw-table-container style="--kw-table-min-width: 0">
       <table kw-table>
         <caption>
-          Companies and users
+          {{
+            t().companiesAndUsers
+          }}
         </caption>
         <thead>
           <tr>
-            <th scope="col">Company</th>
-            <th scope="col" kw-cell-align="end">Users</th>
+            <th scope="col">{{ t().company }}</th>
+            <th scope="col" kw-cell-align="end">{{ t().users }}</th>
           </tr>
         </thead>
         <tbody>
@@ -222,26 +231,26 @@
 </section>
 
 <section aria-labelledby="search-sort">
-  <h2 id="search-sort">Search and sort</h2>
+  <h2 id="search-sort">{{ t().searchSort }}</h2>
   <p class="hint">
-    The library only emits: <code>(search)</code> sends the trimmed term after a short debounce
-    (Enter sends it right away, Esc clears it) and <code>(sortChange)</code> sends the active column
-    and direction (click cycles ascending, descending and unsorted). Here the page filters and sorts
-    a local array with <code>kwSortRows</code>; the same events can call an API instead.
+    {{ t().searchSortHint1 }}<code>(search)</code>{{ t().searchSortHint2 }}<code>(sortChange)</code
+    >{{ t().searchSortHint3 }}<code>kwSortRows</code>{{ t().searchSortHint4 }}
   </p>
-  <kw-table-container searchable searchLabel="Search companies" (search)="term.set($event)">
+  <kw-table-container searchable [searchLabel]="t().searchCompanies" (search)="term.set($event)">
     <div kw-table-toolbar>
-      <button kw-button variant="outline" type="button">Export</button>
+      <button kw-button variant="outline" type="button">{{ t().export }}</button>
     </div>
     <table kw-table [(sort)]="sort">
       <caption>
-        Company directory
+        {{
+          t().companyDirectory
+        }}
       </caption>
       <thead>
         <tr>
-          <th scope="col" kwSortHeader="name">Company</th>
-          <th scope="col" kwSortHeader="city">City</th>
-          <th scope="col" kwSortHeader="users" kw-cell-align="end">Users</th>
+          <th scope="col" kwSortHeader="name">{{ t().company }}</th>
+          <th scope="col" kwSortHeader="city">{{ t().city }}</th>
+          <th scope="col" kwSortHeader="users" kw-cell-align="end">{{ t().users }}</th>
         </tr>
       </thead>
       <tbody>
@@ -254,12 +263,12 @@
         } @empty {
           <tr>
             <td colspan="3" kw-cell-muted>
-              No companies match “{{ term() }}”. Try a company name or a city.
+              {{ t().noMatch(term()) }}
             </td>
           </tr>
         }
       </tbody>
     </table>
-    <div kw-table-footer role="status">Showing {{ rows().length }} of {{ total }} companies</div>
+    <div kw-table-footer role="status">{{ t().showing(rows().length, total) }}</div>
   </kw-table-container>
 </section>

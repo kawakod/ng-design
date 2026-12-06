@@ -1,0 +1,58 @@
+import { Translations } from '../../core/i18n/translations';
+
+const en = {
+  darkTheme: 'Dark theme',
+  default: 'Default',
+  notes: 'Notes',
+  notesPlaceholder: 'Write something',
+  notesHint: 'Three lines tall, resizable vertically.',
+  counter: 'Character counter',
+  bio: 'Bio',
+  bioHint: 'Tell us about yourself.',
+  counterHint: 'Signal Forms with ',
+  reactive: 'Reactive forms',
+  message: 'Message',
+  messageHint: 'At least 10 characters.',
+  reactiveHint: {
+    and: ' and ',
+    messages: ', with messages from ',
+    after: '.',
+  },
+  states: 'States',
+  disabled: 'Disabled',
+  disabledValue: 'Cannot change',
+  readonly: 'Readonly',
+  readonlyValue: 'Read only',
+  invalid: 'Invalid',
+  invalidError: 'This text is not accepted.',
+};
+
+export const TEXTAREA_I18N: Translations<typeof en> = {
+  en,
+  'pt-BR': {
+    darkTheme: 'Tema escuro',
+    default: 'Padrão',
+    notes: 'Observações',
+    notesPlaceholder: 'Escreva algo',
+    notesHint: 'Três linhas de altura, redimensionável na vertical.',
+    counter: 'Contador de caracteres',
+    bio: 'Bio',
+    bioHint: 'Conte um pouco sobre você.',
+    counterHint: 'Signal Forms com ',
+    reactive: 'Reactive forms',
+    message: 'Mensagem',
+    messageHint: 'No mínimo 10 caracteres.',
+    reactiveHint: {
+      and: ' e ',
+      messages: ', com mensagens do ',
+      after: '.',
+    },
+    states: 'Estados',
+    disabled: 'Desabilitado',
+    disabledValue: 'Não pode ser alterado',
+    readonly: 'Somente leitura',
+    readonlyValue: 'Só para leitura',
+    invalid: 'Inválido',
+    invalidError: 'Este texto não é aceito.',
+  },
+};

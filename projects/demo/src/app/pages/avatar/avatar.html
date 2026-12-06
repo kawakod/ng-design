@@ -1,7 +1,7 @@
 <h1>KwAvatar</h1>
 
 <section aria-labelledby="sizes">
-  <h2 id="sizes">Sizes</h2>
+  <h2 id="sizes">{{ t().sizes }}</h2>
   <div class="row">
     @for (size of sizes; track size) {
       <kw-avatar name="Maria da Silva" [size]="size" />
@@ -10,20 +10,18 @@
 </section>
 
 <section aria-labelledby="initials">
-  <h2 id="initials">Initials</h2>
+  <h2 id="initials">{{ t().initials }}</h2>
   <div class="row">
     <kw-avatar name="Maria da Silva" />
     <kw-avatar name="Ana" />
     <kw-avatar name="John Michael Lee" />
     <kw-avatar name="Ana Rocha" initials="AR" />
   </div>
-  <p class="hint">
-    Automatic initials use the first letter of the first and the last word; initials always wins.
-  </p>
+  <p class="hint">{{ t().initialsHint }}</p>
 </section>
 
 <section aria-labelledby="photo">
-  <h2 id="photo">Photo</h2>
+  <h2 id="photo">{{ t().photo }}</h2>
   <div class="row">
     <kw-avatar name="Maria da Silva" [src]="photo" />
     <kw-avatar name="Maria da Silva" [src]="photo" size="lg" />
@@ -31,28 +29,26 @@
 </section>
 
 <section aria-labelledby="broken">
-  <h2 id="broken">Broken image</h2>
+  <h2 id="broken">{{ t().broken }}</h2>
   <div class="row">
     <kw-avatar name="Maria da Silva" [src]="brokenPhoto" />
   </div>
-  <p class="hint">Falls back to the initials, also on the prerendered page.</p>
+  <p class="hint">{{ t().brokenHint }}</p>
 </section>
 
 <section aria-labelledby="decorative">
-  <h2 id="decorative">Decorative</h2>
+  <h2 id="decorative">{{ t().decorative }}</h2>
   <div class="row">
     <kw-avatar name="Ana Souza" decorative />
     <span>Ana Souza</span>
   </div>
-  <p class="hint">
-    Next to the written name, decorative avoids the screen reader saying the name twice.
-  </p>
+  <p class="hint">{{ t().decorativeHint }}</p>
 </section>
 
 <section aria-labelledby="badge">
-  <h2 id="badge">With badge</h2>
+  <h2 id="badge">{{ t().badge }}</h2>
   <div class="row">
-    <kw-avatar name="Ana Souza" [kwBadge]="3" kwBadgeLabel="3 unread notifications" />
+    <kw-avatar name="Ana Souza" [kwBadge]="3" [kwBadgeLabel]="t().unread(3)" />
   </div>
-  <p class="hint">The avatar does not clip its content, so the badge shows whole.</p>
+  <p class="hint">{{ t().badgeHint }}</p>
 </section>

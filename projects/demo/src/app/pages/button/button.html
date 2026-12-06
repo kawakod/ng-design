@@ -1,7 +1,7 @@
 <h1>KwButton</h1>
 
 <section aria-labelledby="usage">
-  <h2 id="usage">Usage</h2>
+  <h2 id="usage">{{ t().usage }}</h2>
   <div class="code">
     <app-code-block label="TS" [code]="usageTs" />
     <app-code-block label="HTML" [code]="usageHtml" />
@@ -9,7 +9,7 @@
 </section>
 
 <section aria-labelledby="colors">
-  <h2 id="colors">Colors</h2>
+  <h2 id="colors">{{ t().colors }}</h2>
   <div class="row">
     @for (color of colors; track color) {
       <button kw-button [color]="color">{{ color }}</button>
@@ -18,7 +18,7 @@
 </section>
 
 <section aria-labelledby="variants">
-  <h2 id="variants">Variants</h2>
+  <h2 id="variants">{{ t().variants }}</h2>
   <div class="matrix">
     @for (variant of variants; track variant) {
       <div class="row">
@@ -31,7 +31,7 @@
 </section>
 
 <section aria-labelledby="icons">
-  <h2 id="icons">Icons</h2>
+  <h2 id="icons">{{ t().icons }}</h2>
   <div class="row">
     <button kw-button>
       <!-- Own inline <svg>: the slot accepts it as well as <kw-icon>. -->
@@ -48,38 +48,38 @@
       >
         <path d="M12 5v14M5 12h14" />
       </svg>
-      Add
+      {{ t().add }}
     </button>
     <button kw-button variant="outline">
-      Next
+      {{ t().next }}
       <kw-icon kw-icon-end name="arrow-right" />
     </button>
     <button kw-button variant="outline">
       <kw-icon kw-icon-start name="plus" />
-      Add
+      {{ t().add }}
     </button>
   </div>
 </section>
 
 <section aria-labelledby="sizes">
-  <h2 id="sizes">Sizes</h2>
+  <h2 id="sizes">{{ t().sizes }}</h2>
   <div class="row">
     @for (size of sizes; track size) {
-      <button kw-button [size]="size">Size {{ size }}</button>
+      <button kw-button [size]="size">{{ t().size(size) }}</button>
     }
   </div>
 </section>
 
 <section aria-labelledby="icon-only">
-  <h2 id="icon-only">Icon only</h2>
+  <h2 id="icon-only">{{ t().iconOnly }}</h2>
   <div class="row">
     @for (size of sizes; track size) {
-      <button kw-button iconOnly [size]="size" [attr.aria-label]="'Search, size ' + size">
+      <button kw-button iconOnly [size]="size" [attr.aria-label]="t().searchSize(size)">
         <kw-icon name="search" />
       </button>
     }
   </div>
-  <p class="hint">sm 32px, md 40px and lg 48px squares; the icon is 16, 20 and 24px.</p>
+  <p class="hint">{{ t().iconOnlySizes }}</p>
   <div class="matrix">
     @for (variant of variants; track variant) {
       <div class="row">
@@ -89,7 +89,7 @@
             iconOnly
             [variant]="variant"
             [color]="color"
-            [attr.aria-label]="'Add, ' + variant + ' ' + color"
+            [attr.aria-label]="t().addVariant(variant, color)"
           >
             <kw-icon name="plus" />
           </button>
@@ -98,13 +98,13 @@
     }
   </div>
   <div class="row">
-    <button kw-button iconOnly rounded variant="outline" aria-label="Add item, rounded">
+    <button kw-button iconOnly rounded variant="outline" [attr.aria-label]="t().addRounded">
       <kw-icon name="plus" />
     </button>
     <button kw-button iconOnly variant="ghost" color="secondary">
-      <kw-icon name="trash" label="Delete" />
+      <kw-icon name="trash" [label]="t().delete" />
     </button>
-    <button kw-button iconOnly variant="outline" aria-label="Delete, own svg">
+    <button kw-button iconOnly variant="outline" [attr.aria-label]="t().deleteOwnSvg">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -120,7 +120,7 @@
     <button
       kw-button
       iconOnly
-      aria-label="Saving"
+      [attr.aria-label]="t().saving"
       [loading]="loadingDemo()"
       (click)="toggleLoading()"
     >
@@ -131,78 +131,74 @@
       iconOnly
       variant="outline"
       href="https://angular.dev"
-      aria-label="Open angular.dev"
+      [attr.aria-label]="t().openAngular"
     >
       <kw-icon name="arrow-right" />
     </a>
-    <button kw-button iconOnly disabled aria-label="Delete, disabled">
+    <button kw-button iconOnly disabled [attr.aria-label]="t().deleteDisabled">
       <kw-icon name="trash" />
     </button>
   </div>
-  <p class="hint">
-    The name comes from aria-label on the button or label on the kw-icon. Without either, the
-    console warns in dev mode.
-  </p>
+  <p class="hint">{{ t().iconOnlyName }}</p>
 </section>
 
 <section aria-labelledby="loading">
-  <h2 id="loading">Loading</h2>
+  <h2 id="loading">{{ t().loading }}</h2>
   <div class="row">
-    <button kw-button loading>Saving</button>
-    <button kw-button loading loadingText="Saving...">Save</button>
+    <button kw-button loading>{{ t().saving }}</button>
+    <button kw-button loading [loadingText]="t().savingText">{{ t().save }}</button>
     <button kw-button variant="outline" [loading]="loadingDemo()" (click)="toggleLoading()">
-      Click to load
+      {{ t().clickToLoad }}
     </button>
   </div>
-  <p class="hint">
-    The last button turns on its own loading state for 1.5 s. It keeps its width and ignores clicks
-    while loading.
-  </p>
+  <p class="hint">{{ t().loadingHint }}</p>
 </section>
 
 <section aria-labelledby="disabled">
-  <h2 id="disabled">Disabled</h2>
+  <h2 id="disabled">{{ t().disabled }}</h2>
   <button
     kw-button
     variant="outline"
     [attr.aria-pressed]="disabledDemo()"
     (click)="toggleDisabled()"
   >
-    Toggle disabled
+    {{ t().toggleDisabled }}
   </button>
   <div class="cases">
     <div class="case">
-      <button kw-button [disabled]="disabledDemo()">Native</button>
-      <p class="hint">Native disabled: skipped by Tab, no clicks.</p>
+      <button kw-button [disabled]="disabledDemo()">{{ t().native }}</button>
+      <p class="hint">{{ t().nativeHint }}</p>
     </div>
     <div class="case">
-      <button kw-button disabledInteractive [disabled]="disabledDemo()">Interactive</button>
-      <p class="hint">Focusable with aria-disabled; Enter and Space do nothing.</p>
+      <button kw-button disabledInteractive [disabled]="disabledDemo()">
+        {{ t().interactive }}
+      </button>
+      <p class="hint">{{ t().interactiveHint }}</p>
     </div>
     <div class="case">
-      <a kw-button href="#disabled" [disabled]="disabledDemo()">Link</a>
-      <p class="hint">Link blocked while disabled: focusable, does not navigate.</p>
+      <a kw-button href="#disabled" [disabled]="disabledDemo()">{{ t().link }}</a>
+      <p class="hint">{{ t().linkHint }}</p>
     </div>
     <div class="case">
-      <button kw-button disabled>Always disabled</button>
-      <p class="hint">Static disabled attribute, independent of the toggle.</p>
+      <button kw-button disabled>{{ t().alwaysDisabled }}</button>
+      <p class="hint">{{ t().alwaysDisabledHint }}</p>
     </div>
   </div>
 </section>
 
 <section aria-labelledby="link">
-  <h2 id="link">Link</h2>
+  <h2 id="link">{{ t().link }}</h2>
   <div class="row">
-    <a kw-button href="https://angular.dev">Solid link</a>
-    <a kw-button variant="outline" href="https://angular.dev">Outline link</a>
-    <a kw-button variant="ghost" href="https://angular.dev">Ghost link</a>
+    <a kw-button href="https://angular.dev">{{ t().solidLink }}</a>
+    <a kw-button variant="outline" href="https://angular.dev">{{ t().outlineLink }}</a>
+    <a kw-button variant="ghost" href="https://angular.dev">{{ t().ghostLink }}</a>
   </div>
 </section>
 
 <section aria-labelledby="custom-fill">
-  <h2 id="custom-fill">Custom fill</h2>
+  <h2 id="custom-fill">{{ t().customFill }}</h2>
   <div class="row">
-    <button kw-button>Default primary</button>
+    <button kw-button>{{ t().defaultPrimary }}</button>
     <button
       kw-button
       style="
@@ -213,7 +209,7 @@
         );
       "
     >
-      Gradient fill
+      {{ t().gradientFill }}
     </button>
   </div>
 </section>

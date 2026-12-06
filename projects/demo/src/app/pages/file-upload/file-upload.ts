@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   KwButton,
   KwFileRejection,
@@ -7,6 +7,8 @@ import {
   KwFileValidator,
   provideKwIcons,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { FILE_UPLOAD_I18N } from './file-upload.i18n';
 
 @Component({
   selector: 'app-file-upload-page',
@@ -24,6 +26,8 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileUploadPage {
+  protected readonly t = inject(I18n).pick(FILE_UPLOAD_I18N);
+
   private static readonly PHOTO_MAX_SIZE = 5 * 1024 * 1024;
   private static readonly DOCUMENT_MAX_SIZE = 10 * 1024 * 1024;
 
@@ -36,7 +40,19 @@ export class FileUploadPage {
   protected readonly documentMaxSize = FileUploadPage.DOCUMENT_MAX_SIZE;
   protected readonly documents = signal<readonly File[]>([]);
   protected readonly documentsRejected = signal<readonly KwFileRejection[]>([]);
-  protected readonly revalidation = signal('');
+  /** Resultado da revalidação guardado como dado; o texto sai de `t()` e acompanha o idioma. */
+  protected readonly revalidation = signal<
+    | { readonly kind: 'empty' }
+    | { readonly kind: 'valid' | 'invalid'; readonly count: number }
+    | null
+  >(null);
+  protected readonly revalidationText = computed(() => {
+    const result = this.revalidation();
+    const t = this.t();
+    if (!result) return '';
+    if (result.kind === 'empty') return t.noFiles;
+    return result.kind === 'valid' ? t.stillValid(result.count) : t.noLongerValid(result.count);
+  });
 
   protected readonly disabledTypes: readonly KwFileType[] = ['pdf'];
 
@@ -44,20 +60,16 @@ export class FileUploadPage {
   protected async revalidate(): Promise<void> {
     const files = this.documents();
     if (files.length === 0) {
-      this.revalidation.set('Nenhum arquivo para enviar.');
+      this.revalidation.set({ kind: 'empty' });
       return;
     }
 
     const results = await Promise.all(
-      files.map((file) =>
-        KwFileValidator.validate(file, this.documentTypes, this.documentMaxSize),
-      ),
+      files.map((file) => KwFileValidator.validate(file, this.documentTypes, this.documentMaxSize)),
     );
     const invalid = results.filter((reason) => reason !== null).length;
     this.revalidation.set(
-      invalid === 0
-        ? `${files.length} arquivo(s) continuam válidos e podem ser enviados.`
-        : `${invalid} arquivo(s) deixaram de ser válidos.`,
+      invalid === 0 ? { kind: 'valid', count: files.length } : { kind: 'invalid', count: invalid },
     );
   }
 }

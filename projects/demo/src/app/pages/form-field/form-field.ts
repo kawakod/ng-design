@@ -27,6 +27,8 @@ import {
   KwLabel,
   provideKwErrorMessages,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { FORM_FIELD_I18N } from './form-field.i18n';
 
 @Component({
   selector: 'app-form-field-page',
@@ -55,6 +57,8 @@ import {
   ],
 })
 export class FormFieldPage {
+  protected readonly t = inject(I18n).pick(FORM_FIELD_I18N);
+
   private readonly document = inject(DOCUMENT);
 
   protected readonly dark = signal(false);
@@ -65,10 +69,11 @@ export class FormFieldPage {
   protected readonly signupForm = form(
     this.signupModel,
     (p) => {
-      required(p.name, { message: 'Enter your name.' });
+      // Mensagem como função: é lida na hora de exibir e acompanha o idioma.
+      required(p.name, { message: () => this.t().enterName });
       maxLength(p.name, 40);
-      required(p.email, { message: 'Enter your email.' });
-      email(p.email, { message: 'This email does not look right.' });
+      required(p.email, { message: () => this.t().enterEmail });
+      email(p.email, { message: () => this.t().invalidEmail });
     },
     {
       submission: {

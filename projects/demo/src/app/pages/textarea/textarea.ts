@@ -17,6 +17,8 @@ import {
   KwTextarea,
   provideKwErrorMessages,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { TEXTAREA_I18N } from './textarea.i18n';
 
 @Component({
   selector: 'app-textarea-page',
@@ -42,6 +44,8 @@ import {
   ],
 })
 export class TextareaPage {
+  protected readonly t = inject(I18n).pick(TEXTAREA_I18N);
+
   private readonly document = inject(DOCUMENT);
 
   protected readonly dark = signal(false);

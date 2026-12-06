@@ -18,6 +18,8 @@ import {
   KwLabel,
   provideKwErrorMessages,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { CHECKBOX_I18N } from './checkbox.i18n';
 
 @Component({
   selector: 'app-checkbox-page',
@@ -42,6 +44,8 @@ import {
   ],
 })
 export class CheckboxPage {
+  protected readonly t = inject(I18n).pick(CHECKBOX_I18N);
+
   private readonly document = inject(DOCUMENT);
 
   protected readonly dark = signal(false);
@@ -75,7 +79,7 @@ export class CheckboxPage {
   protected readonly consentForm = form(
     this.consentModel,
     (p) => {
-      required(p.terms, { message: 'Confirm that you read the policy.' });
+      required(p.terms, { message: () => this.t().policyRequired });
     },
     {
       submission: {

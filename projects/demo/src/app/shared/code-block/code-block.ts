@@ -8,6 +8,8 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n';
+import { CODE_BLOCK_I18N } from './code-block.i18n';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -33,20 +35,22 @@ export class CodeBlock {
   /** Mostra `$ ` antes do código, como num terminal. O `$` não é copiado. */
   readonly prompt = input(false, { transform: booleanAttribute });
 
+  protected readonly t = inject(I18n).pick(CODE_BLOCK_I18N);
+
   protected readonly trimmed = computed(() => this.code().trim());
-  protected readonly regionLabel = computed(() => `${this.label() ?? 'Code'} example`);
+  protected readonly regionLabel = computed(() => this.t().region(this.label() ?? this.t().code));
   protected readonly copyLabel = computed(() => {
     const label = this.label();
-    return label ? `Copy ${label}` : 'Copy code';
+    return label ? this.t().copyLabel(label) : this.t().copyCode;
   });
 
   protected readonly state = signal<CopyState>('idle');
   protected readonly message = computed(() => {
     switch (this.state()) {
       case 'copied':
-        return 'Copied to clipboard';
+        return this.t().copiedMessage;
       case 'failed':
-        return 'Copy failed';
+        return this.t().failedMessage;
       default:
         return '';
     }

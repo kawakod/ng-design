@@ -2,12 +2,12 @@ import { CatalogCategory, CatalogItem } from './catalog.types';
 
 /** Categorias na ordem do menu. */
 export const CATALOG_CATEGORIES: readonly CatalogCategory[] = [
-  { id: 'actions', label: 'Actions' },
-  { id: 'forms', label: 'Forms' },
-  { id: 'data', label: 'Data' },
-  { id: 'feedback', label: 'Feedback' },
-  { id: 'navigation', label: 'Navigation' },
-  { id: 'layout', label: 'Layout' },
+  { id: 'actions', label: { en: 'Actions', 'pt-BR': 'Ações' } },
+  { id: 'forms', label: { en: 'Forms', 'pt-BR': 'Formulários' } },
+  { id: 'data', label: { en: 'Data', 'pt-BR': 'Dados' } },
+  { id: 'feedback', label: { en: 'Feedback', 'pt-BR': 'Feedback' } },
+  { id: 'navigation', label: { en: 'Navigation', 'pt-BR': 'Navegação' } },
+  { id: 'layout', label: { en: 'Layout', 'pt-BR': 'Layout' } },
 ];
 
 /**

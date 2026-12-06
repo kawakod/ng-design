@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { KwStatus, KwStatusColor } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { STATUS_I18N } from './status.i18n';
 
 @Component({
   selector: 'app-status-page',
@@ -9,6 +11,8 @@ import { KwStatus, KwStatusColor } from '@kawakod/ng-design';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatusPage {
+  protected readonly t = inject(I18n).pick(STATUS_I18N);
+
   protected readonly colors: KwStatusColor[] = [
     'neutral',
     'muted',

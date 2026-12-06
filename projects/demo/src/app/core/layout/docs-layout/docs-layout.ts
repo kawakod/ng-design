@@ -22,8 +22,11 @@ import {
   provideKwIcons,
 } from '@kawakod/ng-design';
 import { filter, map, skip } from 'rxjs';
+import { LangMenu } from '../../../shared/lang-menu/lang-menu';
 import { CATALOG_CATEGORIES, CATALOG_ITEMS } from '../../catalog/catalog';
 import { CatalogCategoryId, CatalogGroup, CatalogItem } from '../../catalog/catalog.types';
+import { I18n } from '../../i18n/i18n';
+import { DOCS_LAYOUT_I18N } from './docs-layout.i18n';
 
 /** Leiaute das páginas de componentes: menu lateral do catálogo, conteúdo e anterior/próximo. */
 @Component({
@@ -39,6 +42,7 @@ import { CatalogCategoryId, CatalogGroup, CatalogItem } from '../../catalog/cata
     KwLabel,
     KwNavGroup,
     KwNavItem,
+    LangMenu,
   ],
   templateUrl: './docs-layout.html',
   styleUrl: './docs-layout.css',
@@ -53,6 +57,9 @@ import { CatalogCategoryId, CatalogGroup, CatalogItem } from '../../catalog/cata
 })
 export class DocsLayout {
   private readonly router = inject(Router);
+
+  protected readonly i18n = inject(I18n);
+  protected readonly t = this.i18n.pick(DOCS_LAYOUT_I18N);
 
   /** Lista de navegação aberta em telas estreitas. Em telas largas ela fica sempre visível. */
   protected readonly navOpen = signal(false);

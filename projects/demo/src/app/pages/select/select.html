@@ -1,53 +1,53 @@
 <header class="header">
   <h1>KwSelect</h1>
   <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
-    Dark theme
+    {{ t().darkTheme }}
   </button>
 </header>
 
 <section aria-labelledby="default">
-  <h2 id="default">Default</h2>
+  <h2 id="default">{{ t().default }}</h2>
   <div class="form">
-    <select kw-select aria-label="Role">
-      <option value="" disabled selected>Select a role</option>
+    <select kw-select [attr.aria-label]="t().role">
+      <option value="" disabled selected>{{ t().selectRole }}</option>
       @for (profile of profiles; track profile) {
-        <option [value]="profile">{{ profile }}</option>
+        <option [value]="profile">{{ t().profiles[profile] }}</option>
       }
     </select>
   </div>
 </section>
 
 <section aria-labelledby="next-to-input">
-  <h2 id="next-to-input">Next to an input</h2>
+  <h2 id="next-to-input">{{ t().nextToInput }}</h2>
   <div class="row">
-    <input kw-input type="text" placeholder="Name" aria-label="Name" />
-    <select kw-select aria-label="Role">
-      <option value="" disabled selected>Role</option>
+    <input kw-input type="text" [placeholder]="t().name" [attr.aria-label]="t().name" />
+    <select kw-select [attr.aria-label]="t().role">
+      <option value="" disabled selected>{{ t().role }}</option>
       @for (profile of profiles; track profile) {
-        <option [value]="profile">{{ profile }}</option>
+        <option [value]="profile">{{ t().profiles[profile] }}</option>
       }
     </select>
   </div>
-  <p class="hint">Same height as the input.</p>
+  <p class="hint">{{ t().sameHeight }}</p>
 </section>
 
 <section aria-labelledby="reactive-forms">
   <h2 id="reactive-forms">Reactive forms</h2>
   <div class="form">
     <kw-form-field>
-      <label kw-label>Role</label>
+      <label kw-label>{{ t().role }}</label>
       <select kw-select [formControl]="roleControl">
-        <option value="" disabled>Select a role</option>
+        <option value="" disabled>{{ t().selectRole }}</option>
         @for (profile of profiles; track profile) {
-          <option [value]="profile">{{ profile }}</option>
+          <option [value]="profile">{{ t().profiles[profile] }}</option>
         }
       </select>
-      <span kw-hint>Sets what the user can do in the company.</span>
+      <span kw-hint>{{ t().roleHint }}</span>
     </kw-form-field>
   </div>
   <p class="hint">
-    <code>Validators.required</code>, with the message from <code>provideKwErrorMessages</code>
-    after the field is touched.
+    <code>Validators.required</code>{{ t().reactiveHintMiddle }}<code>provideKwErrorMessages</code
+    >{{ t().reactiveHintEnd }}
   </p>
 </section>
 
@@ -55,59 +55,59 @@
   <h2 id="signal-forms">Signal Forms</h2>
   <div class="form">
     <kw-form-field>
-      <label kw-label>Role</label>
+      <label kw-label>{{ t().role }}</label>
       <select kw-select [formField]="signalForm.profile">
-        <option value="" disabled>Select a role</option>
+        <option value="" disabled>{{ t().selectRole }}</option>
         @for (profile of profiles; track profile) {
-          <option [value]="profile">{{ profile }}</option>
+          <option [value]="profile">{{ t().profiles[profile] }}</option>
         }
       </select>
     </kw-form-field>
   </div>
-  <p class="hint"><code>required(p.profile)</code> with <code>[formField]</code>.</p>
+  <p class="hint"><code>required(p.profile)</code>{{ t().with }}<code>[formField]</code>.</p>
 </section>
 
 <section aria-labelledby="disabled">
-  <h2 id="disabled">Disabled</h2>
+  <h2 id="disabled">{{ t().disabled }}</h2>
   <div class="form">
-    <select kw-select disabled aria-label="Disabled role">
-      <option>Administrator</option>
+    <select kw-select disabled [attr.aria-label]="t().disabledRole">
+      <option>{{ t().profiles.admin }}</option>
     </select>
   </div>
 </section>
 
 <section aria-labelledby="multiple">
-  <h2 id="multiple">Multiple / size</h2>
+  <h2 id="multiple">{{ t().multiple }}</h2>
   <div class="grid">
-    <select kw-select multiple aria-label="Roles (multiple)">
+    <select kw-select multiple [attr.aria-label]="t().rolesMultiple">
       @for (profile of profiles; track profile) {
-        <option [value]="profile">{{ profile }}</option>
+        <option [value]="profile">{{ t().profiles[profile] }}</option>
       }
     </select>
-    <select kw-select size="4" aria-label="Roles (list)">
+    <select kw-select size="4" [attr.aria-label]="t().rolesList">
       @for (profile of profiles; track profile) {
-        <option [value]="profile">{{ profile }}</option>
+        <option [value]="profile">{{ t().profiles[profile] }}</option>
       }
     </select>
   </div>
-  <p class="hint">Lists have no arrow.</p>
+  <p class="hint">{{ t().listsNoArrow }}</p>
 </section>
 
 <section aria-labelledby="no-label">
-  <h2 id="no-label">Without a visible label</h2>
+  <h2 id="no-label">{{ t().noLabel }}</h2>
   <table class="table">
     <tbody>
       <tr>
         <td>Ana Smith</td>
         <td>
-          <select kw-select aria-label="Ana Smith's role">
+          <select kw-select [attr.aria-label]="t().personRole('Ana Smith')">
             @for (profile of profiles; track profile) {
-              <option [value]="profile">{{ profile }}</option>
+              <option [value]="profile">{{ t().profiles[profile] }}</option>
             }
           </select>
         </td>
       </tr>
     </tbody>
   </table>
-  <p class="hint">Use <code>aria-label</code> when there is no visible label.</p>
+  <p class="hint">{{ t().noLabelHintStart }}<code>aria-label</code>{{ t().noLabelHintEnd }}</p>
 </section>

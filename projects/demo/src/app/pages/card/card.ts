@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { KwCard } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { CARD_I18N } from './card.i18n';
 
 @Component({
   selector: 'app-card-page',
@@ -8,4 +10,6 @@ import { KwCard } from '@kawakod/ng-design';
   styleUrl: './card.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CardPage {}
+export class CardPage {
+  protected readonly t = inject(I18n).pick(CARD_I18N);
+}

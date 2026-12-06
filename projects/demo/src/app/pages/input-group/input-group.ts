@@ -19,6 +19,8 @@ import {
   provideKwErrorMessages,
   provideKwIcons,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { INPUT_GROUP_I18N } from './input-group.i18n';
 
 @Component({
   selector: 'app-input-group-page',
@@ -51,6 +53,8 @@ import {
   ],
 })
 export class InputGroupPage {
+  protected readonly t = inject(I18n).pick(INPUT_GROUP_I18N);
+
   private readonly document = inject(DOCUMENT);
 
   protected readonly dark = signal(false);

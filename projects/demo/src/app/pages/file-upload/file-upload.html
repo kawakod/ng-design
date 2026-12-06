@@ -1,69 +1,67 @@
 <h1>KwFileUpload</h1>
 
-<p class="intro">
-  Tipos em lista fechada, validação de tamanho, extensão, MIME e assinatura no navegador. Ela não
-  substitui a validação do servidor.
-</p>
+<p class="intro">{{ t().intro }}</p>
 
 <section aria-labelledby="single">
-  <h2 id="single">Imagem única com prévia</h2>
+  <h2 id="single">{{ t().single }}</h2>
   <kw-file-upload
-    label="Solte a foto do perfil aqui"
+    [label]="t().photoLabel"
     [accept]="photoTypes"
     [maxSize]="photoMaxSize"
     [(files)]="photo"
     (rejected)="photoRejected.set($event)"
   />
-  <p class="hint">
-    Com <code>maxFiles</code> igual a 1 (padrão), a nova foto substitui a atual. PNG, JPEG e WebP
-    ganham miniatura por object URL, revogado ao remover ou trocar.
-  </p>
-  <p class="status">Selecionado: {{ photo().length > 0 ? photo()[0].name : 'nenhum' }}</p>
+  <p class="hint">{{ t().singleHintStart }}<code>maxFiles</code>{{ t().singleHintEnd }}</p>
+  <p class="status">{{ t().selected(photo().length > 0 ? photo()[0].name : t().none) }}</p>
   @if (photoRejected().length > 0) {
-    <h3 class="log-title">Último <code>rejected</code></h3>
+    <h3 class="log-title">{{ t().lastRejected }} <code>rejected</code></h3>
     <ul class="log">
       @for (item of photoRejected(); track $index) {
-        <li><code>{{ item.reason }}</code> {{ item.message }}</li>
+        <li>
+          <code>{{ item.reason }}</code> {{ item.message }}
+        </li>
       }
     </ul>
   }
 </section>
 
 <section aria-labelledby="multiple">
-  <h2 id="multiple">Documentos múltiplos</h2>
+  <h2 id="multiple">{{ t().multiple }}</h2>
   <kw-file-upload
-    label="Solte os documentos aqui"
+    [label]="t().documentsLabel"
     [accept]="documentTypes"
     [maxSize]="documentMaxSize"
     [maxFiles]="5"
-    [messages]="{ 'too-many': 'Limite de {maxFiles}: {name} ficou de fora.' }"
+    [messages]="{ 'too-many': t().tooMany }"
     [(files)]="documents"
     (rejected)="documentsRejected.set($event)"
   />
   <p class="hint">
-    Até 5 arquivos. Repetidos (mesmo nome, tamanho e data) não entram duas vezes. Teste renomear um
-    PDF para <code>.docx</code> ou um executável para <code>.pdf</code>: a assinatura recusa.
+    {{ t().multipleHintStart }}<code>.docx</code>{{ t().multipleHintMiddle }}<code>.pdf</code
+    >{{ t().multipleHintEnd }}
   </p>
   <div class="row">
     <button kw-button variant="outline" type="button" (click)="revalidate()">
-      Revalidar antes de enviar
+      {{ t().revalidate }}
     </button>
-    <p class="status">{{ revalidation() }}</p>
+    <p class="status">{{ revalidationText() }}</p>
   </div>
   @if (documentsRejected().length > 0) {
-    <h3 class="log-title">Último <code>rejected</code></h3>
+    <h3 class="log-title">{{ t().lastRejected }} <code>rejected</code></h3>
     <ul class="log">
       @for (item of documentsRejected(); track $index) {
-        <li><code>{{ item.reason }}</code> {{ item.message }}</li>
+        <li>
+          <code>{{ item.reason }}</code> {{ item.message }}
+        </li>
       }
     </ul>
   }
 </section>
 
 <section aria-labelledby="disabled">
-  <h2 id="disabled">Desabilitado</h2>
-  <kw-file-upload disabled label="Envio de contratos indisponível" [accept]="disabledTypes" />
+  <h2 id="disabled">{{ t().disabled }}</h2>
+  <kw-file-upload disabled [label]="t().disabledLabel" [accept]="disabledTypes" />
   <p class="hint">
-    Botão e input ficam desligados. Arquivo solto na área é ignorado, sem o navegador abri-lo.
+    {{ t().disabledHint }}
   </p>
 </section>

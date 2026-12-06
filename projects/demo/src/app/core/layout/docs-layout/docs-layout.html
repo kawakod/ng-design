@@ -1,37 +1,38 @@
-<a class="skip-link" href="#main" (click)="$event.preventDefault(); main.focus()"
-  >Skip to content</a
->
+<a class="skip-link" href="#main" (click)="$event.preventDefault(); main.focus()">{{ t().skip }}</a>
 
 <div class="shell">
   <header class="sidebar">
     <div class="sidebar__bar">
-      <a class="brand" routerLink="/">ng-design</a>
-      <button
-        kw-button
-        iconOnly
-        variant="ghost"
-        color="secondary"
-        class="nav-toggle"
-        type="button"
-        [attr.aria-label]="navOpen() ? 'Close navigation' : 'Open navigation'"
-        [attr.aria-expanded]="navOpen()"
-        aria-controls="demo-nav"
-        (click)="toggleNav()"
-      >
-        <kw-icon [name]="navOpen() ? 'close' : 'menu'" />
-      </button>
+      <a class="brand" routerLink="/" [attr.aria-label]="t().home">ng-design</a>
+      <span class="sidebar__actions">
+        <app-lang-menu />
+        <button
+          kw-button
+          iconOnly
+          variant="ghost"
+          color="secondary"
+          class="nav-toggle"
+          type="button"
+          [attr.aria-label]="navOpen() ? t().closeNav : t().openNav"
+          [attr.aria-expanded]="navOpen()"
+          aria-controls="demo-nav"
+          (click)="toggleNav()"
+        >
+          <kw-icon [name]="navOpen() ? 'close' : 'menu'" />
+        </button>
+      </span>
     </div>
 
     <div id="demo-nav" class="nav" [class.nav--open]="navOpen()">
       <kw-form-field class="search">
-        <label kw-label>Search components</label>
+        <label kw-label>{{ t().searchLabel }}</label>
         <kw-input-group>
           <kw-icon kw-prefix name="search" />
           <input
             #search
             kw-input
             type="search"
-            placeholder="E.g. button, kw-tabs…"
+            [placeholder]="t().searchPlaceholder"
             autocomplete="off"
             [value]="query()"
             (input)="onSearchInput($event)"
@@ -45,7 +46,7 @@
               variant="ghost"
               color="secondary"
               type="button"
-              aria-label="Clear search"
+              [attr.aria-label]="t().clearSearch"
               (click)="clearSearch()"
             >
               <kw-icon name="close" />
@@ -56,21 +57,21 @@
 
       <p class="sr-only" role="status">
         @if (searching()) {
-          {{ resultCount() }} {{ resultCount() === 1 ? 'component' : 'components' }} found
+          {{ t().found(resultCount()) }}
         }
       </p>
 
-      <nav class="nav__menu" aria-label="Components">
+      <nav class="nav__menu" [attr.aria-label]="t().sideNav">
         <div class="nav__bar">
-          <span class="nav__bar-title">Categories</span>
+          <span class="nav__bar-title">{{ t().categories }}</span>
           <button kw-button size="sm" variant="ghost" type="button" (click)="toggleAll()">
-            {{ allExpanded() ? 'Collapse all' : 'Expand all' }}
+            {{ allExpanded() ? t().collapseAll : t().expandAll }}
           </button>
         </div>
 
         @for (group of groups(); track group.id) {
           <kw-nav-group
-            [label]="group.label"
+            [label]="group.label[i18n.lang()]"
             [expanded]="isOpen(group.id)"
             (expandedChange)="setOpen(group.id, $event)"
           >
@@ -82,8 +83,8 @@
           </kw-nav-group>
         } @empty {
           <p class="nav__empty">
-            No components match “{{ query().trim() }}”. Try a name like <em>button</em> or a
-            selector like <em>kw-menu</em>.
+            {{ t().empty.before(query().trim()) }} <em>button</em> {{ t().empty.middle }}
+            <em>kw-menu</em>{{ t().empty.after }}
           </p>
         }
       </nav>
@@ -94,16 +95,16 @@
     <router-outlet />
 
     @if (current()) {
-      <nav class="pager" aria-label="Component navigation">
+      <nav class="pager" [attr.aria-label]="t().pager">
         @if (prev(); as prevItem) {
           <a class="pager__link" [routerLink]="['/', prevItem.slug]">
-            <span class="pager__hint">Previous</span>
+            <span class="pager__hint">{{ t().previous }}</span>
             <span class="pager__name"><span aria-hidden="true">← </span>{{ prevItem.name }}</span>
           </a>
         }
         @if (next(); as nextItem) {
           <a class="pager__link pager__link--next" [routerLink]="['/', nextItem.slug]">
-            <span class="pager__hint">Next</span>
+            <span class="pager__hint">{{ t().next }}</span>
             <span class="pager__name">{{ nextItem.name }}<span aria-hidden="true"> →</span></span>
           </a>
         }

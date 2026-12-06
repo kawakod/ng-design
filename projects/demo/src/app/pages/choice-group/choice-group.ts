@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DOCUMENT,
   DestroyRef,
   inject,
@@ -28,6 +29,8 @@ import {
   provideKwErrorMessages,
   provideKwIcons,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { CHOICE_GROUP_I18N } from './choice-group.i18n';
 
 @Component({
   selector: 'app-choice-group-page',
@@ -61,6 +64,8 @@ import {
   ],
 })
 export class ChoiceGroupPage {
+  protected readonly t = inject(I18n).pick(CHOICE_GROUP_I18N);
+
   private readonly document = inject(DOCUMENT);
 
   protected readonly dark = signal(false);
@@ -77,7 +82,7 @@ export class ChoiceGroupPage {
   protected readonly planForm = form(
     this.planModel,
     (p) => {
-      required(p.plan, { message: 'Pick a plan to continue.' });
+      required(p.plan, { message: () => this.t().planRequired });
     },
     {
       submission: {
@@ -89,11 +94,14 @@ export class ChoiceGroupPage {
   );
 
   // Cartões com o controle oculto, dentro do grupo.
-  protected readonly layouts = [
-    { value: 'grid', icon: 'grid', label: 'Grid' },
-    { value: 'list', icon: 'list', label: 'List' },
-    { value: 'columns', icon: 'columns', label: 'Columns' },
-  ] as const;
+  protected readonly layouts = computed(() => {
+    const t = this.t();
+    return [
+      { value: 'grid', icon: 'grid', label: t.grid },
+      { value: 'list', icon: 'list', label: t.list },
+      { value: 'columns', icon: 'columns', label: t.columns },
+    ] as const;
+  });
   protected readonly layout = new FormControl('', [Validators.required]);
 
   // Checkboxes: a regra "ao menos um" é do app, no FormGroup; o grupo recebe o estado por `valid`.

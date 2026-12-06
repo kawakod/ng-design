@@ -1,0 +1,44 @@
+:host {
+  display: inline-flex;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--lang-menu-border, var(--kw-color-border));
+  border-radius: var(--kw-radius-md);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) {
+  .trigger:hover {
+    background: var(
+      --lang-menu-hover,
+      color-mix(in oklab, var(--kw-color-surface), var(--kw-color-text) 6%)
+    );
+  }
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--lang-menu-focus, var(--kw-color-focus, var(--kw-color-primary)));
+  outline-offset: 2px;
+}
+
+/* Opção do menu: bandeira e nome do idioma. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger {
+    transition: none;
+  }
+}

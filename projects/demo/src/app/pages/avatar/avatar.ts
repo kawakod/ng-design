@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { KwAvatar, KwAvatarSize, KwBadge } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { AVATAR_I18N } from './avatar.i18n';
 
 @Component({
   selector: 'app-avatar-page',
@@ -9,6 +11,8 @@ import { KwAvatar, KwAvatarSize, KwBadge } from '@kawakod/ng-design';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarPage {
+  protected readonly t = inject(I18n).pick(AVATAR_I18N);
+
   protected readonly sizes: KwAvatarSize[] = ['sm', 'md', 'lg'];
   protected readonly brokenPhoto = '/missing-image.png';
 

@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { KwIcon, provideKwIcons } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { ICON_I18N } from './icon.i18n';
 
 @Component({
   selector: 'app-icon-page',
@@ -17,6 +19,8 @@ import { KwIcon, provideKwIcons } from '@kawakod/ng-design';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconPage {
+  protected readonly t = inject(I18n).pick(ICON_I18N);
+
   protected readonly names = ['plus', 'search', 'check', 'trash'];
   protected readonly sizes = ['sm', 'md', 'lg'] as const;
 }

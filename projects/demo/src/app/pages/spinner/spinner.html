@@ -1,9 +1,9 @@
 <h1>KwSpinner</h1>
 
 <section aria-labelledby="colors">
-  <h2 id="colors">Colors</h2>
+  <h2 id="colors">{{ t().colors }}</h2>
   <div class="row">
-    <kw-spinner />
+    <kw-spinner [label]="t().loading" />
     @for (color of colors; track color) {
       <div class="case">
         <kw-spinner [color]="color" [label]="color" />
@@ -11,40 +11,47 @@
       </div>
     }
   </div>
-  <p class="hint">Sem <code>color</code>, o spinner herda <code>currentColor</code>.</p>
+  <p class="hint">
+    {{ t().noColorBefore }}<code>color</code>{{ t().noColorMiddle }}<code>currentColor</code
+    >{{ t().noColorAfter }}
+  </p>
 </section>
 
 <section aria-labelledby="size">
-  <h2 id="size">Size</h2>
+  <h2 id="size">{{ t().size }}</h2>
   <div class="row">
     <kw-spinner style="--kw-spinner-size: 1em" color="primary" label="1em" />
     <kw-spinner style="--kw-spinner-size: 1.25em" color="primary" label="1.25em" />
     <kw-spinner style="--kw-spinner-size: 2rem" color="primary" label="2rem" />
     <kw-spinner style="--kw-spinner-size: 3rem" color="primary" label="3rem" />
   </div>
-  <p class="hint">O tamanho vem de <code>--kw-spinner-size</code> (padrão <code>1.25em</code>).</p>
+  <p class="hint">
+    {{ t().sizeHintBefore }}<code>--kw-spinner-size</code>{{ t().sizeHintMiddle }}<code>1.25em</code
+    >{{ t().sizeHintAfter }}
+  </p>
 </section>
 
 <section aria-labelledby="modes">
-  <h2 id="modes">Modes</h2>
+  <h2 id="modes">{{ t().modes }}</h2>
   <div class="cases">
     <div class="case">
-      <span class="caption">Com label (padrão)</span>
+      <span class="caption">{{ t().withLabel }}</span>
       <div class="row">
-        <kw-spinner color="info" />
-        <span>Carregando dados…</span>
-      </div>
-      <p class="hint">Anunciado por leitores de tela com <code>role="status"</code>.</p>
-    </div>
-    <div class="case">
-      <span class="caption">Decorativo</span>
-      <div class="row">
-        <kw-spinner color="info" decorative />
-        <span>Salvando…</span>
+        <kw-spinner color="info" [label]="t().loading" />
+        <span>{{ t().loadingData }}</span>
       </div>
       <p class="hint">
-        Escondido de leitores de tela com <code>aria-hidden="true"</code>. Use quando o controle pai
-        já anuncia o estado.
+        {{ t().withLabelHintBefore }}<code>role="status"</code>{{ t().withLabelHintAfter }}
+      </p>
+    </div>
+    <div class="case">
+      <span class="caption">{{ t().decorative }}</span>
+      <div class="row">
+        <kw-spinner color="info" decorative />
+        <span>{{ t().saving }}</span>
+      </div>
+      <p class="hint">
+        {{ t().decorativeHintBefore }}<code>aria-hidden="true"</code>{{ t().decorativeHintAfter }}
       </p>
     </div>
   </div>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   KwButton,
   KwSortHeader,
@@ -7,6 +7,8 @@ import {
   KwTableSort,
   kwSortRows,
 } from '@kawakod/ng-design';
+import { I18n } from '../../core/i18n/i18n';
+import { TABLE_I18N } from './table.i18n';
 
 interface Company {
   readonly name: string;
@@ -23,6 +25,8 @@ interface Company {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TablePage {
+  protected readonly t = inject(I18n).pick(TABLE_I18N);
+
   private static readonly DIRECTORY: readonly Company[] = [
     { name: 'Alpha Trading', city: 'Chicago', users: 12, document: '12-3456789' },
     { name: 'Beta Services', city: 'Denver', users: 4, document: '23-4567890' },

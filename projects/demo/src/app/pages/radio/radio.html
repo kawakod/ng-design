@@ -1,34 +1,34 @@
 <header class="header">
   <h1>KwRadio</h1>
   <button kw-button variant="outline" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
-    Dark theme
+    {{ t().darkTheme }}
   </button>
 </header>
 
 <p class="hint lead">
-  For a group with legend, hint and automatic error, see
-  <a routerLink="/choice-group">With legend, hint and error</a>.
+  {{ t().lead }}<a routerLink="/choice-group">{{ t().leadLink }}</a
+  >{{ t().leadAfter }}
 </p>
 
 <section aria-labelledby="default">
-  <h2 id="default">Default</h2>
+  <h2 id="default">{{ t().default }}</h2>
   <fieldset class="fieldset">
-    <legend>Size</legend>
+    <legend>{{ t().size }}</legend>
     @for (size of sizes; track size) {
       <label class="item">
-        <input kw-radio type="radio" name="size" [value]="size" [checked]="size === 'Medium'" />
-        {{ size }}
+        <input kw-radio type="radio" name="size" [value]="size" [checked]="size === 'md'" />
+        {{ t().sizes[size] }}
       </label>
     }
   </fieldset>
   <p class="hint">
-    Radios with the same <code>name</code> form a group. The <code>label</code> wraps each radio, so
-    the text is part of the click area.
+    {{ t().defaultHint.before }}<code>name</code>{{ t().defaultHint.middle }}<code>label</code
+    >{{ t().defaultHint.after }}
   </p>
 </section>
 
 <section aria-labelledby="colors">
-  <h2 id="colors">Colors</h2>
+  <h2 id="colors">{{ t().colors }}</h2>
   <div class="row">
     @for (color of colors; track color) {
       <label class="item">
@@ -40,71 +40,70 @@
 </section>
 
 <section aria-labelledby="states">
-  <h2 id="states">States</h2>
+  <h2 id="states">{{ t().states }}</h2>
   <div class="row">
     <label class="item">
       <input kw-radio type="radio" name="state-checked" checked />
-      Checked
+      {{ t().checked }}
     </label>
     <label class="item">
       <input kw-radio type="radio" name="state-disabled" disabled />
-      Disabled
+      {{ t().disabled }}
     </label>
     <label class="item">
       <input kw-radio type="radio" name="state-disabled-checked" disabled checked />
-      Disabled and checked
+      {{ t().disabledChecked }}
     </label>
     <label class="item">
       <input kw-radio type="radio" name="state-invalid" [valid]="false" />
-      Invalid
+      {{ t().invalid }}
     </label>
   </div>
 </section>
 
 <section aria-labelledby="reactive">
-  <h2 id="reactive">Reactive forms</h2>
+  <h2 id="reactive">{{ t().reactive }}</h2>
   <fieldset class="fieldset">
-    <legend>Shipping</legend>
+    <legend>{{ t().shipping }}</legend>
     <label class="item">
       <input kw-radio type="radio" [formControl]="shipping" value="standard" />
-      Standard
+      {{ t().standard }}
     </label>
     <label class="item">
       <input kw-radio type="radio" [formControl]="shipping" value="express" />
-      Express
+      {{ t().express }}
     </label>
     <label class="item">
       <input kw-radio type="radio" [formControl]="shipping" value="pickup" />
-      Store pickup
+      {{ t().pickup }}
     </label>
   </fieldset>
-  <p class="hint">Value: {{ shipping.value }}</p>
+  <p class="hint">{{ t().value(shipping.value) }}</p>
 </section>
 
 <section aria-labelledby="signal">
-  <h2 id="signal">Signal Forms</h2>
+  <h2 id="signal">{{ t().signal }}</h2>
   <fieldset class="fieldset">
-    <legend>Plan</legend>
+    <legend>{{ t().plan }}</legend>
     <label class="item">
       <input kw-radio type="radio" value="free" [formField]="planForm.plan" />
-      Free
+      {{ t().free }}
     </label>
     <label class="item">
       <input kw-radio type="radio" value="pro" [formField]="planForm.plan" />
-      Pro
+      {{ t().pro }}
     </label>
     <label class="item">
       <input kw-radio type="radio" value="team" [formField]="planForm.plan" />
-      Team
+      {{ t().team }}
     </label>
   </fieldset>
-  <p class="hint">Value: {{ planForm.plan().value() }}</p>
+  <p class="hint">{{ t().value(planForm.plan().value()) }}</p>
 </section>
 
 <section aria-labelledby="keyboard">
-  <h2 id="keyboard">Keyboard</h2>
+  <h2 id="keyboard">{{ t().keyboard }}</h2>
   <p class="hint">
-    Tab moves focus into the group, to the checked option (or the first one). The arrow keys move
-    between options and check them. This is native browser behavior.
+    {{ t().keyboardHint }}
   </p>
 </section>
